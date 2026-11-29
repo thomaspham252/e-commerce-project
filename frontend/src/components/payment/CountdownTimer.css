@@ -21,10 +21,11 @@
 }
 
 .countdown-digits {
-  font-family: 'Courier New', Courier, monospace;
+  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 16px;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
 }
 
 /* Cảnh báo gấp khi còn dưới 3 phút */

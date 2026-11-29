@@ -92,7 +92,8 @@
 }
 
 .transfer-value-text.mono {
-  font-family: 'Courier New', Courier, monospace;
+  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
   letter-spacing: 0.5px;
 }
 
@@ -161,7 +162,8 @@
   padding: 2px 4px;
   border-radius: 4px;
   font-weight: 700;
-  font-family: monospace;
+  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
   color: #B45309;
 }
 

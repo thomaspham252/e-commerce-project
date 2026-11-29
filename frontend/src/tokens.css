@@ -52,21 +52,25 @@
   --color-text-white: #FFFFFF;
 
   /* ==========================================================================
-     2. TYPOGRAPHY (Font Be Vietnam Pro)
+     2. TYPOGRAPHY (Font Be Vietnam Pro & JetBrains Mono)
      ========================================================================== */
   --font-family-base: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-family-mono: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
   
-  --font-size-h1: 42px;             /* H1 Hero (40-44px) */
+  --font-size-h1: 42px;             /* H1 Hero / Trang chủ (40-44px) */
   --line-height-h1: 1.25;
   
-  --font-size-h2: 26px;             /* H2 Section (24-28px) */
+  --font-size-h2: 26px;             /* H2 Section / Tiêu đề trang (24-28px) */
   --line-height-h2: 1.35;
 
-  --font-size-h3: 17px;             /* H3 Card / Sub-heading */
+  --font-size-h3: 18px;             /* H3 Card / Sub-heading (18-20px) */
   --line-height-h3: 1.4;
 
+  --font-size-h4: 16px;             /* H4 Tiêu đề việc làm, card nhỏ */
+  --line-height-h4: 1.45;
+
   --font-size-body: 15px;           /* Nội dung chính (14-16px) */
-  --line-height-body: 1.55;
+  --line-height-body: 1.6;
 
   --font-size-sm: 13.5px;           /* Meta tag, thông số, nhãn phụ */
   --line-height-sm: 1.45;
@@ -78,6 +82,7 @@
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
 
   /* ==========================================================================
      3. RADIUS & ELEVATION (Hình khối tối giản, phẳng)

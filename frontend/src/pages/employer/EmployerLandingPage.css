@@ -22,7 +22,7 @@
 }
 
 .employer-landing-wrapper {
-  font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-family-base);
   color: var(--emp-text-main);
   background-color: var(--emp-surface);
   min-height: 100vh;

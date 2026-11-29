@@ -8,7 +8,7 @@
   grid-template-columns: 420px 1fr;
   min-height: 100vh;
   background-color: #f8fafc;
-  font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-family-base);
   color: #0f172a;
 }
 

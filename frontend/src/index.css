@@ -19,6 +19,13 @@ body {
   font-weight: var(--font-weight-regular);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-base);
+  color: var(--color-text-main);
+  letter-spacing: -0.015em;
 }
 
 a {
@@ -31,14 +38,19 @@ button {
   cursor: pointer;
   border: none;
   background: none;
-  font-family: inherit;
+  font-family: var(--font-family-base);
   transition: all 0.15s ease;
 }
 
 input, select, textarea {
-  font-family: inherit;
+  font-family: var(--font-family-base);
   font-size: inherit;
   color: var(--color-text-main);
+}
+
+code, kbd, samp, pre, .font-mono, .code-font {
+  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 ul, ol {

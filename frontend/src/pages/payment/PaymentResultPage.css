@@ -126,7 +126,8 @@
 }
 
 .detail-value.mono {
-  font-family: monospace;
+  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .detail-value.bold {
