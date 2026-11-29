@@ -1,49 +1,23 @@
-/* ==========================================================
-   EMPLOYER CTA SECTION - JOBVIET (2-COL ROUNDED-3XL BANNER)
-   ========================================================== */
+/**
+ * EMPLOYER CTA BANNER - JOBVIET (Design Tokens Refactored)
+ * Quy chuẩn: Nền tối phẳng #0E1726, viền 1px, bo góc 8px.
+ * Một nút chính #1F4FD8, một link phụ, chữ trắng #FFFFFF và #AAB4C5.
+ * Tuyệt đối không trùng màu nền - chữ, không gradient, không blur, không blob.
+ */
 
 .employer-cta-section {
-  padding: 64px 0 80px 0;
-  background-color: #F8FAFC;
+  padding: var(--space-56, 56px) 0 var(--space-64, 64px) 0;
+  background-color: var(--color-page-bg, #F6F7F9);
   width: 100%;
 }
 
 .employer-cta-card {
-  background: linear-gradient(135deg, #022C22 0%, #064E3B 55%, #047857 100%);
-  border-radius: 28px;
-  padding: 52px 56px;
+  background-color: var(--color-dark-bg, #0E1726);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-card, 8px);
+  padding: var(--space-40, 40px) var(--space-48, 48px);
   position: relative;
-  overflow: hidden;
-  box-shadow: 0 20px 48px -12px rgba(6, 78, 59, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1);
-}
-
-/* Họa tiết ánh sáng nền */
-.cta-bg-geometry {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.geo-radial-blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(60px);
-}
-
-.blob-left {
-  width: 320px;
-  height: 320px;
-  background: rgba(52, 211, 153, 0.15);
-  top: -80px;
-  left: -60px;
-}
-
-.blob-right {
-  width: 380px;
-  height: 380px;
-  background: rgba(16, 185, 129, 0.2);
-  bottom: -100px;
-  right: -80px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
 }
 
 /* Bố cục 2 cột */
@@ -51,9 +25,7 @@
   display: grid;
   grid-template-columns: 1.25fr 0.95fr;
   align-items: center;
-  gap: 48px;
-  position: relative;
-  z-index: 2;
+  gap: var(--space-48, 48px);
 }
 
 /* === CỘT TRÁI === */
@@ -62,246 +34,207 @@
   flex-direction: column;
 }
 
-.employer-cta-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background-color: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(8px);
-  color: #D1FAE5;
-  font-size: 13px;
-  font-weight: 600;
-  padding: 5px 14px;
-  border-radius: 9999px;
-  margin-bottom: 16px;
-  width: fit-content;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
 .employer-cta-title {
-  font-size: 32px;
-  font-weight: 800;
-  color: #FFFFFF;
-  line-height: 1.28;
-  margin: 0 0 14px 0;
-  letter-spacing: -0.02em;
-}
-
-.title-mint-accent {
-  color: #34D399;
+  font-size: 28px;
+  font-weight: var(--font-weight-bold, 700);
+  color: var(--color-text-white, #FFFFFF);
+  line-height: 1.35;
+  margin: 0 0 var(--space-14, 14px) 0;
+  letter-spacing: -0.3px;
+  text-align: left;
 }
 
 .employer-cta-desc {
   font-size: 15px;
-  color: #D1FAE5;
-  line-height: 1.65;
-  margin: 0 0 24px 0;
+  color: var(--color-dark-sub, #AAB4C5);
+  line-height: 1.6;
+  margin: 0 0 var(--space-24, 24px) 0;
   max-width: 580px;
 }
 
 .employer-cta-perks {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-bottom: 30px;
+  gap: var(--space-10, 10px);
+  margin-bottom: var(--space-28, 28px);
 }
 
 .perk-badge-item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-10, 10px);
   font-size: 14px;
-  font-weight: 500;
-  color: #ECFDF5;
+  font-weight: var(--font-weight-normal, 400);
+  color: #E2E5EA;
+  line-height: 1.4;
 }
 
-.perk-icon-mint {
-  color: #34D399;
+.perk-icon-accent {
+  color: #38BDF8;
   flex-shrink: 0;
 }
 
+/* Nút CTA: Một nút chính, một link phụ */
 .employer-cta-actions {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-20, 20px);
   flex-wrap: wrap;
 }
 
 .btn-cta-primary {
-  background-color: #FFFFFF;
-  color: #064E3B;
-  font-size: 15px;
-  font-weight: 700;
-  padding: 13px 28px;
-  border-radius: 12px;
+  background-color: var(--color-primary, #1F4FD8);
+  color: var(--color-text-white, #FFFFFF);
+  font-size: 14.5px;
+  font-weight: var(--font-weight-semibold, 600);
+  height: 42px;
+  padding: 0 var(--space-20, 20px);
+  border-radius: var(--radius-btn, 6px);
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-8, 8px);
   text-decoration: none;
-  transition: all 0.2s ease;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.15s ease;
+  border: 1px solid transparent;
 }
 
 .btn-cta-primary:hover {
-  background-color: #ECFDF5;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  background-color: var(--color-primary-hover, #173EAD);
 }
 
 .btn-cta-secondary {
-  color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: var(--color-dark-sub, #AAB4C5);
   font-size: 14.5px;
-  font-weight: 600;
-  padding: 13px 24px;
-  border-radius: 12px;
+  font-weight: var(--font-weight-medium, 500);
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: color 0.15s ease;
   display: inline-flex;
   align-items: center;
-  background: rgba(255, 255, 255, 0.05);
+  gap: var(--space-6, 6px);
 }
 
 .btn-cta-secondary:hover {
-  background-color: rgba(255, 255, 255, 0.15);
-  border-color: #FFFFFF;
-  transform: translateY(-1px);
+  color: var(--color-text-white, #FFFFFF);
 }
 
-/* === CỘT PHẢI: BẢNG SỐ LIỆU TRỰC QUAN === */
+/* === CỘT PHẢI: BẢNG SỐ LIỆU PHẲNG === */
 .employer-col-visual {
   display: flex;
   justify-content: center;
 }
 
-.visual-glass-panel {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(16px);
-  border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  padding: 30px;
+.visual-metrics-panel {
+  background-color: var(--color-dark-surface, #141E33);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-card, 8px);
+  padding: var(--space-24, 24px);
   width: 100%;
   max-width: 440px;
-  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.3);
 }
 
 .panel-header {
-  margin-bottom: 22px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-}
-
-.panel-status-indicator {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.live-pulse-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: #34D399;
-  box-shadow: 0 0 10px #34D399;
+  margin-bottom: var(--space-18, 18px);
+  padding-bottom: var(--space-12, 12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .panel-status-text {
-  font-size: 13px;
-  font-weight: 600;
-  color: #D1FAE5;
-  letter-spacing: 0.02em;
+  font-size: 13.5px;
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--color-text-white, #FFFFFF);
+  letter-spacing: 0.2px;
 }
 
 .kpi-metrics-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  margin-bottom: 22px;
+  gap: var(--space-12, 12px);
+  margin-bottom: var(--space-18, 18px);
 }
 
 .kpi-metric-box {
-  background: rgba(2, 44, 34, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 14px;
-  padding: 16px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-sm, 4px);
+  padding: var(--space-12, 12px) var(--space-14, 14px);
   display: flex;
   flex-direction: column;
-  transition: transform 0.2s ease;
-}
-
-.kpi-metric-box:hover {
-  transform: translateY(-2px);
-  background: rgba(2, 44, 34, 0.6);
 }
 
 .kpi-number {
-  font-size: 24px;
-  font-weight: 800;
-  color: #34D399;
-  line-height: 1.2;
+  font-size: 22px;
+  font-weight: var(--font-weight-bold, 700);
+  color: var(--color-text-white, #FFFFFF);
+  line-height: 1.25;
   margin-bottom: 4px;
+  font-variant-numeric: tabular-nums;
 }
 
 .kpi-label {
-  font-size: 12px;
-  color: #D1FAE5;
-  font-weight: 500;
+  font-size: 12.5px;
+  color: var(--color-dark-sub, #AAB4C5);
+  font-weight: var(--font-weight-normal, 400);
 }
 
 .panel-guarantee-note {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-8, 8px);
   font-size: 12.5px;
-  color: #A7F3D0;
-  padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--color-dark-sub, #AAB4C5);
+  padding-top: var(--space-12, 12px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .note-check-icon {
-  color: #34D399;
+  color: #38BDF8;
   flex-shrink: 0;
 }
 
-/* Responsive */
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
 @media (max-width: 1024px) {
   .employer-cta-two-col {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: var(--space-32, 32px);
   }
 
-  .visual-glass-panel {
+  .visual-metrics-panel {
     max-width: 100%;
   }
 }
 
 @media (max-width: 768px) {
   .employer-cta-section {
-    padding: 44px 0 60px 0;
+    padding: var(--space-40, 40px) 0 var(--space-48, 48px) 0;
   }
 
   .employer-cta-card {
-    padding: 32px 24px;
-    border-radius: 20px;
+    padding: var(--space-24, 24px) var(--space-20, 20px);
   }
 
   .employer-cta-title {
-    font-size: 24px;
+    font-size: 22px;
   }
 
   .employer-cta-actions {
     flex-direction: column;
     align-items: stretch;
     width: 100%;
+    gap: var(--space-12, 12px);
   }
 
-  .btn-cta-primary,
+  .btn-cta-primary {
+    justify-content: center;
+  }
+
   .btn-cta-secondary {
     justify-content: center;
   }
 
   .kpi-metrics-grid {
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    gap: var(--space-8, 8px);
   }
 }

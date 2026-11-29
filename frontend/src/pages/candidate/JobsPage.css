@@ -9,13 +9,13 @@
   padding-bottom: 64px;
 }
 
-/* 1. Header Hero Banner & Search */
+/* 1. Header Hero Banner & Search (Design Tokens Refactored) */
 .jobs-hero-header {
-  background: linear-gradient(135deg, #064E3B 0%, #065F46 60%, #047857 100%);
-  padding: 36px 0 44px;
+  background-color: var(--color-dark-bg, #0E1726);
+  padding: 38px 0 46px;
   color: #FFFFFF;
   position: relative;
-  box-shadow: 0 4px 20px rgba(6, 78, 59, 0.15);
+  border-bottom: 1px solid #1E293B;
 }
 
 .jobs-breadcrumb {
@@ -23,13 +23,14 @@
   align-items: center;
   gap: 8px;
   font-size: 13.5px;
-  color: #A7F3D0;
+  color: var(--color-dark-sub, #AAB4C5);
   margin-bottom: 20px;
 }
 
 .jobs-breadcrumb a {
-  color: #A7F3D0;
+  color: var(--color-dark-sub, #AAB4C5);
   transition: color 0.15s ease;
+  text-decoration: none;
 }
 
 .jobs-breadcrumb a:hover {
@@ -37,8 +38,8 @@
 }
 
 .breadcrumb-separator {
-  color: #6EE7B7;
-  opacity: 0.6;
+  color: #475569;
+  opacity: 0.8;
 }
 
 .breadcrumb-current {
@@ -52,7 +53,7 @@
 
 .jobs-page-title {
   font-size: 32px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.25;
   color: #FFFFFF;
   margin-bottom: 8px;
@@ -60,12 +61,12 @@
 }
 
 .jobs-page-title .title-highlight {
-  color: #6EE7B7;
+  color: #FFFFFF;
 }
 
 .jobs-page-subtitle {
   font-size: 15px;
-  color: #D1FAE5;
+  color: var(--color-dark-sub, #AAB4C5);
   margin-bottom: 24px;
   line-height: 1.5;
 }
@@ -75,9 +76,10 @@
   display: flex;
   align-items: center;
   background-color: #FFFFFF;
-  padding: 6px;
-  border-radius: 14px;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.25);
+  padding: 5px;
+  border-radius: var(--radius-btn, 6px);
+  border: 1px solid var(--color-border, #E2E5EA);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
   gap: 8px;
   max-width: 860px;
 }
@@ -98,7 +100,7 @@
 }
 
 .search-icon {
-  color: #9CA3AF;
+  color: #64748B;
   flex-shrink: 0;
 }
 
@@ -108,20 +110,25 @@
   border: none;
   outline: none;
   font-size: 14.5px;
-  color: #1F2937;
+  color: #17202E;
   font-weight: 500;
   background: transparent;
 }
 
+.search-input-group select option {
+  background-color: #FFFFFF;
+  color: #17202E;
+}
+
 .search-input-group input::placeholder {
-  color: #9CA3AF;
+  color: #8492A6;
   font-weight: 400;
 }
 
 .search-bar-divider {
   width: 1px;
   height: 28px;
-  background-color: #E5E7EB;
+  background-color: #E2E5EA;
   flex-shrink: 0;
 }
 
@@ -130,19 +137,20 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background-color: var(--color-primary);
+  background-color: var(--color-primary, #1F4FD8);
   color: #FFFFFF;
   padding: 12px 24px;
   font-size: 14.5px;
   font-weight: 600;
-  border-radius: 10px;
-  transition: all 0.2s ease;
+  border-radius: var(--radius-btn, 6px);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
   white-space: nowrap;
 }
 
 .jobs-search-btn:hover {
-  background-color: var(--color-primary-hover);
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+  background-color: var(--color-primary-hover, #173EAD);
 }
 
 /* 2. Main Layout (Bố cục 2 Cột) */
