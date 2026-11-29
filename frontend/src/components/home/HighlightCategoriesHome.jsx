@@ -1,29 +1,18 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import {
-  Monitor,
-  Calculator,
-  Megaphone,
-  ShoppingCart,
-  Building2,
-  Compass,
-  Briefcase,
-  Headphones,
-  LayoutGrid,
-  ArrowRight
-} from 'lucide-react';
+import { Icon } from '../Icon';
 import { HIGHLIGHT_CATEGORIES } from '../../data/homeConstants';
 import './HighlightCategoriesHome.css';
 
-const ICON_MAP = {
-  Monitor,
-  Calculator,
-  Megaphone,
-  ShoppingCart,
-  Building2,
-  Compass,
-  Briefcase,
-  Headphones,
+const CATEGORY_ICON_MAP = {
+  Monitor: 'industry-it',
+  Calculator: 'industry-finance',
+  Megaphone: 'industry-marketing',
+  ShoppingCart: 'industry-sales',
+  Building2: 'company-building',
+  Compass: 'industry-design',
+  Briefcase: 'briefcase',
+  Headphones: 'industry-support',
 };
 
 export const HighlightCategoriesHome = () => {
@@ -43,7 +32,7 @@ export const HighlightCategoriesHome = () => {
         {/* Section Header */}
         <div className="categories-section-head">
           <div className="categories-eyebrow-pill">
-            <LayoutGrid size={14} strokeWidth={2} />
+            <Icon name="industry-all" size={14} />
             <span>Thị trường lao động sôi động</span>
           </div>
           <h2 className="categories-section-title">Ngành nghề nổi bật</h2>
@@ -55,7 +44,6 @@ export const HighlightCategoriesHome = () => {
         {/* Lưới 4 cột x 2 hàng (8 ngành nghề) */}
         <div className="highlight-categories-grid">
           {HIGHLIGHT_CATEGORIES.map((cat) => {
-            const IconComponent = ICON_MAP[cat.iconName] || Briefcase;
             return (
               <div
                 key={cat.id}
@@ -71,14 +59,14 @@ export const HighlightCategoriesHome = () => {
                 }}
               >
                 <div className="category-tile-icon-box">
-                  <IconComponent size={24} strokeWidth={2} />
+                  <Icon name={CATEGORY_ICON_MAP[cat.iconName] || 'briefcase'} size={24} />
                 </div>
                 <div className="category-tile-info">
                   <h3 className="category-tile-title">{cat.name}</h3>
                   <span className="category-tile-jobs">{cat.subtitle}</span>
                 </div>
                 <div className="category-tile-arrow">
-                  <ArrowRight size={15} strokeWidth={2} />
+                  <Icon name="arrow-right" size={15} />
                 </div>
               </div>
             );

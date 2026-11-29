@@ -1,38 +1,23 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { apiClient } from '../../services/apiClient';
-import {
-  Search,
-  MapPin,
-  ChevronRight,
-  Monitor,
-  Calculator,
-  Megaphone,
-  ShoppingCart,
-  Building2,
-  Compass,
-  Headphones,
-  CheckCircle2,
-  ArrowRight,
-  Briefcase,
-  Users,
-} from 'lucide-react';
+import { Icon } from '../Icon';
 import {
   HERO_POPULAR_KEYWORDS,
   HERO_SIDEBAR_CATEGORIES,
 } from '../../data/homeConstants';
 import './HeroHomeSection.css';
 
-const ICON_MAP = {
-  Monitor,
-  Calculator,
-  Megaphone,
-  ShoppingCart,
-  Building2,
-  Compass,
-  Headphones,
-  Briefcase,
-  Users,
+const CATEGORY_ICON_MAP = {
+  Monitor: 'industry-it',
+  Calculator: 'industry-finance',
+  Megaphone: 'industry-marketing',
+  ShoppingCart: 'industry-sales',
+  Building2: 'company-building',
+  Compass: 'industry-design',
+  Headphones: 'industry-support',
+  Briefcase: 'briefcase',
+  Users: 'talent-pool',
 };
 
 export const HeroHomeSection = ({ onSearch }) => {
@@ -93,7 +78,7 @@ export const HeroHomeSection = ({ onSearch }) => {
               {/* Thanh tìm kiếm là điểm nhấn chính */}
               <form className="hero-search-bar" onSubmit={handleSubmit}>
                 <div className="search-field search-keyword">
-                  <Search size={18} className="search-field-icon" />
+                  <Icon name="job-search" size={18} className="search-field-icon" />
                   <input
                     type="text"
                     placeholder="Vị trí tuyển dụng, công nghệ (React, Java, Python...)"
@@ -106,7 +91,7 @@ export const HeroHomeSection = ({ onSearch }) => {
                 <div className="search-field-separator" />
 
                 <div className="search-field search-location">
-                  <MapPin size={18} className="search-field-icon" />
+                  <Icon name="location-pin" size={18} className="search-field-icon" />
                   <select
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
@@ -121,7 +106,7 @@ export const HeroHomeSection = ({ onSearch }) => {
                 </div>
 
                 <button type="submit" className="hero-search-btn">
-                  <Search size={16} strokeWidth={2.2} />
+                  <Icon name="job-search" size={16} strokeWidth={2} />
                   <span>Tìm việc IT</span>
                 </button>
               </form>
@@ -199,13 +184,12 @@ export const HeroHomeSection = ({ onSearch }) => {
                 <h2 className="docked-card-title">Danh mục nghề phổ biến</h2>
                 <Link to="/viec-lam" className="docked-view-all-link">
                   <span>Xem tất cả</span>
-                  <ChevronRight size={15} />
+                  <Icon name="chevron-right" size={14} />
                 </Link>
               </div>
 
               <ul className="docked-categories-list">
                 {HERO_SIDEBAR_CATEGORIES.map((cat) => {
-                  const IconComp = ICON_MAP[cat.icon] || Monitor;
                   return (
                     <li key={cat.id}>
                       <button
@@ -215,13 +199,13 @@ export const HeroHomeSection = ({ onSearch }) => {
                       >
                         <div className="cat-item-left">
                           <span className="cat-item-icon">
-                            <IconComp size={16} strokeWidth={1.8} />
+                            <Icon name={CATEGORY_ICON_MAP[cat.icon] || 'briefcase'} size={16} />
                           </span>
                           <span className="cat-item-name">{cat.name}</span>
                         </div>
                         <div className="cat-item-right">
                           <span className="cat-item-count">{cat.count}</span>
-                          <ChevronRight size={14} strokeWidth={2} className="cat-arrow" />
+                          <Icon name="chevron-right" size={14} className="cat-arrow" />
                         </div>
                       </button>
                     </li>
@@ -243,15 +227,15 @@ export const HeroHomeSection = ({ onSearch }) => {
 
                 <div className="career-perks-list">
                   <div className="career-perk-item">
-                    <CheckCircle2 size={16} strokeWidth={2} className="perk-icon" />
+                    <Icon name="check-circle" size={16} className="perk-icon" />
                     <span>Hơn 50+ mẫu CV chuyên nghiệp chuẩn ATS được các công ty công nghệ ưa chuộng</span>
                   </div>
                   <div className="career-perk-item">
-                    <CheckCircle2 size={16} strokeWidth={2} className="perk-icon" />
+                    <Icon name="check-circle" size={16} className="perk-icon" />
                     <span>Gợi ý việc làm phù hợp dựa trên tech stack, số năm kinh nghiệm và mức lương kỳ vọng</span>
                   </div>
                   <div className="career-perk-item">
-                    <CheckCircle2 size={16} strokeWidth={2} className="perk-icon" />
+                    <Icon name="check-circle" size={16} className="perk-icon" />
                     <span>Bảo mật thông tin cá nhân và chủ động bật/tắt trạng thái tìm việc linh hoạt</span>
                   </div>
                 </div>
@@ -259,7 +243,7 @@ export const HeroHomeSection = ({ onSearch }) => {
                 <div className="career-cta-row">
                   <Link to="/ung-vien/tao-cv" className="career-action-btn">
                     <span>Tạo CV ngay</span>
-                    <ArrowRight size={15} strokeWidth={2} />
+                    <Icon name="arrow-right" size={15} />
                   </Link>
                   <a href="#candidate-tools-section" className="career-secondary-link">
                     Xem công cụ ứng viên

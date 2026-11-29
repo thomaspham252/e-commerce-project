@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight, Building2, Crown, Loader2, ArrowRight } from 'lucide-react';
+import { Icon } from '../Icon';
 import { CompanyLogo } from '../common/CompanyLogo';
 import { companyService } from '../../services/companyService';
 import './FeaturedCompaniesHome.css';
@@ -110,12 +110,11 @@ export const FeaturedCompaniesHome = () => {
         {/* Trạng thái Loading */}
         {loading ? (
           <div className="top-employers-loading">
-            <Loader2 size={32} className="spin-loader" />
             <p>Đang tải danh sách nhà tuyển dụng hàng đầu...</p>
           </div>
         ) : companies.length === 0 ? (
           <div className="top-employers-empty">
-            <Building2 size={36} strokeWidth={1.5} />
+            <Icon name="company-building" size={36} />
             <p>Hiện chưa có thông tin nhà tuyển dụng tiêu biểu.</p>
             <Link to="/cong-ty" className="top-employers-explore-btn">
               Khám phá danh bạ công ty
@@ -137,7 +136,7 @@ export const FeaturedCompaniesHome = () => {
                   {showTopHiring && (
                     <div className="top-hiring-ribbon" title="Top Hiring Employer">
                       <span className="ribbon-text">TOP HIRING</span>
-                      <Crown size={11} strokeWidth={2.4} className="ribbon-crown" />
+                      <Icon name="crown" size={11} className="ribbon-crown" />
                     </div>
                   )}
 
@@ -197,12 +196,12 @@ export const FeaturedCompaniesHome = () => {
                         <div className="footer-job-badge">
                           <span className="live-pulse-dot" />
                           <span className="job-count-text">{comp.openJobsCount} Việc làm</span>
-                          <ChevronRight size={14} className="arrow-icon" />
+                          <Icon name="chevron-right" size={13} className="arrow-icon" />
                         </div>
                       ) : (
                         <div className="footer-view-company">
                           <span>Xem công ty</span>
-                          <ChevronRight size={14} className="arrow-icon" />
+                          <Icon name="chevron-right" size={13} className="arrow-icon" />
                         </div>
                       )}
                     </Link>
@@ -217,7 +216,7 @@ export const FeaturedCompaniesHome = () => {
         <div className="top-employers-bottom-bar">
           <Link to="/cong-ty" className="view-all-companies-btn">
             <span>Xem tất cả công ty</span>
-            <ArrowRight size={15} strokeWidth={2} />
+            <Icon name="arrow-right" size={15} />
           </Link>
         </div>
       </div>

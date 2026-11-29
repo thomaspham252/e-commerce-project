@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { BookOpen, Clock, ArrowRight, Calendar } from 'lucide-react';
+import { Icon } from '../Icon';
 import { CAREER_ARTICLES } from '../../data/homeConstants';
 import './CareerBlogHome.css';
 
@@ -12,7 +12,7 @@ export const CareerBlogHome = () => {
         <div className="blog-section-header">
           <div className="header-left-col">
             <div className="blog-eyebrow-pill">
-              <BookOpen size={14} strokeWidth={2} />
+              <Icon name="handbook-book" size={14} />
               <span>Cẩm nang nghề nghiệp</span>
             </div>
             <h2 className="blog-main-title">Kiến thức & Kinh nghiệm tuyển dụng</h2>
@@ -23,7 +23,7 @@ export const CareerBlogHome = () => {
 
           <Link to="/viec-lam" className="blog-view-all-link">
             <span>Khám phá cẩm nang</span>
-            <ArrowRight size={15} strokeWidth={2} />
+            <Icon name="arrow-right" size={15} />
           </Link>
         </div>
 
@@ -44,12 +44,12 @@ export const CareerBlogHome = () => {
               <div className="blog-card-body">
                 <div className="blog-card-meta">
                   <div className="meta-item">
-                    <Calendar size={13} strokeWidth={1.8} />
+                    <Icon name="interview-schedule" size={13} />
                     <span>{article.publishedAt}</span>
                   </div>
                   <span className="meta-dot" />
                   <div className="meta-item">
-                    <Clock size={13} strokeWidth={1.8} />
+                    <Icon name="work-hours" size={13} />
                     <span>{article.readTime}</span>
                   </div>
                 </div>
@@ -65,7 +65,7 @@ export const CareerBlogHome = () => {
                 <div className="blog-card-foot">
                   <Link to={article.link} className="blog-read-more-link">
                     <span>Đọc bài viết</span>
-                    <ArrowRight size={14} strokeWidth={2} />
+                    <Icon name="arrow-right" size={14} />
                   </Link>
                 </div>
               </div>

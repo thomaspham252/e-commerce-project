@@ -1,14 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { FileText, Sparkles, Building2, Calculator, ArrowRight, Wrench } from 'lucide-react';
+import { Icon } from '../Icon';
 import { CANDIDATE_TOOLS } from '../../data/homeConstants';
 import './CandidateToolsHome.css';
 
-const ICON_MAP = {
-  FileText,
-  Sparkles,
-  Building2,
-  Calculator,
+const TOOL_ICON_MAP = {
+  FileText: 'resume-cv',
+  Sparkles: 'ai-sparkle',
+  Building2: 'company-building',
+  Calculator: 'tool-salary-calc',
 };
 
 export const CandidateToolsHome = () => {
@@ -18,7 +18,7 @@ export const CandidateToolsHome = () => {
         {/* Section Header */}
         <div className="tools-section-head">
           <div className="tools-eyebrow-pill">
-            <Wrench size={14} strokeWidth={2} />
+            <Icon name="wrench" size={14} />
             <span>Hành trang nghề nghiệp</span>
           </div>
           <h2 className="tools-section-title">Công cụ đắc lực cho ứng viên</h2>
@@ -30,11 +30,11 @@ export const CandidateToolsHome = () => {
         {/* Lưới 4 cột công cụ */}
         <div className="candidate-tools-grid">
           {CANDIDATE_TOOLS.map((tool) => {
-            const IconComponent = ICON_MAP[tool.iconName] || FileText;
+            const iconName = TOOL_ICON_MAP[tool.iconName] || 'resume-cv';
             return (
               <div key={tool.id} className="candidate-tool-card">
                 <div className="tool-card-icon-box">
-                  <IconComponent size={24} strokeWidth={2} />
+                  <Icon name={iconName} size={24} />
                 </div>
 
                 <div className="tool-card-body">
@@ -45,7 +45,7 @@ export const CandidateToolsHome = () => {
                 <div className="tool-card-footer">
                   <Link to={tool.link} className="tool-action-link">
                     <span>{tool.actionText}</span>
-                    <ArrowRight size={15} strokeWidth={2} />
+                    <Icon name="arrow-right" size={15} />
                   </Link>
                 </div>
               </div>

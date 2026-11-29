@@ -1,15 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  Banknote,
-  MapPin,
-  Clock,
-  Heart,
-  ArrowRight,
-  Flame,
-  AlertCircle,
-  Briefcase,
-} from 'lucide-react';
+import { Icon } from '../Icon';
 import { CompanyLogo } from '../common/CompanyLogo';
 import { useSavedJobs } from '../../context/SavedJobsContext';
 import { jobService } from '../../services/jobService';
@@ -140,7 +131,7 @@ export const FeaturedJobsHome = () => {
 
             <Link to="/viec-lam" className="jobs-all-link">
               <span>Xem tất cả {totalJobs > 0 ? `(${totalJobs.toLocaleString('vi-VN')})` : ''}</span>
-              <ArrowRight size={15} strokeWidth={2} />
+              <Icon name="arrow-right" size={15} />
             </Link>
           </div>
         </div>
@@ -155,7 +146,7 @@ export const FeaturedJobsHome = () => {
         ) : error ? (
           /* Trạng thái Lỗi có nút thử lại */
           <div className="jobs-state-box">
-            <AlertCircle size={28} className="state-icon-error" />
+            <Icon name="alert-circle" size={28} className="state-icon-error" />
             <p className="state-message">{error}</p>
             <div className="state-actions">
               <button type="button" className="btn-state-retry" onClick={handleRetry}>
@@ -169,7 +160,7 @@ export const FeaturedJobsHome = () => {
         ) : jobs.length === 0 ? (
           /* Trạng thái Rỗng */
           <div className="jobs-state-box">
-            <Briefcase size={28} className="state-icon-empty" />
+            <Icon name="briefcase" size={28} className="state-icon-empty" />
             <p className="state-message">Hiện chưa có công việc nào theo tiêu chí được chọn.</p>
             <Link to="/viec-lam" className="btn-state-link">
               Khám phá toàn bộ việc làm
@@ -221,10 +212,12 @@ export const FeaturedJobsHome = () => {
                       title={saved ? 'Bỏ lưu việc làm' : 'Lưu việc làm'}
                       aria-label={saved ? 'Bỏ lưu việc làm' : 'Lưu việc làm'}
                     >
-                      <Heart
+                      <Icon
+                        name="heart-save"
                         size={17}
-                        strokeWidth={1.8}
                         className={saved ? 'heart-icon-fill' : 'heart-icon-outline'}
+                        fill={saved ? '#DC2626' : 'none'}
+                        color={saved ? '#DC2626' : 'currentColor'}
                       />
                     </button>
                   </div>
@@ -232,14 +225,14 @@ export const FeaturedJobsHome = () => {
                   {/* Hàng giữa: Lương nổi bật (#0F7B4F) + Cấp bậc + Hình thức + Địa điểm + Nhãn Hot nếu có */}
                   <div className="card-middle-group">
                     <div className="job-salary-box">
-                      <Banknote size={15} strokeWidth={2} className="salary-icon" />
+                      <Icon name="salary-money" size={15} className="salary-icon" />
                       <span className="salary-text">{job.salary}</span>
                     </div>
 
                     <div className="job-meta-pills">
                       {job.isHot && (
                         <span className="meta-badge badge-hot">
-                          <Flame size={12} strokeWidth={2.2} />
+                          <Icon name="hot-job" size={12} />
                           <span>Hot</span>
                         </span>
                       )}
@@ -252,7 +245,7 @@ export const FeaturedJobsHome = () => {
                         {workMode}
                       </span>
                       <span className="meta-badge badge-location">
-                        <MapPin size={12} strokeWidth={1.8} className="loc-pin" />
+                        <Icon name="location-pin" size={12} className="loc-pin" />
                         <span>{job.location}</span>
                       </span>
                     </div>
@@ -272,13 +265,13 @@ export const FeaturedJobsHome = () => {
                   {/* Hàng dưới: Thời gian đăng + Link xem chi tiết */}
                   <div className="card-bottom-group">
                     <div className="job-posted-time">
-                      <Clock size={13} strokeWidth={1.75} />
+                      <Icon name="work-hours" size={13} />
                       <span>{job.timeAgo || 'Vừa đăng'}</span>
                     </div>
 
                     <Link to={`/viec-lam/${job.id}`} className="job-detail-link">
                       <span>Chi tiết</span>
-                      <ArrowRight size={13} strokeWidth={2} />
+                      <Icon name="arrow-right" size={13} />
                     </Link>
                   </div>
                 </article>
