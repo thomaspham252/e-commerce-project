@@ -36,6 +36,9 @@ export const updateAuthSession = (updates) => {
 export const clearAuthSession = () => {
   localStorage.removeItem(AUTH_SESSION_KEY);
   sessionStorage.removeItem(AUTH_SESSION_KEY);
+  localStorage.removeItem('jobviet.candidateProfile');
+  localStorage.removeItem('jobviet.candidateCvDraft');
+  localStorage.removeItem('jobviet.candidateCvPhoto');
   window.dispatchEvent(new Event('auth-session-changed'));
 };
 

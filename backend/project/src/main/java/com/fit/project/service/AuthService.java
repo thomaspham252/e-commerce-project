@@ -201,6 +201,21 @@ public class AuthService {
     }
 
     private LoginResponse toLoginResponse(User user) {
-        return new LoginResponse(user.getId(), user.getEmail(), user.getRole(), user.isPasswordLoginEnabled());
+        String fullName = null;
+        String avatar = null;
+        if (user.getRole() == UserRole.CANDIDATE) {
+            var cp = candidateProfileRepository.findById(user.getId());
+            if (cp.isPresent()) {
+                fullName = cp.get().getFullName();
+                avatar = cp.get().getAvatar();
+            }
+        } else if (user.getRole() == UserRole.EMPLOYER) {
+            var c = companyRepository.findFirstByOwnerIdOrderByIdAsc(user.getId());
+            if (c.isPresent()) {
+                fullName = c.get().getName();
+                avatar = c.get().getLogo();
+            }
+        }
+        return new LoginResponse(user.getId(), user.getEmail(), user.getRole(), user.isPasswordLoginEnabled(), fullName, avatar);
     }
 }

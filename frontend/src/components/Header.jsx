@@ -28,11 +28,13 @@ const withCachedCandidateProfile = (user) => {
 
   try {
     const profile = JSON.parse(localStorage.getItem('jobviet.candidateProfile') || 'null');
-    if (profile?.email?.toLowerCase() !== user.email.toLowerCase()) return user;
+    if (!profile?.email || profile.email.toLowerCase() !== user.email.toLowerCase()) {
+      return user;
+    }
     return {
       ...user,
-      fullName: profile.fullName || user.fullName,
-      avatar: profile.avatarUrl || user.avatar,
+      fullName: user.fullName || profile.fullName,
+      avatar: user.avatar || profile.avatarUrl || profile.avatar,
     };
   } catch {
     return user;
@@ -113,6 +115,22 @@ export const Header = () => {
         if (Object.keys(updates).length > 0) {
           updateAuthSession(updates);
         }
+
+        try {
+          const cached = JSON.parse(localStorage.getItem('jobviet.candidateProfile') || 'null');
+          if (cached && cached.email && cached.email.toLowerCase() !== session.email?.toLowerCase()) {
+            localStorage.removeItem('jobviet.candidateProfile');
+          } else if (cached) {
+            localStorage.setItem('jobviet.candidateProfile', JSON.stringify({
+              ...cached,
+              email: session.email,
+              fullName: data.fullName || cached.fullName,
+              avatarUrl: data.avatar || cached.avatarUrl,
+            }));
+          }
+        } catch {
+          // ignore
+        }
       })
       .catch((error) => {
         console.warn('Không thể tải thông tin hồ sơ để hiển thị trong menu:', error);
@@ -163,7 +181,7 @@ export const Header = () => {
 
   const getDisplayName = (user) => {
     if (!user) return 'Người dùng';
-    return user.fullName?.trim() || user.name?.trim() || user.email || 'Người dùng';
+    return user.fullName?.trim() || user.name?.trim() || (user.email ? user.email.split('@')[0] : 'Người dùng');
   };
 
   const getAvatarLetter = (user) => {

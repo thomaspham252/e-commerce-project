@@ -150,17 +150,20 @@ export const CandidateDashboardPage = () => {
 
   // Dữ liệu hồ sơ người dùng lưu trong localStorage để luôn đồng bộ và nhất quán
   const [profile, setProfile] = useState(() => {
+    const session = getAuthSession();
     const saved = localStorage.getItem('jobviet.candidateProfile');
     if (saved) {
       try {
-        return JSON.parse(saved);
+        const parsed = JSON.parse(saved);
+        if (parsed?.email && session?.email && parsed.email.toLowerCase() === session.email.toLowerCase()) {
+          return parsed;
+        }
       } catch {
         // fallback
       }
     }
-    const session = getAuthSession();
     return {
-      fullName: session?.name || session?.fullName || 'Ứng viên',
+      fullName: session?.fullName || session?.name || 'Ứng viên',
       email: session?.email || '',
       phone: session?.phone || '',
       birthday: '',
@@ -417,8 +420,10 @@ export const CandidateDashboardPage = () => {
         let updatedFields = {};
         if (profData.status === 'fulfilled' && profData.value) {
           const p = profData.value;
+          const currentSession = getAuthSession();
           updatedFields = {
-            fullName: p.fullName || profile.fullName,
+            fullName: p.fullName || currentSession?.fullName || currentSession?.name || 'Ứng viên',
+            email: p.email || currentSession?.email || '',
             phone: p.phone ?? '',
             birthday: p.dob ?? '',
             gender: p.gender ?? '',
@@ -431,6 +436,12 @@ export const CandidateDashboardPage = () => {
             expectedSalary: p.expectedSalary ?? '',
             isSearchable: p.isSearchable ?? true,
           };
+          if (p.fullName && p.fullName !== currentSession?.fullName) {
+            updateAuthSession({
+              fullName: p.fullName,
+              avatar: p.avatar || currentSession?.avatar || '',
+            });
+          }
         }
 
         if (cvList.status === 'fulfilled' && Array.isArray(cvList.value) && cvList.value.length > 0) {
@@ -445,7 +456,11 @@ export const CandidateDashboardPage = () => {
         }
 
         if (Object.keys(updatedFields).length > 0) {
-          setProfile((prev) => ({ ...prev, ...updatedFields }));
+          setProfile((prev) => {
+            const next = { ...prev, ...updatedFields };
+            localStorage.setItem('jobviet.candidateProfile', JSON.stringify(next));
+            return next;
+          });
         }
       } catch (err) {
         console.warn('Không thể đồng bộ hồ sơ ứng viên từ backend:', err);
