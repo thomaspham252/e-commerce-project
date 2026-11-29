@@ -67,7 +67,7 @@ export const HeroHomeSection = ({ onSearch }) => {
           <div className="hero-grid-layout">
             {/* Cột trái (60%): Tiêu đề, Ô tìm kiếm điểm nhấn, Tech tags, Thống kê thực tế */}
             <div className="hero-col-left">
-              <h1 className="hero-title">
+              <h1 className="hero-title hero-home-title">
                 Việc làm IT cho lập trình viên Việt Nam
               </h1>
 
@@ -133,8 +133,8 @@ export const HeroHomeSection = ({ onSearch }) => {
                 <div className="hero-stats-row">
                   {stats.jobCount > 0 && (
                     <div className="hero-stat-item">
-                      <span className="stat-value">{stats.jobCount.toLocaleString('vi-VN')}</span>
-                      <span className="stat-label">Việc làm IT đang tuyển</span>
+                      <span className="hero-stat-value">{stats.jobCount.toLocaleString('vi-VN')}</span>
+                      <span className="hero-stat-label">Việc làm IT đang tuyển</span>
                     </div>
                   )}
                   {stats.jobCount > 0 && stats.companyCount > 0 && (
@@ -142,8 +142,8 @@ export const HeroHomeSection = ({ onSearch }) => {
                   )}
                   {stats.companyCount > 0 && (
                     <div className="hero-stat-item">
-                      <span className="stat-value">{stats.companyCount.toLocaleString('vi-VN')}</span>
-                      <span className="stat-label">Công ty công nghệ</span>
+                      <span className="hero-stat-value">{stats.companyCount.toLocaleString('vi-VN')}</span>
+                      <span className="hero-stat-label">Công ty công nghệ</span>
                     </div>
                   )}
                   {stats.companyCount > 0 && stats.candidateCount > 0 && (
@@ -151,8 +151,8 @@ export const HeroHomeSection = ({ onSearch }) => {
                   )}
                   {stats.candidateCount > 0 && (
                     <div className="hero-stat-item">
-                      <span className="stat-value">{stats.candidateCount.toLocaleString('vi-VN')}</span>
-                      <span className="stat-label">Lập trình viên tham gia</span>
+                      <span className="hero-stat-value">{stats.candidateCount.toLocaleString('vi-VN')}</span>
+                      <span className="hero-stat-label">Lập trình viên tham gia</span>
                     </div>
                   )}
                 </div>

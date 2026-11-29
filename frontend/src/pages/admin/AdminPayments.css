@@ -92,13 +92,13 @@
   flex-direction: column;
 }
 
-.stat-label {
+.stat-info .stat-label {
   font-size: 12px;
   color: #64748B;
   font-weight: 500;
 }
 
-.stat-value {
+.stat-info .stat-value {
   font-size: 20px;
   font-weight: 800;
   color: #0F172A;
