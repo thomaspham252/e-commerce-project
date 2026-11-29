@@ -3,13 +3,15 @@
  */
 
 export const HERO_POPULAR_KEYWORDS = [
+  'Java',
   'ReactJS',
-  'Java Backend',
-  'Marketing Executive',
-  'Kế toán tổng hợp',
-  'Data Analyst',
-  'Chăm sóc khách hàng',
-  'UI/UX Designer',
+  'Python',
+  'NodeJS',
+  '.NET',
+  'Golang',
+  'Frontend',
+  'Backend',
+  'DevOps',
 ];
 
 export const HERO_SIDEBAR_CATEGORIES = [

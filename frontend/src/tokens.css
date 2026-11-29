@@ -1,0 +1,116 @@
+/**
+ * JobViet Design Tokens
+ * Định nghĩa toàn bộ hệ thống màu sắc, kiểu chữ, khoảng cách và bán kính bo góc.
+ * Tuân thủ nghiêm ngặt nguyên tắc: Gọn, rõ, đáng tin, ưu tiên thông tin thực tế.
+ */
+
+:root {
+  /* ==========================================================================
+     1. COLOR PALETTE (Bảng màu chuẩn sản phẩm tuyển dụng IT)
+     ========================================================================== */
+  
+  /* Nền tối phẳng (Hero, Banner NTD, Footer) */
+  --color-dark-bg: #0E1726;
+  --color-dark-surface: #141E33;
+  --color-dark-border: rgba(255, 255, 255, 0.12);
+  --color-dark-sub: #AAB4C5;
+  --color-dark-muted: #64748B;
+
+  /* Màu chủ đạo / Tương tác (Nút chính, Link, Tab đang chọn) */
+  --color-primary: #1F4FD8;
+  --color-primary-hover: #173EAD;
+  --color-primary-active: #13328C;
+  --color-primary-light: #EEF2FF;
+  --color-primary-border: #C7D2FE;
+
+  /* Màu sắc chức năng / Ngữ cảnh */
+  --color-salary: #0F7B4F;          /* Mức lương nổi bật */
+  --color-salary-bg: #F0FDF4;
+  --color-salary-border: #BBF7D0;
+
+  --color-hot: #B45309;             /* Nhãn Hot / Gấp */
+  --color-hot-bg: #FEF3C7;
+  --color-hot-border: #FDE68A;
+
+  --color-danger: #DC2626;          /* Báo lỗi, xóa, bỏ lưu */
+  --color-danger-bg: #FEF2F2;
+
+  /* Nền trang & Bề mặt Card (Phần lớn diện tích là trắng và xám) */
+  --color-page-bg: #F6F7F9;         /* Nền toàn trang */
+  --color-card-bg: #FFFFFF;         /* Nền card */
+  --color-surface-hover: #F8FAFC;
+  
+  /* Đường viền 1px */
+  --color-border: #E2E5EA;
+  --color-border-hover: #CBD5E1;
+  --color-border-dark: #94A3B8;
+
+  /* Màu chữ phân cấp (Tương phản WCAG AA) */
+  --color-text-main: #17202E;       /* Tiêu đề & Nội dung chính */
+  --color-text-sub: #556070;        /* Phụ đề, nhãn, thông số */
+  --color-text-muted: #8492A6;      /* Placeholder, thời gian phụ */
+  --color-text-white: #FFFFFF;
+
+  /* ==========================================================================
+     2. TYPOGRAPHY (Font Be Vietnam Pro)
+     ========================================================================== */
+  --font-family-base: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  
+  --font-size-h1: 42px;             /* H1 Hero (40-44px) */
+  --line-height-h1: 1.25;
+  
+  --font-size-h2: 26px;             /* H2 Section (24-28px) */
+  --line-height-h2: 1.35;
+
+  --font-size-h3: 17px;             /* H3 Card / Sub-heading */
+  --line-height-h3: 1.4;
+
+  --font-size-body: 15px;           /* Nội dung chính (14-16px) */
+  --line-height-body: 1.55;
+
+  --font-size-sm: 13.5px;           /* Meta tag, thông số, nhãn phụ */
+  --line-height-sm: 1.45;
+
+  --font-size-xs: 12px;             /* Badge, tech tag */
+  --line-height-xs: 1.4;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* ==========================================================================
+     3. RADIUS & ELEVATION (Hình khối tối giản, phẳng)
+     ========================================================================== */
+  --radius-sm: 4px;                 /* Tag kỹ năng, nhãn nhỏ */
+  --radius-btn: 6px;                /* Nút bấm, input, select */
+  --radius-card: 8px;               /* Card nội dung */
+  --radius-round: 9999px;
+
+  /* Card dùng viền 1px, chỉ đổ bóng nhẹ khi hover hoặc với dropdown */
+  --shadow-none: none;
+  --shadow-card-hover: 0 4px 12px rgba(14, 23, 38, 0.06);
+  --shadow-dropdown: 0 8px 24px rgba(14, 23, 38, 0.08);
+
+  /* ==========================================================================
+     4. SPACING & LAYOUT (Bội số của 4)
+     ========================================================================== */
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-56: 56px;
+  --space-64: 64px;
+
+  --header-height: 64px;
+  --container-max-width: 1240px;
+  --section-gap: 60px;              /* Khoảng cách giữa các section (56-64px) */
+}
