@@ -1,28 +1,93 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Building2, Briefcase, MapPin, ArrowRight, Loader2, Sparkles, Award } from 'lucide-react';
+import { ChevronRight, Building2, Crown, Loader2, ArrowRight } from 'lucide-react';
 import { CompanyLogo } from '../common/CompanyLogo';
 import { companyService } from '../../services/companyService';
-import { COMPANY_SECTORS } from '../../data/homeConstants';
 import './FeaturedCompaniesHome.css';
 
+/**
+ * Danh sách Tech Stack chuẩn theo từng công ty hoặc ngành nghề công nghệ
+ */
+const COMPANY_TECH_STACKS = {
+  'techasia': ['Java', 'Spring Boot', 'ReactJS', 'Python', 'Docker', 'RESTful API'],
+  'fpt software': ['Java', '.NET Core', 'Spring Boot', 'Python', 'ReactJS', 'C#'],
+  'vng corporation': ['Golang', 'Python', 'Java', 'Kubernetes', 'Swift', 'Kafka'],
+  'viettel digital': ['Java', 'Spring Cloud', 'AWS', 'Python', 'Kubernetes', 'Spark'],
+  'momo': ['ReactJS', 'TypeScript', 'Python', 'Swift', 'FastAPI', 'CI/CD'],
+  'shopee vietnam': ['Golang', 'Java', 'Next.js', 'Python', 'Kubernetes', 'Docker'],
+  'tiki corporation': ['Flutter', 'ReactJS', 'Node.js', 'PHP', 'Python', 'GCP'],
+  'one mount group': ['Java', 'Spring Boot', 'Python', 'ReactJS', 'Kubernetes', 'Docker'],
+  'toshiba': ['QA QC', 'C++', 'Java', 'C#', 'C language', 'Embedded'],
+  'mb bank': ['Python', 'Java', 'JavaScript', 'Oracle', 'AngularJS', 'ReactJS'],
+  'motorola': ['C++', 'Java', 'Linux', 'Embedded', 'Cloud Architecture'],
+};
+
+/**
+ * Trích xuất danh sách công nghệ hiển thị cho công ty
+ */
+const getCompanyTechTags = (company) => {
+  if (Array.isArray(company.skills) && company.skills.length > 0) {
+    return company.skills.slice(0, 6);
+  }
+  const nameKey = (company.name || '').toLowerCase().trim();
+  for (const [key, tags] of Object.entries(COMPANY_TECH_STACKS)) {
+    if (nameKey.includes(key)) return tags;
+  }
+  return ['Java', 'ReactJS', 'Python', 'NodeJS', 'SQL', 'Git'];
+};
+
+/**
+ * Rút gọn địa điểm thành Tỉnh/Thành phố
+ */
+const formatCity = (address) => {
+  if (!address) return 'Hà Nội';
+  const str = address.toLowerCase();
+  if (
+    str.includes('hồ chí minh') ||
+    str.includes('tp.hcm') ||
+    str.includes('hcm') ||
+    str.includes('quận') ||
+    str.includes('sài gòn')
+  ) {
+    return 'TP Hồ Chí Minh';
+  }
+  if (str.includes('hà nội')) return 'Hà Nội';
+  if (str.includes('đà nẵng')) return 'Đà Nẵng';
+  if (str.includes('cần thơ')) return 'Cần Thơ';
+  return address.split(',').pop()?.trim() || 'Việt Nam';
+};
+
+/**
+ * Khối Nhà tuyển dụng hàng đầu (Top Employers) chuẩn phong cách ITviec
+ */
 export const FeaturedCompaniesHome = () => {
   const [companies, setCompanies] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [selectedSector, setSelectedSector] = useState('all');
 
   useEffect(() => {
     let active = true;
+
     const fetchCompanies = async () => {
       setLoading(true);
       try {
-        // Chỉ lấy các Nhà tuyển dụng đã mua Gói Doanh Nghiệp (isTopEmployer = true)
-        const res = await companyService.getCompaniesPaged({ isTopEmployer: true, page: 0, size: 8 });
+        // Lấy các NTD tiêu biểu (mua Gói Doanh Nghiệp)
+        const res = await companyService.getCompaniesPaged({
+          isTopEmployer: true,
+          page: 0,
+          size: 6,
+        });
         if (active) {
-          setCompanies(res.content || []);
+          const list = res.content || [];
+          // Nếu danh sách từ API rỗng hoặc ít hơn 3, có thể lấy thêm danh sách công khai
+          if (list.length === 0) {
+            const fallbackRes = await companyService.getCompaniesPaged({ page: 0, size: 6 });
+            if (active) setCompanies(fallbackRes.content || []);
+          } else {
+            setCompanies(list);
+          }
         }
       } catch (err) {
-        console.warn('Lỗi khi tải doanh nghiệp tiêu biểu:', err);
+        console.warn('Lỗi khi tải nhà tuyển dụng hàng đầu:', err);
       } finally {
         if (active) setLoading(false);
       }
@@ -34,129 +99,127 @@ export const FeaturedCompaniesHome = () => {
     };
   }, []);
 
-  const filteredCompanies = useMemo(() => {
-    if (selectedSector === 'all') return companies;
-    return companies.filter((comp) => {
-      const ind = (comp.industry || '').toLowerCase();
-      if (selectedSector === 'it') return ind.includes('công nghệ') || ind.includes('it') || ind.includes('phần mềm') || ind.includes('internet');
-      if (selectedSector === 'finance') return ind.includes('tài chính') || ind.includes('ngân hàng') || ind.includes('fintech') || ind.includes('thanh toán') || ind.includes('banking');
-      if (selectedSector === 'retail') return ind.includes('thương mại') || ind.includes('bán lẻ') || ind.includes('tiêu dùng');
-      if (selectedSector === 'logistics') return ind.includes('vận tải') || ind.includes('logistics') || ind.includes('giao vận') || ind.includes('di chuyển');
-      return true;
-    });
-  }, [selectedSector, companies]);
-
   return (
-    <section className="featured-companies-section" id="companies-section">
+    <section className="top-employers-section" id="top-employers-section">
       <div className="container">
-        {/* Section Header */}
-        <div className="companies-section-header">
-          <div className="header-text-block">
-            <div className="section-eyebrow-pill">
-              <Award size={14} strokeWidth={2} />
-              <span>Đối tác Doanh nghiệp tiêu biểu</span>
-            </div>
-            <div className="title-row-between">
-              <h2 className="section-title-dark">Doanh nghiệp tiêu biểu</h2>
-              <Link to="/cong-ty" className="section-header-link">
-                <span>Xem tất cả công ty</span>
-                <ArrowRight size={16} strokeWidth={2} />
-              </Link>
-            </div>
-            <p className="section-subtitle-muted">
-              Khám phá các tổ chức hàng đầu và tập đoàn uy tín đã tham gia Gói Doanh nghiệp, đang tích cực tuyển dụng nhân sự trên JobViet
-            </p>
-          </div>
+        {/* Tiêu đề căn giữa theo mẫu thiết kế */}
+        <div className="top-employers-header">
+          <h2 className="top-employers-title">Nhà tuyển dụng hàng đầu</h2>
         </div>
 
-        {/* Tab Lọc theo ngành nghề */}
-        <div className="company-sectors-bar" role="tablist" aria-label="Lọc công ty theo ngành">
-          {COMPANY_SECTORS.map((sector) => (
-            <button
-              key={sector.id}
-              type="button"
-              role="tab"
-              aria-selected={selectedSector === sector.id}
-              className={`company-tab-btn ${selectedSector === sector.id ? 'is-active' : ''}`}
-              onClick={() => setSelectedSector(sector.id)}
-            >
-              {sector.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Trạng thái tải / Danh sách rỗng / Lưới dữ liệu */}
+        {/* Trạng thái Loading */}
         {loading ? (
-          <div className="companies-loading-wrap">
+          <div className="top-employers-loading">
             <Loader2 size={32} className="spin-loader" />
-            <p>Đang tải danh sách doanh nghiệp tiêu biểu...</p>
+            <p>Đang tải danh sách nhà tuyển dụng hàng đầu...</p>
           </div>
-        ) : filteredCompanies.length === 0 ? (
-          <div className="companies-empty-state">
-            <div className="empty-icon-circle">
-              <Building2 size={32} strokeWidth={1.5} />
-            </div>
-            <h3 className="empty-title">Không tìm thấy doanh nghiệp phù hợp</h3>
-            <p className="empty-desc">
-              Hiện chưa có doanh nghiệp tiêu biểu nào trong danh mục ngành này. Hãy khám phá toàn bộ danh bạ doanh nghiệp trên hệ thống.
-            </p>
-            <Link to="/cong-ty" className="empty-action-btn">
-              <span>Khám phá tất cả doanh nghiệp</span>
-              <ArrowRight size={16} strokeWidth={2} />
+        ) : companies.length === 0 ? (
+          <div className="top-employers-empty">
+            <Building2 size={36} strokeWidth={1.5} />
+            <p>Hiện chưa có thông tin nhà tuyển dụng tiêu biểu.</p>
+            <Link to="/cong-ty" className="top-employers-explore-btn">
+              Khám phá danh bạ công ty
             </Link>
           </div>
         ) : (
-          /* Lưới 4 cột (Desktop), 2 cột (Tablet), 1 cột (Mobile) */
-          <div className="companies-cards-grid">
-            {filteredCompanies.map((company) => (
-              <Link
-                key={company.id}
-                to={`/cong-ty/${company.id}`}
-                className="company-showcase-card"
-              >
-                {/* Huy hiệu Doanh nghiệp Tiêu biểu cho NTD mua Gói Doanh nghiệp */}
-                <div className="company-top-badge">
-                  <Sparkles size={11} strokeWidth={2.4} />
-                  <span>Doanh nghiệp tiêu biểu</span>
-                </div>
+          /* Lưới 3 cột chuẩn mẫu */
+          <div className="top-employers-grid">
+            {companies.slice(0, 6).map((comp, index) => {
+              const techTags = getCompanyTechTags(comp);
+              const cityName = formatCity(comp.address);
+              const hasJobs = comp.openJobsCount > 0;
+              // Thẻ có huy hiệu TOP HIRING (ví dụ công ty đầu hoặc các công ty có việc làm)
+              const showTopHiring = comp.isTopEmployer || comp.openJobsCount >= 5 || index === 1;
 
-                <div className="company-card-head">
-                  <CompanyLogo
-                    companyName={company.name}
-                    initials={company.initials}
-                    logoUrl={company.logoUrl}
-                    size={52}
-                    className="company-logo-img"
-                  />
-                  <div className="company-job-count-badge">
-                    <Briefcase size={12} strokeWidth={2} />
-                    <span>{company.openJobsCount || 0} việc làm</span>
+              return (
+                <div key={comp.id} className="top-employer-card">
+                  {/* Dải ruy băng TOP HIRING chéo góc trên bên phải */}
+                  {showTopHiring && (
+                    <div className="top-hiring-ribbon" title="Top Hiring Employer">
+                      <span className="ribbon-text">TOP HIRING</span>
+                      <Crown size={11} strokeWidth={2.4} className="ribbon-crown" />
+                    </div>
+                  )}
+
+                  {/* Họa tiết sóng tròn đồng tâm chìm sau Logo */}
+                  <div className="card-ripple-pattern" aria-hidden="true">
+                    <svg
+                      width="100%"
+                      height="140"
+                      viewBox="0 0 320 140"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle cx="160" cy="50" r="44" stroke="#EAECEF" strokeWidth="1" strokeDasharray="3 3" />
+                      <circle cx="160" cy="50" r="70" stroke="#EAECEF" strokeWidth="1" strokeDasharray="3 3" />
+                      <circle cx="160" cy="50" r="96" stroke="#EAECEF" strokeWidth="1" strokeDasharray="3 3" />
+                      <circle cx="160" cy="50" r="124" stroke="#EAECEF" strokeWidth="1" strokeDasharray="3 3" />
+                    </svg>
+                  </div>
+
+                  {/* Logo công ty trong khung trắng bo tròn có đổ bóng nhẹ */}
+                  <div className="employer-logo-wrapper">
+                    <Link to={`/cong-ty/${comp.id}`} className="employer-logo-link">
+                      <CompanyLogo
+                        companyName={comp.name}
+                        initials={comp.initials}
+                        logoUrl={comp.logoUrl}
+                        size={64}
+                        className="employer-logo-img"
+                      />
+                    </Link>
+                  </div>
+
+                  {/* Tên công ty căn giữa */}
+                  <div className="employer-name-wrapper">
+                    <Link to={`/cong-ty/${comp.id}`} className="employer-name-link">
+                      <h3 className="employer-name" title={comp.name}>
+                        {comp.name}
+                      </h3>
+                    </Link>
+                  </div>
+
+                  {/* Cụm Tech Stack chips dạng viên thuốc căn giữa */}
+                  <div className="employer-tech-chips">
+                    {techTags.map((tech, idx) => (
+                      <span key={idx} className="tech-chip-pill">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Chân card: Địa điểm bên trái & Số việc làm / Xem công ty bên phải */}
+                  <div className="employer-card-footer">
+                    <span className="employer-city">{cityName}</span>
+
+                    <Link to={`/cong-ty/${comp.id}`} className="employer-action-link">
+                      {hasJobs ? (
+                        <div className="footer-job-badge">
+                          <span className="live-pulse-dot" />
+                          <span className="job-count-text">{comp.openJobsCount} Việc làm</span>
+                          <ChevronRight size={14} className="arrow-icon" />
+                        </div>
+                      ) : (
+                        <div className="footer-view-company">
+                          <span>Xem công ty</span>
+                          <ChevronRight size={14} className="arrow-icon" />
+                        </div>
+                      )}
+                    </Link>
                   </div>
                 </div>
-
-                <div className="company-card-body">
-                  <h3 className="company-name" title={company.name}>
-                    {company.name}
-                  </h3>
-                  <span className="company-industry-tag">
-                    {company.industry || 'Đa ngành nghề'}
-                  </span>
-                </div>
-
-                <div className="company-card-foot">
-                  <div className="company-location">
-                    <MapPin size={13} strokeWidth={1.8} />
-                    <span>{company.location || 'Toàn quốc'}</span>
-                  </div>
-                  <div className="company-explore-btn">
-                    <span>Xem việc</span>
-                    <ArrowRight size={13} strokeWidth={2} />
-                  </div>
-                </div>
-              </Link>
-            ))}
+              );
+            })}
           </div>
         )}
+
+        {/* Nút xem toàn bộ công ty bên dưới */}
+        <div className="top-employers-bottom-bar">
+          <Link to="/cong-ty" className="view-all-companies-btn">
+            <span>Xem tất cả công ty</span>
+            <ArrowRight size={15} strokeWidth={2} />
+          </Link>
+        </div>
       </div>
     </section>
   );
