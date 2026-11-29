@@ -6,6 +6,7 @@ import com.fit.project.dto.company.*;
 import com.fit.project.entity.*;
 import com.fit.project.enums.JobStatus;
 import com.fit.project.enums.ReviewStatus;
+import com.fit.project.enums.SubscriptionStatus;
 import com.fit.project.enums.VerificationStatus;
 import com.fit.project.exception.ApiException;
 import com.fit.project.repository.*;
@@ -24,9 +25,11 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.time.LocalDateTime;
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -40,6 +43,7 @@ public class CompanyPublicService {
     private final UserRepository userRepository;
     private final CandidateProfileRepository candidateProfileRepository;
     private final ApplicationRepository applicationRepository;
+    private final SubscriptionRepository subscriptionRepository;
 
     private static final String ML_SENTIMENT_URL = "http://localhost:8000/api/sentiment/predict";
     private final HttpClient httpClient = HttpClient.newBuilder()
@@ -99,7 +103,7 @@ public class CompanyPublicService {
             int page,
             int size
     ) {
-        return getPublicCompanies(keyword, industry, location, null, null, "latest", page, size);
+        return getPublicCompanies(keyword, industry, location, null, null, "latest", null, page, size);
     }
 
     @Transactional(readOnly = true)
@@ -110,6 +114,21 @@ public class CompanyPublicService {
             String companySize,
             String status,
             String sort,
+            int page,
+            int size
+    ) {
+        return getPublicCompanies(keyword, industry, location, companySize, status, sort, null, page, size);
+    }
+
+    @Transactional(readOnly = true)
+    public PageResponse<CompanySummaryResponse> getPublicCompanies(
+            String keyword,
+            String industry,
+            String location,
+            String companySize,
+            String status,
+            String sort,
+            Boolean isTopEmployer,
             int page,
             int size
     ) {
@@ -147,13 +166,33 @@ public class CompanyPublicService {
                     .toList();
         }
 
+        LocalDateTime now = LocalDateTime.now();
+        Set<Integer> ownerIds = allMatching.stream()
+                .map(c -> c.getOwner() != null ? c.getOwner().getId() : null)
+                .filter(Objects::nonNull)
+                .collect(Collectors.toSet());
+
+        List<Subscription> activeSubs = ownerIds.isEmpty() ? Collections.emptyList()
+                : subscriptionRepository.findInEffectForEmployers(ownerIds, SubscriptionStatus.ACTIVE, now);
+
+        Set<Integer> topEmployerOwnerIds = activeSubs.stream()
+                .filter(s -> s.getPackageEntity() != null && Boolean.TRUE.equals(s.getPackageEntity().getIsTopEmployer()))
+                .map(s -> s.getEmployer().getId())
+                .collect(Collectors.toSet());
+
         List<CompanySummaryResponse> responses = new ArrayList<>(allMatching.stream().map(c -> {
             long openJobsCount = jobRepository.countByCompanyIdAndStatus(c.getId(), JobStatus.OPEN);
             long reviewCount = reviewRepository.countByCompanyIdAndStatus(c.getId(), ReviewStatus.visible);
             Double avg = reviewRepository.calculateAverageRating(c.getId(), ReviewStatus.visible);
             Double rating = (reviewCount > 0 && avg != null) ? Math.round(avg * 10.0) / 10.0 : null;
-            return CompanySummaryResponse.of(c, openJobsCount, rating, reviewCount);
+            Integer ownerId = c.getOwner() != null ? c.getOwner().getId() : null;
+            boolean isTop = ownerId != null && topEmployerOwnerIds.contains(ownerId);
+            return CompanySummaryResponse.of(c, openJobsCount, rating, reviewCount, isTop);
         }).toList());
+
+        if (Boolean.TRUE.equals(isTopEmployer)) {
+            responses.removeIf(c -> !Boolean.TRUE.equals(c.isTopEmployer()));
+        }
 
         if ("high_rating".equalsIgnoreCase(status)) {
             responses.removeIf(c -> c.rating() == null || c.rating() < 4.5);
@@ -172,6 +211,16 @@ public class CompanyPublicService {
             case "name_asc" -> responses.sort((a, b) -> a.name().compareToIgnoreCase(b.name()));
             default -> responses.sort((a, b) -> Integer.compare(b.id(), a.id()));
         }
+
+        // Ưu tiên hiển thị Doanh nghiệp tiêu biểu (mua gói Doanh nghiệp có isTopEmployer = true) lên trước
+        responses.sort((a, b) -> {
+            boolean aTop = Boolean.TRUE.equals(a.isTopEmployer());
+            boolean bTop = Boolean.TRUE.equals(b.isTopEmployer());
+            if (aTop != bTop) {
+                return bTop ? 1 : -1;
+            }
+            return 0;
+        });
 
         int totalElements = responses.size();
         int pageSize = Math.max(1, size);
@@ -213,6 +262,13 @@ public class CompanyPublicService {
         long positiveReviews = breakdown.get(4) + breakdown.get(5);
         Integer recommendRate = reviewCount > 0 ? (int) Math.round((double) positiveReviews * 100.0 / reviewCount) : null;
 
+        Integer ownerId = company.getOwner() != null ? company.getOwner().getId() : null;
+        boolean isTop = false;
+        if (ownerId != null) {
+            List<Subscription> subs = subscriptionRepository.findInEffect(ownerId, SubscriptionStatus.ACTIVE, LocalDateTime.now());
+            isTop = subs.stream().anyMatch(s -> s.getPackageEntity() != null && Boolean.TRUE.equals(s.getPackageEntity().getIsTopEmployer()));
+        }
+
         return new CompanyDetailResponse(
                 company.getId(),
                 company.getName(),
@@ -230,7 +286,8 @@ public class CompanyPublicService {
                 recommendRate,
                 breakdown,
                 openJobs,
-                reviews
+                reviews,
+                isTop
         );
     }
 

@@ -23,11 +23,12 @@ public class CompanyController {
             @RequestParam(required = false) String location,
             @RequestParam(required = false) String companySize,
             @RequestParam(required = false) String status,
+            @RequestParam(required = false) Boolean isTopEmployer,
             @RequestParam(defaultValue = "latest") String sort,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "8") int size
     ) {
-        return companyService.getPublicCompanies(keyword, industry, location, companySize, status, sort, page, size);
+        return companyService.getPublicCompanies(keyword, industry, location, companySize, status, sort, isTopEmployer, page, size);
     }
 
     @GetMapping("/{id}")

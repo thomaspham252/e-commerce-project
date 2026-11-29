@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { Building2, Briefcase, MapPin, ArrowRight, Loader2, Sparkles } from 'lucide-react';
+import { Building2, Briefcase, MapPin, ArrowRight, Loader2, Sparkles, Award } from 'lucide-react';
 import { CompanyLogo } from '../common/CompanyLogo';
 import { companyService } from '../../services/companyService';
 import { COMPANY_SECTORS } from '../../data/homeConstants';
@@ -16,12 +16,13 @@ export const FeaturedCompaniesHome = () => {
     const fetchCompanies = async () => {
       setLoading(true);
       try {
-        const res = await companyService.getCompaniesPaged({ page: 0, size: 8 });
+        // Chỉ lấy các Nhà tuyển dụng đã mua Gói Doanh Nghiệp (isTopEmployer = true)
+        const res = await companyService.getCompaniesPaged({ isTopEmployer: true, page: 0, size: 8 });
         if (active) {
           setCompanies(res.content || []);
         }
       } catch (err) {
-        console.warn('Lỗi khi tải doanh nghiệp:', err);
+        console.warn('Lỗi khi tải doanh nghiệp tiêu biểu:', err);
       } finally {
         if (active) setLoading(false);
       }
@@ -37,10 +38,10 @@ export const FeaturedCompaniesHome = () => {
     if (selectedSector === 'all') return companies;
     return companies.filter((comp) => {
       const ind = (comp.industry || '').toLowerCase();
-      if (selectedSector === 'it') return ind.includes('công nghệ') || ind.includes('it') || ind.includes('phần mềm');
-      if (selectedSector === 'finance') return ind.includes('tài chính') || ind.includes('ngân hàng');
+      if (selectedSector === 'it') return ind.includes('công nghệ') || ind.includes('it') || ind.includes('phần mềm') || ind.includes('internet');
+      if (selectedSector === 'finance') return ind.includes('tài chính') || ind.includes('ngân hàng') || ind.includes('fintech') || ind.includes('thanh toán') || ind.includes('banking');
       if (selectedSector === 'retail') return ind.includes('thương mại') || ind.includes('bán lẻ') || ind.includes('tiêu dùng');
-      if (selectedSector === 'logistics') return ind.includes('vận tải') || ind.includes('logistics');
+      if (selectedSector === 'logistics') return ind.includes('vận tải') || ind.includes('logistics') || ind.includes('giao vận') || ind.includes('di chuyển');
       return true;
     });
   }, [selectedSector, companies]);
@@ -52,8 +53,8 @@ export const FeaturedCompaniesHome = () => {
         <div className="companies-section-header">
           <div className="header-text-block">
             <div className="section-eyebrow-pill">
-              <Building2 size={14} strokeWidth={2} />
-              <span>Đối tác tuyển dụng chiến lược</span>
+              <Award size={14} strokeWidth={2} />
+              <span>Đối tác Doanh nghiệp tiêu biểu</span>
             </div>
             <div className="title-row-between">
               <h2 className="section-title-dark">Doanh nghiệp tiêu biểu</h2>
@@ -63,7 +64,7 @@ export const FeaturedCompaniesHome = () => {
               </Link>
             </div>
             <p className="section-subtitle-muted">
-              Khám phá các tổ chức hàng đầu và tập đoàn đa quốc gia đang tích cực tuyển dụng nhân sự trên JobViet
+              Khám phá các tổ chức hàng đầu và tập đoàn uy tín đã tham gia Gói Doanh nghiệp, đang tích cực tuyển dụng nhân sự trên JobViet
             </p>
           </div>
         </div>
@@ -97,7 +98,7 @@ export const FeaturedCompaniesHome = () => {
             </div>
             <h3 className="empty-title">Không tìm thấy doanh nghiệp phù hợp</h3>
             <p className="empty-desc">
-              Hiện tại chưa có công ty nào trong danh mục ngành này. Hãy khám phá toàn bộ danh bạ doanh nghiệp trên hệ thống.
+              Hiện chưa có doanh nghiệp tiêu biểu nào trong danh mục ngành này. Hãy khám phá toàn bộ danh bạ doanh nghiệp trên hệ thống.
             </p>
             <Link to="/cong-ty" className="empty-action-btn">
               <span>Khám phá tất cả doanh nghiệp</span>
@@ -113,6 +114,12 @@ export const FeaturedCompaniesHome = () => {
                 to={`/cong-ty/${company.id}`}
                 className="company-showcase-card"
               >
+                {/* Huy hiệu Doanh nghiệp Tiêu biểu cho NTD mua Gói Doanh nghiệp */}
+                <div className="company-top-badge">
+                  <Sparkles size={11} strokeWidth={2.4} />
+                  <span>Doanh nghiệp tiêu biểu</span>
+                </div>
+
                 <div className="company-card-head">
                   <CompanyLogo
                     companyName={company.name}
