@@ -47,25 +47,25 @@ export const companyService = {
         industry = '',
         location = '',
         companySize = '',
-        size: filterSize = '',
         status = '',
         sort = 'latest',
         page = 0,
+        size,
         pageSize = 8,
       } = filters;
 
-      const sizeParam = filterSize || companySize;
+      const effectivePageSize = size !== undefined ? size : pageSize;
       const response = await apiClient.get('/companies', {
         params: cleanParams({
           keyword,
           industry: industry === 'all' ? '' : industry,
           location: location === 'all' ? '' : location,
-          companySize: sizeParam === 'all' ? '' : sizeParam,
+          companySize: companySize === 'all' ? '' : companySize,
           status: status === 'all' ? '' : status,
           isTopEmployer: filters.isTopEmployer,
           sort,
           page,
-          size: pageSize,
+          size: effectivePageSize,
         }),
       });
 
