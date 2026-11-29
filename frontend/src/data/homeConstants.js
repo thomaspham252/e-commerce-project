@@ -17,9 +17,9 @@ export const HERO_POPULAR_KEYWORDS = [
 export const HERO_SIDEBAR_CATEGORIES = [
   { id: 'cat-backend', name: 'Backend', icon: 'code-skills', count: '1.450+' },
   { id: 'cat-frontend', name: 'Frontend', icon: 'industry-it', count: '980+' },
-  { id: 'cat-mobile', name: 'Mobile', icon: 'career-growth', count: '620+' },
-  { id: 'cat-devops', name: 'DevOps / Cloud', icon: 'company-building', count: '540+' },
-  { id: 'cat-data', name: 'Data / AI', icon: 'skills-award', count: '480+' },
+  { id: 'cat-mobile', name: 'Mobile', icon: 'mobile-dev', count: '620+' },
+  { id: 'cat-devops', name: 'DevOps / Cloud', icon: 'cloud-devops', count: '540+' },
+  { id: 'cat-data', name: 'Data / AI', icon: 'database-ai', count: '480+' },
   { id: 'cat-qa', name: 'QA / Tester', icon: 'assessment-test', count: '390+' },
   { id: 'cat-uiux', name: 'UI / UX Design', icon: 'industry-design', count: '310+' },
   { id: 'cat-bapm', name: 'BA / PM', icon: 'talent-pool', count: '460+' },

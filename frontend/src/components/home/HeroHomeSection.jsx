@@ -178,46 +178,46 @@ export const HeroHomeSection = ({ onSearch }) => {
       <section className="hero-docked-section">
         <div className="container hero-docked-container">
           <div className="hero-docked-grid">
-            {/* Cột trái: Danh mục IT phổ biến */}
+            {/* Cột trái (lg:col-span-4): Card Danh mục IT phổ biến */}
             <div className="docked-categories-card">
               <div className="docked-card-header">
                 <h2 className="docked-card-title">Danh mục IT phổ biến</h2>
                 <Link to="/viec-lam" className="docked-view-all-link">
                   <span>Xem tất cả</span>
-                  <Icon name="chevron-right" size={14} />
+                  <Icon name="chevron-right" size={13} />
                 </Link>
               </div>
 
-              <ul className="docked-categories-list">
-                {HERO_SIDEBAR_CATEGORIES.map((cat) => {
-                  return (
-                    <li key={cat.id}>
-                      <button
-                        type="button"
-                        className="docked-category-item"
-                        onClick={() => handleKeywordClick(cat.name)}
-                      >
-                        <div className="cat-item-left">
-                          <span className="cat-item-icon">
-                            <Icon name={cat.icon || 'code-skills'} size={16} />
-                          </span>
-                          <span className="cat-item-name">{cat.name}</span>
-                        </div>
-                        <div className="cat-item-right">
-                          <span className="cat-item-count">{cat.count}</span>
-                          <Icon name="chevron-right" size={14} className="cat-arrow" />
-                        </div>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
+              <div className="docked-categories-list">
+                {HERO_SIDEBAR_CATEGORIES.map((cat) => (
+                  <a
+                    key={cat.id}
+                    href={`/viec-lam?keyword=${encodeURIComponent(cat.name)}`}
+                    className="docked-category-item"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleKeywordClick(cat.name);
+                    }}
+                  >
+                    <div className="cat-item-left">
+                      <span className="cat-icon-box">
+                        <Icon name={cat.icon || 'code-skills'} size={16} />
+                      </span>
+                      <span className="cat-item-name">{cat.name}</span>
+                    </div>
+                    <div className="cat-item-right">
+                      <span className="cat-item-count">{cat.count}</span>
+                      <Icon name="chevron-right" size={13} className="cat-arrow" />
+                    </div>
+                  </a>
+                ))}
+              </div>
             </div>
 
-            {/* Cột phải: Banner Career Boost & Mockup CV */}
+            {/* Cột phải (lg:col-span-8): Card Khởi đầu sự nghiệp với hồ sơ chuẩn tuyển dụng IT */}
             <div className="docked-career-card">
               <div className="docked-career-layout">
-                {/* Thông tin nội dung bên trái */}
+                {/* Khối nội dung bên trái (flex-1 space-y-5) */}
                 <div className="career-card-content">
                   <h2 className="career-card-title">
                     Khởi đầu sự nghiệp với hồ sơ chuẩn tuyển dụng IT
@@ -229,15 +229,15 @@ export const HeroHomeSection = ({ onSearch }) => {
 
                   <div className="career-perks-list">
                     <div className="career-perk-item">
-                      <Icon name="check-circle" size={16} className="perk-icon" />
+                      <Icon name="check-circle" size={18} className="perk-icon" />
                       <span>Hơn 50+ mẫu CV chuyên nghiệp chuẩn ATS được các công ty công nghệ ưa chuộng</span>
                     </div>
                     <div className="career-perk-item">
-                      <Icon name="check-circle" size={16} className="perk-icon" />
+                      <Icon name="check-circle" size={18} className="perk-icon" />
                       <span>Gợi ý việc làm phù hợp dựa trên tech stack, số năm kinh nghiệm và mức lương kỳ vọng</span>
                     </div>
                     <div className="career-perk-item">
-                      <Icon name="check-circle" size={16} className="perk-icon" />
+                      <Icon name="check-circle" size={18} className="perk-icon" />
                       <span>Bảo mật thông tin cá nhân và chủ động bật/tắt trạng thái tìm việc linh hoạt</span>
                     </div>
                   </div>
@@ -245,7 +245,7 @@ export const HeroHomeSection = ({ onSearch }) => {
                   <div className="career-cta-row">
                     <Link to="/ung-vien/tao-cv" className="career-action-btn">
                       <span>Tạo CV ngay</span>
-                      <Icon name="arrow-right" size={15} />
+                      <Icon name="arrow-right" size={16} />
                     </Link>
                     <a href="#candidate-tools-section" className="career-secondary-link">
                       Xem công cụ ứng viên
@@ -253,7 +253,7 @@ export const HeroHomeSection = ({ onSearch }) => {
                   </div>
                 </div>
 
-                {/* Khối xem trước mẫu CV trực quan */}
+                {/* Khối thẻ Mockup CV bên phải (w-full xl:w-[290px] shrink-0) */}
                 <div className="career-cv-preview-col">
                   <div className="cv-mockup-frame">
                     <div className="cv-mockup-topbar">
@@ -283,8 +283,8 @@ export const HeroHomeSection = ({ onSearch }) => {
 
                       <div className="cv-mockup-lines">
                         <div className="cv-line line-full" />
-                        <div className="cv-line line-long" />
-                        <div className="cv-line line-medium" />
+                        <div className="cv-line line-five-sixths" />
+                        <div className="cv-line line-four-sixths" />
                       </div>
                     </div>
                   </div>

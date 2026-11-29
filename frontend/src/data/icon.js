@@ -189,6 +189,18 @@ export const RECRUITMENT_ICONS = {
     description: 'Tất cả ngành nghề, danh mục tổng hợp, lưới 4 ô',
     paths: '<rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect>'
   },
+  'mobile-dev': {
+    description: 'Lập trình Mobile, ứng dụng di động iOS/Android/Flutter, điện thoại smartphone',
+    paths: '<rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line>'
+  },
+  'cloud-devops': {
+    description: 'DevOps, điện toán đám mây Cloud, hạ tầng AWS/Azure/GCP, CI/CD, Docker, K8s',
+    paths: '<path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>'
+  },
+  'database-ai': {
+    description: 'Cơ sở dữ liệu Database, Data Engineer, Trí tuệ nhân tạo AI, Big Data',
+    paths: '<ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>'
+  },
 
   // ==========================================================================
   // NHÓM 6: CÔNG CỤ, TIỆN ÍCH & TƯƠNG TÁC - JOBVIET (9 icons)

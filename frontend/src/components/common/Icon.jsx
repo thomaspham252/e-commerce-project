@@ -148,6 +148,15 @@ const ICON_ALIAS_MAP = {
   'directions-navigate': 'directions-navigate',
   'phone': 'phone-hotline',
   'phone-hotline': 'phone-hotline',
+  'mobile-dev': 'mobile-dev',
+  'mobile': 'mobile-dev',
+  'smartphone': 'mobile-dev',
+  'cloud-devops': 'cloud-devops',
+  'cloud': 'cloud-devops',
+  'devops': 'cloud-devops',
+  'database-ai': 'database-ai',
+  'database': 'database-ai',
+  'data': 'database-ai',
 
   // 7. UI & ĐIỀU HƯỚNG
   'check': 'check-circle',
