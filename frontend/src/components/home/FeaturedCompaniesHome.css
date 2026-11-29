@@ -1,186 +1,327 @@
+/* ==========================================================
+   FEATURED COMPANIES SECTION - JOBVIET (CLEAN & MODERN)
+   ========================================================== */
+
 .featured-companies-section {
-  padding: 48px 0;
-  background-color: #F9FAFB;
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
+  padding: 64px 0;
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #E2E8F0;
+  width: 100%;
 }
 
-.companies-header-row {
-  margin-bottom: 20px;
+.companies-section-header {
+  margin-bottom: 24px;
 }
 
-.companies-pill-tag {
+.header-text-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.section-eyebrow-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  background: #ECFDF5;
+  color: #047857;
   font-size: 12.5px;
   font-weight: 600;
-  color: var(--color-primary);
-  background-color: #ECFDF5;
-  padding: 4px 10px;
-  border-radius: var(--radius-full);
-  margin-bottom: 6px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  width: fit-content;
+  border: 1px solid #A7F3D0;
 }
 
-.companies-main-title {
-  font-size: 26px;
-  font-weight: 800;
-  color: #111827;
-  letter-spacing: -0.01em;
-  margin-bottom: 6px;
-}
-
-.companies-sub-title {
-  font-size: 14.5px;
-  color: #6B7280;
-}
-
-/* Tab Lọc theo ngành */
-.company-sectors-nav {
+.title-row-between {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.section-title-dark {
+  font-size: 28px;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.section-header-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #059669;
+  transition: all 0.15s ease;
+}
+
+.section-header-link:hover {
+  color: #047857;
+  transform: translateX(2px);
+}
+
+.section-subtitle-muted {
+  font-size: 15px;
+  color: #64748B;
+  margin: 0;
+  max-width: 640px;
+}
+
+/* Tab lọc theo ngành */
+.company-sectors-bar {
+  display: flex;
+  align-items: center;
   gap: 8px;
-  margin-bottom: 24px;
+  margin-bottom: 28px;
   overflow-x: auto;
-  padding-bottom: 4px;
+  padding-bottom: 6px;
   -webkit-overflow-scrolling: touch;
 }
 
-.company-sector-tab {
-  padding: 7px 16px;
-  border-radius: var(--radius-full);
+.company-tab-btn {
+  padding: 8px 18px;
+  border-radius: 9999px;
   font-size: 13.5px;
   font-weight: 500;
-  color: #4B5563;
-  background-color: #FFFFFF;
-  border: 1px solid #E5E7EB;
+  color: #475569;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
   white-space: nowrap;
-  transition: all 0.15s;
+  transition: all 0.2s ease;
 }
 
-.company-sector-tab:hover {
-  border-color: #D1D5DB;
-  background-color: #F3F4F6;
+.company-tab-btn:hover {
+  background: #F1F5F9;
+  color: #0F172A;
+  border-color: #CBD5E1;
 }
 
-.company-sector-tab.is-active {
-  background-color: #065F46;
-  border-color: #065F46;
+.company-tab-btn.is-active {
+  background: #064E3B;
   color: #FFFFFF;
+  border-color: #064E3B;
   font-weight: 600;
+  box-shadow: 0 4px 10px rgba(6, 78, 59, 0.2);
 }
 
-/* Grid thẻ công ty */
-.companies-grid {
+/* Lưới doanh nghiệp: 4 cột desktop */
+.companies-cards-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
+  gap: 20px;
 }
 
-.company-feature-card {
-  background-color: #FFFFFF;
-  border: 1px solid #E5E7EB;
-  border-radius: 14px;
-  padding: 18px;
+/* Thẻ công ty hiện đại */
+.company-showcase-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  transition: all 0.2s ease;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+  color: inherit;
   position: relative;
 }
 
-.company-feature-card:hover {
+.company-showcase-card:hover {
   border-color: #10B981;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 16px -4px rgba(16, 185, 129, 0.12), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -6px rgba(16, 185, 129, 0.12), 0 4px 8px -2px rgba(0, 0, 0, 0.04);
 }
 
-.company-card-top-cluster {
+.company-card-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   margin-bottom: 14px;
 }
 
-.company-feature-logo {
+.company-logo-img {
   border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
 }
 
-.company-open-badge {
+.company-job-count-badge {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   font-size: 11.5px;
   font-weight: 600;
-  color: #065F46;
-  background-color: #ECFDF5;
-  padding: 3px 8px;
-  border-radius: var(--radius-full);
+  color: #047857;
+  background: #ECFDF5;
+  padding: 4px 9px;
+  border-radius: 9999px;
   border: 1px solid #A7F3D0;
 }
 
-.company-card-main-info {
-  margin-bottom: 16px;
+.company-card-body {
   flex: 1;
+  margin-bottom: 16px;
 }
 
-.company-feature-name {
-  font-size: 15px;
+.company-name {
+  font-size: 15.5px;
   font-weight: 700;
-  color: #111827;
+  color: #0F172A;
+  margin: 0 0 6px 0;
   line-height: 1.35;
-  margin-bottom: 4px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.company-feature-sector {
-  font-size: 12.5px;
-  color: #6B7280;
-  display: block;
+.company-showcase-card:hover .company-name {
+  color: #059669;
 }
 
-.company-card-foot-cluster {
+.company-industry-tag {
+  font-size: 12.5px;
+  color: #64748B;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.company-card-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 12px;
-  border-top: 1px solid #F3F4F6;
+  padding-top: 14px;
+  border-top: 1px solid #F1F5F9;
 }
 
-.company-feature-loc {
+.company-location {
   display: flex;
   align-items: center;
-  gap: 4px;
-  font-size: 12px;
-  color: #9CA3AF;
+  gap: 5px;
+  font-size: 12.5px;
+  color: #64748B;
+  max-width: 140px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.company-feature-view-link {
+.company-explore-btn {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
-  color: var(--color-primary);
+  color: #059669;
+  transition: transform 0.15s ease;
+}
+
+.company-showcase-card:hover .company-explore-btn {
+  transform: translateX(3px);
+  color: #047857;
+}
+
+/* Loading & Empty State */
+.companies-loading-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 0;
+  gap: 12px;
+  color: #64748B;
+  font-size: 14.5px;
+}
+
+.spin-loader {
+  animation: spin 1s linear infinite;
+  color: #10B981;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.companies-empty-state {
+  text-align: center;
+  padding: 50px 24px;
+  background: #F8FAFC;
+  border-radius: 16px;
+  border: 1px dashed #CBD5E1;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.empty-icon-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #ECFDF5;
+  color: #059669;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px auto;
+}
+
+.empty-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0F172A;
+  margin-bottom: 6px;
+}
+
+.empty-desc {
+  font-size: 14px;
+  color: #64748B;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.empty-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #064E3B;
+  color: #FFFFFF;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.empty-action-btn:hover {
+  background: #047857;
 }
 
 /* Responsive */
-@media (max-width: 1024px) {
-  .companies-grid {
+@media (max-width: 1100px) {
+  .companies-cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 820px) {
+  .companies-cards-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 560px) {
   .featured-companies-section {
-    padding: 32px 0;
+    padding: 44px 0;
   }
 
-  .companies-main-title {
+  .section-title-dark {
     font-size: 22px;
   }
 
-  .companies-grid {
+  .companies-cards-grid {
     grid-template-columns: 1fr;
   }
 }
