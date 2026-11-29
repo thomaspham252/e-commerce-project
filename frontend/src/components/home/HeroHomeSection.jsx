@@ -178,10 +178,10 @@ export const HeroHomeSection = ({ onSearch }) => {
       <section className="hero-docked-section">
         <div className="container hero-docked-container">
           <div className="hero-docked-grid">
-            {/* Cột trái: Danh mục nghề phổ biến */}
+            {/* Cột trái: Danh mục IT phổ biến */}
             <div className="docked-categories-card">
               <div className="docked-card-header">
-                <h2 className="docked-card-title">Danh mục nghề phổ biến</h2>
+                <h2 className="docked-card-title">Danh mục IT phổ biến</h2>
                 <Link to="/viec-lam" className="docked-view-all-link">
                   <span>Xem tất cả</span>
                   <Icon name="chevron-right" size={14} />
@@ -199,7 +199,7 @@ export const HeroHomeSection = ({ onSearch }) => {
                       >
                         <div className="cat-item-left">
                           <span className="cat-item-icon">
-                            <Icon name={CATEGORY_ICON_MAP[cat.icon] || 'briefcase'} size={16} />
+                            <Icon name={cat.icon || 'code-skills'} size={16} />
                           </span>
                           <span className="cat-item-name">{cat.name}</span>
                         </div>
@@ -214,40 +214,80 @@ export const HeroHomeSection = ({ onSearch }) => {
               </ul>
             </div>
 
-            {/* Cột phải: Banner Career Boost */}
+            {/* Cột phải: Banner Career Boost & Mockup CV */}
             <div className="docked-career-card">
-              <div className="career-card-content">
-                <h2 className="career-card-title">
-                  Khởi đầu sự nghiệp với hồ sơ chuẩn tuyển dụng IT
-                </h2>
+              <div className="docked-career-layout">
+                {/* Thông tin nội dung bên trái */}
+                <div className="career-card-content">
+                  <h2 className="career-card-title">
+                    Khởi đầu sự nghiệp với hồ sơ chuẩn tuyển dụng IT
+                  </h2>
 
-                <p className="career-card-desc">
-                  Tạo CV chuẩn ATS chỉ trong 5 phút, tối ưu hóa từ khóa kỹ năng công nghệ và kết nối hồ sơ trực tiếp đến các nhà tuyển dụng IT hàng đầu.
-                </p>
+                  <p className="career-card-desc">
+                    Tạo CV chuẩn ATS chỉ trong 5 phút, tối ưu hóa từ khóa kỹ năng công nghệ và kết nối hồ sơ trực tiếp đến các nhà tuyển dụng IT hàng đầu.
+                  </p>
 
-                <div className="career-perks-list">
-                  <div className="career-perk-item">
-                    <Icon name="check-circle" size={16} className="perk-icon" />
-                    <span>Hơn 50+ mẫu CV chuyên nghiệp chuẩn ATS được các công ty công nghệ ưa chuộng</span>
+                  <div className="career-perks-list">
+                    <div className="career-perk-item">
+                      <Icon name="check-circle" size={16} className="perk-icon" />
+                      <span>Hơn 50+ mẫu CV chuyên nghiệp chuẩn ATS được các công ty công nghệ ưa chuộng</span>
+                    </div>
+                    <div className="career-perk-item">
+                      <Icon name="check-circle" size={16} className="perk-icon" />
+                      <span>Gợi ý việc làm phù hợp dựa trên tech stack, số năm kinh nghiệm và mức lương kỳ vọng</span>
+                    </div>
+                    <div className="career-perk-item">
+                      <Icon name="check-circle" size={16} className="perk-icon" />
+                      <span>Bảo mật thông tin cá nhân và chủ động bật/tắt trạng thái tìm việc linh hoạt</span>
+                    </div>
                   </div>
-                  <div className="career-perk-item">
-                    <Icon name="check-circle" size={16} className="perk-icon" />
-                    <span>Gợi ý việc làm phù hợp dựa trên tech stack, số năm kinh nghiệm và mức lương kỳ vọng</span>
-                  </div>
-                  <div className="career-perk-item">
-                    <Icon name="check-circle" size={16} className="perk-icon" />
-                    <span>Bảo mật thông tin cá nhân và chủ động bật/tắt trạng thái tìm việc linh hoạt</span>
+
+                  <div className="career-cta-row">
+                    <Link to="/ung-vien/tao-cv" className="career-action-btn">
+                      <span>Tạo CV ngay</span>
+                      <Icon name="arrow-right" size={15} />
+                    </Link>
+                    <a href="#candidate-tools-section" className="career-secondary-link">
+                      Xem công cụ ứng viên
+                    </a>
                   </div>
                 </div>
 
-                <div className="career-cta-row">
-                  <Link to="/ung-vien/tao-cv" className="career-action-btn">
-                    <span>Tạo CV ngay</span>
-                    <Icon name="arrow-right" size={15} />
-                  </Link>
-                  <a href="#candidate-tools-section" className="career-secondary-link">
-                    Xem công cụ ứng viên
-                  </a>
+                {/* Khối xem trước mẫu CV trực quan */}
+                <div className="career-cv-preview-col">
+                  <div className="cv-mockup-frame">
+                    <div className="cv-mockup-topbar">
+                      <div className="cv-mockup-dots">
+                        <span className="mockup-dot" />
+                        <span className="mockup-dot" />
+                        <span className="mockup-dot" />
+                      </div>
+                      <span className="cv-mockup-badge">ATS Score 98%</span>
+                    </div>
+
+                    <div className="cv-mockup-body">
+                      <div className="cv-mockup-user">
+                        <div className="cv-mockup-avatar">IT</div>
+                        <div className="cv-mockup-meta">
+                          <strong className="cv-mockup-name">Lập trình viên IT</strong>
+                          <span className="cv-mockup-role">Senior Fullstack Developer</span>
+                        </div>
+                      </div>
+
+                      <div className="cv-mockup-tags">
+                        <span className="cv-tag-pill">React</span>
+                        <span className="cv-tag-pill">Node.js</span>
+                        <span className="cv-tag-pill">Java</span>
+                        <span className="cv-tag-pill">AWS</span>
+                      </div>
+
+                      <div className="cv-mockup-lines">
+                        <div className="cv-line line-full" />
+                        <div className="cv-line line-long" />
+                        <div className="cv-line line-medium" />
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

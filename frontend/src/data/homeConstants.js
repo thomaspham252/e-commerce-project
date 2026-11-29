@@ -15,13 +15,14 @@ export const HERO_POPULAR_KEYWORDS = [
 ];
 
 export const HERO_SIDEBAR_CATEGORIES = [
-  { id: 'cat-it', name: 'Công nghệ thông tin', icon: 'Monitor', count: '1.240+' },
-  { id: 'cat-finance', name: 'Tài chính / Kế toán', icon: 'Calculator', count: '890+' },
-  { id: 'cat-marketing', name: 'Marketing / Truyền thông', icon: 'Megaphone', count: '650+' },
-  { id: 'cat-sales', name: 'Kinh doanh / Bán lẻ', icon: 'ShoppingCart', count: '1.120+' },
-  { id: 'cat-hr', name: 'Nhân sự / Hành chính', icon: 'Building2', count: '430+' },
-  { id: 'cat-design', name: 'Thiết kế / Đồ họa', icon: 'Compass', count: '380+' },
-  { id: 'cat-support', name: 'Chăm sóc khách hàng', icon: 'Headphones', count: '520+' },
+  { id: 'cat-backend', name: 'Backend', icon: 'code-skills', count: '1.450+' },
+  { id: 'cat-frontend', name: 'Frontend', icon: 'industry-it', count: '980+' },
+  { id: 'cat-mobile', name: 'Mobile', icon: 'career-growth', count: '620+' },
+  { id: 'cat-devops', name: 'DevOps / Cloud', icon: 'company-building', count: '540+' },
+  { id: 'cat-data', name: 'Data / AI', icon: 'skills-award', count: '480+' },
+  { id: 'cat-qa', name: 'QA / Tester', icon: 'assessment-test', count: '390+' },
+  { id: 'cat-uiux', name: 'UI / UX Design', icon: 'industry-design', count: '310+' },
+  { id: 'cat-bapm', name: 'BA / PM', icon: 'talent-pool', count: '460+' },
 ];
 
 export const COMPANY_SECTORS = [

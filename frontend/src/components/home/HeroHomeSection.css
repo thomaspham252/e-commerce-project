@@ -248,10 +248,9 @@
    2. Khối Danh mục nhanh & Khối CV (Bên dưới Hero)
    ========================================================================== */
 .hero-docked-section {
-  margin-top: -24px;
-  padding-bottom: var(--space-48);
-  position: relative;
-  z-index: 10;
+  padding: var(--space-48) 0;
+  background-color: var(--color-page-bg);
+  width: 100%;
 }
 
 .hero-docked-container {
@@ -260,17 +259,21 @@
 
 .hero-docked-grid {
   display: grid;
-  grid-template-columns: 360px 1fr;
+  grid-template-columns: 320px 1fr;
   gap: var(--space-24);
+  align-items: stretch;
 }
 
-/* Card Danh mục nghề */
+/* Card Danh mục nghề IT */
 .docked-categories-card {
   background-color: var(--color-card-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
   padding: var(--space-20);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 .docked-card-header {
@@ -286,6 +289,7 @@
   font-size: 16px;
   font-weight: var(--font-weight-semibold);
   color: var(--color-text-main);
+  margin: 0;
 }
 
 .docked-view-all-link {
@@ -304,7 +308,8 @@
 .docked-categories-list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: 2px;
+  flex: 1;
 }
 
 .docked-category-item {
@@ -312,7 +317,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-8) var(--space-10);
+  padding: 7px var(--space-10);
   border-radius: var(--radius-btn);
   transition: all 0.12s ease;
   color: var(--color-text-main);
@@ -340,7 +345,7 @@
 }
 
 .cat-item-name {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: var(--font-weight-medium);
 }
 
@@ -364,16 +369,25 @@
   color: var(--color-primary);
 }
 
-/* Card Career Boost (Tạo CV) */
+/* Card Career Boost (Tạo CV & Mockup) */
 .docked-career-card {
   background-color: var(--color-card-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
-  padding: var(--space-28) var(--space-32);
+  padding: var(--space-24) var(--space-28);
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  justify-content: flex-start;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  height: 100%;
+}
+
+.docked-career-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: var(--space-24);
+  align-items: center;
+  height: 100%;
 }
 
 .career-card-content {
@@ -385,13 +399,14 @@
   font-size: 20px;
   font-weight: var(--font-weight-bold);
   color: var(--color-text-main);
-  margin-bottom: var(--space-10);
-  line-height: 1.4;
+  margin-top: 0;
+  margin-bottom: var(--space-8);
+  line-height: 1.35;
 }
 
 .career-card-desc {
-  font-size: 14.5px;
-  line-height: 1.6;
+  font-size: 14px;
+  line-height: 1.55;
   color: var(--color-text-sub);
   margin-bottom: var(--space-16);
 }
@@ -400,20 +415,20 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-8);
-  margin-bottom: var(--space-24);
+  margin-bottom: var(--space-20);
 }
 
 .career-perk-item {
   display: flex;
   align-items: flex-start;
   gap: var(--space-10);
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--color-text-main);
-  line-height: 1.45;
+  line-height: 1.4;
 }
 
 .perk-icon {
-  color: var(--color-primary);
+  color: var(--color-salary, #0F7B4F);
   flex-shrink: 0;
   margin-top: 2px;
 }
@@ -428,12 +443,12 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-6);
-  height: 40px;
-  padding: 0 var(--space-20);
+  height: 38px;
+  padding: 0 var(--space-18);
   background-color: var(--color-primary);
   color: var(--color-text-white);
   border-radius: var(--radius-btn);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: var(--font-weight-semibold);
   transition: background-color 0.15s ease;
 }
@@ -443,14 +458,145 @@
 }
 
 .career-secondary-link {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: var(--font-weight-medium);
   color: var(--color-text-sub);
+  text-decoration: none;
 }
 
 .career-secondary-link:hover {
   color: var(--color-primary);
 }
+
+/* Khối xem trước mẫu CV trực quan */
+.career-cv-preview-col {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cv-mockup-frame {
+  width: 100%;
+  max-width: 290px;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+
+.cv-mockup-frame:hover {
+  transform: translateY(-2px);
+}
+
+.cv-mockup-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background-color: #F8FAFC;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cv-mockup-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.mockup-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #CBD5E1;
+}
+
+.cv-mockup-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-salary, #0F7B4F);
+  background-color: var(--color-salary-bg, #F0FDF4);
+  padding: 2px 7px;
+  border-radius: var(--radius-sm, 4px);
+  border: 1px solid var(--color-salary-border, #BBF7D0);
+}
+
+.cv-mockup-body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cv-mockup-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cv-mockup-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--color-primary-light, #EEF2FF);
+  color: var(--color-primary, #1F4FD8);
+  font-weight: 700;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cv-mockup-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.cv-mockup-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-main);
+  line-height: 1.3;
+}
+
+.cv-mockup-role {
+  font-size: 11.5px;
+  color: var(--color-text-sub);
+}
+
+.cv-mockup-tags {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.cv-tag-pill {
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 2px 6px;
+  background-color: var(--color-page-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  color: var(--color-text-sub);
+}
+
+.cv-mockup-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.cv-line {
+  height: 5px;
+  background-color: #E2E8F0;
+  border-radius: 3px;
+}
+
+.line-full { width: 100%; }
+.line-long { width: 85%; }
+.line-medium { width: 60%; }
 
 /* ==========================================================================
    Responsive Hero
@@ -468,6 +614,11 @@
   .hero-docked-grid {
     grid-template-columns: 1fr;
   }
+
+  .docked-career-layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-20);
+  }
 }
 
 @media (max-width: 640px) {
@@ -477,6 +628,10 @@
 
   .hero-title {
     font-size: 28px;
+  }
+
+  .career-cv-preview-col {
+    display: none;
   }
 
   .hero-search-bar {
