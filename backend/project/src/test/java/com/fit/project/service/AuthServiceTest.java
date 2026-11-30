@@ -34,9 +34,10 @@ class AuthServiceTest {
     private final PasswordEncoder passwordEncoder = mock(PasswordEncoder.class);
     private final GoogleIdentityService googleIdentityService = mock(GoogleIdentityService.class);
     private final EmailVerificationService emailVerificationService = mock(EmailVerificationService.class);
+    private final com.fit.project.security.JwtService jwtService = mock(com.fit.project.security.JwtService.class);
     private final AuthService authService = new AuthService(
             userRepository, candidateProfileRepository, companyRepository, passwordEncoder, googleIdentityService,
-            emailVerificationService);
+            emailVerificationService, jwtService);
 
     @Test
     void registerCreatesCandidateAccountAndProfile() {

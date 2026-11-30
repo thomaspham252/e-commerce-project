@@ -115,6 +115,17 @@ public interface JobRepository extends JpaRepository<Job, Integer> {
 
     long countByCompanyIdAndStatus(Integer companyId, JobStatus status);
 
+    @Query("""
+            select j.company.id, count(j) from Job j
+            where j.company.id in :companyIds
+              and j.status = :status
+              and (j.deadline is null or j.deadline >= :today)
+            group by j.company.id
+            """)
+    List<Object[]> countOpenJobsGroupByCompanyIds(@Param("companyIds") java.util.Collection<Integer> companyIds,
+                                                  @Param("status") JobStatus status,
+                                                  @Param("today") LocalDate today);
+
     @Query("select j.createdAt from Job j where j.createdAt >= :from and j.createdAt < :to")
     List<LocalDateTime> findCreatedAtBetween(@Param("from") LocalDateTime from, @Param("to") LocalDateTime to);
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles } from 'lucide-react';
+import { Sparkles } from '../Icon';
 import { FiInfo } from 'react-icons/fi';
 import { TokenPackageCard } from './TokenPackageCard';
 import './TokenPackagesGrid.css';

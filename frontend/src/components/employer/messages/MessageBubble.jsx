@@ -1,5 +1,5 @@
 import React from 'react';
-import { Check, CheckCheck } from 'lucide-react';
+import { Check, CheckCheck } from '../../Icon';
 
 /**
  * Component hiển thị một bong bóng tin nhắn đơn lẻ

@@ -18,7 +18,7 @@ import {
   Settings,
   MessageSquare,
   Star,
-} from 'lucide-react';
+} from './common/Icon';
 import { useSavedJobs } from '../context/SavedJobsContext';
 import { useWallet } from '../context/WalletContext.jsx';
 import { getAuthSession, clearAuthSession, updateAuthSession, apiClient } from '../services/apiClient';
@@ -58,6 +58,11 @@ export const Header = () => {
   const userRole = currentUser?.role;
 
   useEffect(() => {
+    if (!currentUser) {
+      setChatUnreadCount(0);
+      return;
+    }
+
     const fetchUnread = async () => {
       try {
         const res = await apiClient.get('/v1/chat/unread-count');
@@ -159,7 +164,7 @@ export const Header = () => {
     clearAuthSession();
     setCurrentUser(null);
     setDropdownOpen(false);
-    navigate('/');
+    navigate('/', { replace: true });
   };
 
   const getEmployerLink = () => {
@@ -211,7 +216,14 @@ export const Header = () => {
                 </NavLink>
               </li>
               <li><NavLink to="/cong-ty" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>Công ty</NavLink></li>
-              <li><a href="/ung-vien/tao-cv">Tạo CV</a></li>
+              <li>
+                <NavLink
+                  to="/ung-vien/tao-cv"
+                  className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+                >
+                  Tạo CV
+                </NavLink>
+              </li>
               <li><a href="#cam-nang-section">Cẩm nang</a></li>
               <li>
                 <NavLink
@@ -317,17 +329,84 @@ export const Header = () => {
                     <div className="header-dropdown-divider" />
 
                     <div className="header-dropdown-list">
-                      {/* Dành cho Nhà tuyển dụng */}
-                      <Link
-                        to={getEmployerLink()}
-                        className="header-dropdown-item"
-                        onClick={() => setDropdownOpen(false)}
-                      >
-                        <Briefcase size={18} className="dropdown-item-icon" />
-                        <span>{currentUser.role === 'EMPLOYER' ? 'Kênh Tuyển dụng' : 'Dành cho Nhà tuyển dụng'}</span>
-                      </Link>
+                      {/* VAI TRÒ 1: ADMIN */}
+                      {String(currentUser.role).toUpperCase() === 'ADMIN' && (
+                        <>
+                          <Link
+                            to="/admin"
+                            className="header-dropdown-item"
+                            onClick={() => setDropdownOpen(false)}
+                          >
+                            <ShieldCheck size={18} className="dropdown-item-icon" />
+                            <span>Dashboard Quản trị</span>
+                          </Link>
+                          <Link
+                            to="/admin/jobs"
+                            className="header-dropdown-item"
+                            onClick={() => setDropdownOpen(false)}
+                          >
+                            <Briefcase size={18} className="dropdown-item-icon" />
+                            <span>Quản lý tin tuyển dụng</span>
+                          </Link>
+                          <Link
+                            to="/admin/companies"
+                            className="header-dropdown-item"
+                            onClick={() => setDropdownOpen(false)}
+                          >
+                            <LayoutGrid size={18} className="dropdown-item-icon" />
+                            <span>Quản lý doanh nghiệp</span>
+                          </Link>
+                          <Link
+                            to="/admin/users"
+                            className="header-dropdown-item"
+                            onClick={() => setDropdownOpen(false)}
+                          >
+                            <User size={18} className="dropdown-item-icon" />
+                            <span>Quản lý người dùng</span>
+                          </Link>
+                        </>
+                      )}
 
-                      {currentUser.role !== 'EMPLOYER' && (
+                      {/* VAI TRÒ 2: NHÀ TUYỂN DỤNG (EMPLOYER) */}
+                      {String(currentUser.role).toUpperCase() === 'EMPLOYER' && (
+                        <>
+                          <Link
+                            to="/employer/dashboard"
+                            className="header-dropdown-item"
+                            onClick={() => setDropdownOpen(false)}
+                          >
+                            <LayoutGrid size={18} className="dropdown-item-icon" />
+                            <span>Dashboard Tuyển dụng</span>
+                          </Link>
+                          <Link
+                            to="/employer/jobs"
+                            className="header-dropdown-item"
+                            onClick={() => setDropdownOpen(false)}
+                          >
+                            <Briefcase size={18} className="dropdown-item-icon" />
+                            <span>Tin tuyển dụng của tôi</span>
+                          </Link>
+                          <Link
+                            to="/employer/applications"
+                            className="header-dropdown-item"
+                            onClick={() => setDropdownOpen(false)}
+                          >
+                            <Inbox size={18} className="dropdown-item-icon" />
+                            <span>Hồ sơ ứng tuyển</span>
+                          </Link>
+                          <Link
+                            to="/employer/company"
+                            className="header-dropdown-item"
+                            onClick={() => setDropdownOpen(false)}
+                          >
+                            <Settings size={18} className="dropdown-item-icon" />
+                            <span>Hồ sơ doanh nghiệp</span>
+                          </Link>
+                        </>
+                      )}
+
+                      {/* VAI TRÒ 3: ỨNG VIÊN (CANDIDATE) */}
+                      {String(currentUser.role).toUpperCase() !== 'ADMIN' && String(currentUser.role).toUpperCase() !== 'EMPLOYER' && (
                         <>
                           <Link
                             to="/ung-vien"
@@ -335,7 +414,7 @@ export const Header = () => {
                             onClick={() => setDropdownOpen(false)}
                           >
                             <LayoutGrid size={18} className="dropdown-item-icon" />
-                            <span>Tổng quan</span>
+                            <span>Tổng quan nghề nghiệp</span>
                           </Link>
 
                           <Link
@@ -345,15 +424,6 @@ export const Header = () => {
                           >
                             <User size={18} className="dropdown-item-icon" />
                             <span>Hồ sơ của tôi</span>
-                          </Link>
-
-                          <Link
-                            to="/ung-vien/tao-cv"
-                            className="header-dropdown-item"
-                            onClick={() => setDropdownOpen(false)}
-                          >
-                            <FileText size={18} className="dropdown-item-icon" />
-                            <span>Tạo CV</span>
                           </Link>
 
                           <Link
@@ -380,15 +450,6 @@ export const Header = () => {
                           </Link>
 
                           <Link
-                            to="/ung-vien/loi-moi"
-                            className="header-dropdown-item"
-                            onClick={() => setDropdownOpen(false)}
-                          >
-                            <Inbox size={18} className="dropdown-item-icon" />
-                            <span>Lời mời công việc</span>
-                          </Link>
-
-                          <Link
                             to="/candidate/wallet"
                             className="header-dropdown-item"
                             onClick={() => setDropdownOpen(false)}
@@ -397,72 +458,15 @@ export const Header = () => {
                             <span>Ví token ứng viên</span>
                           </Link>
 
-                          <Link
-                            to="/viec-lam-da-luu"
-                            className="header-dropdown-item"
-                            onClick={() => setDropdownOpen(false)}
-                          >
-                            <Heart size={18} className="dropdown-item-icon" />
-                            <span>Việc làm đã lưu</span>
-                          </Link>
+                          <div className="header-dropdown-divider" />
 
                           <Link
-                            to="/ung-vien/dang-ky-email"
+                            to="/employer"
                             className="header-dropdown-item"
                             onClick={() => setDropdownOpen(false)}
                           >
-                            <Mail size={18} className="dropdown-item-icon" />
-                            <span>Đăng ký nhận email</span>
-                          </Link>
-
-                          <Link
-                            to="/ung-vien/thong-bao"
-                            className="header-dropdown-item"
-                            onClick={() => setDropdownOpen(false)}
-                          >
-                            <Bell size={18} className="dropdown-item-icon" />
-                            <span>Thông báo</span>
-                          </Link>
-
-                          <Link
-                            to="/ung-vien/cai-dat"
-                            className="header-dropdown-item"
-                            onClick={() => setDropdownOpen(false)}
-                          >
-                            <Settings size={18} className="dropdown-item-icon" />
-                            <span>Cài đặt</span>
-                          </Link>
-                        </>
-                      )}
-
-                      {currentUser.role === 'ADMIN' && (
-                        <Link
-                          to="/admin"
-                          className="header-dropdown-item"
-                          onClick={() => setDropdownOpen(false)}
-                        >
-                          <ShieldCheck size={18} className="dropdown-item-icon" />
-                          <span>Trang Quản trị (Admin)</span>
-                        </Link>
-                      )}
-
-                      {currentUser.role === 'EMPLOYER' && (
-                        <>
-                          <Link
-                            to="/employer/dashboard"
-                            className="header-dropdown-item"
-                            onClick={() => setDropdownOpen(false)}
-                          >
-                            <LayoutGrid size={18} className="dropdown-item-icon" />
-                            <span>Dashboard Tuyển dụng</span>
-                          </Link>
-                          <Link
-                            to="/employer/reviews"
-                            className="header-dropdown-item"
-                            onClick={() => setDropdownOpen(false)}
-                          >
-                            <Star size={18} className="dropdown-item-icon" style={{ color: "#F59E0B" }} />
-                            <span>Quản lý đánh giá</span>
+                            <Briefcase size={18} className="dropdown-item-icon" />
+                            <span>Dành cho Nhà tuyển dụng</span>
                           </Link>
                         </>
                       )}

@@ -498,9 +498,9 @@ export const CompaniesPage = () => {
                             </span>
                           )}
                           {company.isTopEmployer && (
-                            <span className="company-verified-tag" style={{ background: '#ECFDF5', color: '#047857', borderColor: '#A7F3D0' }} title="Doanh nghiệp tiêu biểu (Gói Doanh nghiệp)">
-                              <Icon name="ai-sparkle" size={12} />
-                              <span>Tiêu biểu</span>
+                            <span className="company-verified-tag" style={{ background: '#FFF7ED', color: '#C2410C', borderColor: '#FED7AA' }} title="Doanh nghiệp nổi bật (Gói Enterprise)">
+                              <Icon name="crown" size={12} />
+                              <span>TOP HIRING</span>
                             </span>
                           )}
                         </div>

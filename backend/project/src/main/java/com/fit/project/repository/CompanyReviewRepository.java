@@ -24,6 +24,15 @@ public interface CompanyReviewRepository extends JpaRepository<CompanyReview, In
     @Query("select avg(r.rating) from CompanyReview r where r.company.id = :companyId and r.status = :status")
     Double calculateAverageRating(@Param("companyId") Integer companyId, @Param("status") ReviewStatus status);
 
+    @Query("""
+            select r.company.id, count(r), avg(r.rating) from CompanyReview r
+            where r.company.id in :companyIds
+              and r.status = :status
+            group by r.company.id
+            """)
+    List<Object[]> getReviewStatsGroupByCompanyIds(@Param("companyIds") java.util.Collection<Integer> companyIds,
+                                                   @Param("status") ReviewStatus status);
+
     @Query("select r.rating, count(r) from CompanyReview r where r.company.id = :companyId and r.status = :status group by r.rating")
     List<Object[]> countGroupByRating(@Param("companyId") Integer companyId, @Param("status") ReviewStatus status);
 

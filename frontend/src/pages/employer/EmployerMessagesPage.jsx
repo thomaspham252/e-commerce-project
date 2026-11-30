@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { MessageSquare, AlertCircle } from 'lucide-react';
+import { MessageSquare, AlertCircle } from '../../components/Icon';
 import { useEmployerMessages } from '../../context/EmployerMessagesContext';
 import { useEmployerPackage } from '../../context/EmployerPackageContext.jsx';
 import { ConversationList } from '../../components/employer/messages/ConversationList';

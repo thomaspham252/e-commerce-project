@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { X } from 'lucide-react';
+import { X } from './Icon';
 import './Sidebar.css';
 
 export const Sidebar = ({ title, items, isOpen, toggleSidebar }) => {

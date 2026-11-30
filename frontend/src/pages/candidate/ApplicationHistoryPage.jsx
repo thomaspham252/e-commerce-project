@@ -10,7 +10,7 @@ import {
   MapPin,
   Search,
   Trash2
-} from 'lucide-react';
+} from '../../components/Icon';
 import { CompanyLogo } from '../../components/CompanyLogo';
 import { DataTable } from '../../components/common/DataTable';
 import { StatusBadge } from '../../components/common/StatusBadge';

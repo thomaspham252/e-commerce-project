@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { Outlet, useNavigate } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
-import { Menu, Bell, User, LogOut } from 'lucide-react';
+import { Menu, Bell, User, LogOut } from '../components/Icon';
 import { Sidebar } from '../components/common/Sidebar';
 import { clearAuthSession } from '../services/apiClient';
 import './DashboardLayout.css';
 
-export const DashboardLayout = ({ title, sidebarItems }) => {
+export const DashboardLayout = ({ title, sidebarItems, children }) => {
   const navigate = useNavigate();
   const [isSidebarOpen, setSidebarOpen] = useState(false);
 
@@ -16,7 +16,7 @@ export const DashboardLayout = ({ title, sidebarItems }) => {
 
   const handleLogout = () => {
     clearAuthSession();
-    navigate(title === 'Nhà Tuyển Dụng' ? '/employer' : '/');
+    navigate(title === 'Nhà Tuyển Dụng' ? '/employer/login' : '/dang-nhap', { replace: true });
   };
 
   return (
@@ -31,52 +31,37 @@ export const DashboardLayout = ({ title, sidebarItems }) => {
       <div className="dashboard-main">
         <header className="dashboard-header">
           <div className="header-left">
-            <button className="menu-btn" onClick={toggleSidebar}>
-              <Menu size={24} />
+            <button className="menu-btn" onClick={toggleSidebar} aria-label="Mở menu">
+              <Menu size={22} />
             </button>
-            <h1 className="dashboard-page-title">{title} Dashboard</h1>
           </div>
           
-          <div className="header-right" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <button className="icon-btn" title="Thông báo">
-              <Bell size={20} />
+          <div className="header-right">
+            <button className="icon-btn" title="Thông báo" aria-label="Thông báo">
+              <Bell size={19} />
             </button>
+
+            <div className="user-profile-menu" title="Tài khoản">
+              <div className="user-avatar">
+                <User size={18} />
+              </div>
+            </div>
 
             <button
               type="button"
-              className="icon-btn logout-header-btn"
+              className="logout-header-btn"
               title="Đăng xuất khỏi hệ thống"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                background: '#ffffff',
-                border: '1px solid #e2e8f0',
-                padding: '6px 12px',
-                borderRadius: '8px',
-                cursor: 'pointer',
-                color: '#64748b',
-                fontSize: '13px',
-                fontWeight: '500',
-                transition: 'all 0.2s ease'
-              }}
               onClick={handleLogout}
             >
-              <LogOut size={16} />
+              <LogOut size={15} />
               <span>Đăng xuất</span>
             </button>
-
-            <div className="user-profile-menu">
-              <div className="user-avatar">
-                <User size={20} />
-              </div>
-            </div>
           </div>
         </header>
         
         <main className="dashboard-content">
           <div className="container-fluid">
-            <Outlet />
+            {children || <Outlet />}
             <ToastContainer position="top-right" autoClose={3000} newestOnTop />
           </div>
         </main>

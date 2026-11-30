@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useState } from 'react';
-import { Send, Paperclip, Loader2 } from 'lucide-react';
+import { Send, Paperclip, Loader2 } from '../../Icon';
 import { uploadService } from '../../../services/uploadService';
 
 /**

@@ -38,6 +38,7 @@
   /* Nền trang & Bề mặt Card (Phần lớn diện tích là trắng và xám) */
   --color-page-bg: #F6F7F9;         /* Nền toàn trang */
   --color-card-bg: #FFFFFF;         /* Nền card */
+  --color-surface: #FFFFFF;         /* Nền bề mặt chuẩn (Header, Card, Modal) */
   --color-surface-hover: #F8FAFC;
   
   /* Đường viền 1px */

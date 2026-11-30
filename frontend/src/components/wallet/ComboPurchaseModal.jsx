@@ -6,7 +6,7 @@ import {
   FiArrowRight,
   FiLoader,
 } from 'react-icons/fi';
-import { Sparkles, CheckCircle2 } from 'lucide-react';
+import { Sparkles, CheckCircle2 } from '../Icon';
 import { formatVnd } from '../../constants/utilityCombosConfig.js';
 import './ComboPurchaseModal.css';
 

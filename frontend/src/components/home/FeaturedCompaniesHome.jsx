@@ -70,24 +70,14 @@ export const FeaturedCompaniesHome = () => {
     const fetchCompanies = async () => {
       setLoading(true);
       try {
-        // Lấy các NTD tiêu biểu (mua Gói Doanh Nghiệp)
-        const res = await companyService.getCompaniesPaged({
-          isTopEmployer: true,
-          page: 0,
-          size: 6,
-        });
+        // Lấy tối đa 12 NTD gói Enterprise còn hạn, có tin đang mở (xoay vòng công bằng từ backend)
+        const list = await companyService.getFeaturedCompanies();
         if (active) {
-          const list = res.content || [];
-          // Nếu danh sách từ API rỗng hoặc ít hơn 3, có thể lấy thêm danh sách công khai
-          if (list.length === 0) {
-            const fallbackRes = await companyService.getCompaniesPaged({ page: 0, size: 6 });
-            if (active) setCompanies(fallbackRes.content || []);
-          } else {
-            setCompanies(list);
-          }
+          setCompanies(list || []);
         }
       } catch (err) {
         console.warn('Lỗi khi tải nhà tuyển dụng hàng đầu:', err);
+        if (active) setCompanies([]);
       } finally {
         if (active) setLoading(false);
       }
@@ -98,6 +88,10 @@ export const FeaturedCompaniesHome = () => {
       active = false;
     };
   }, []);
+
+  if (!loading && companies.length === 0) {
+    return null;
+  }
 
   return (
     <section className="top-employers-section" id="top-employers-section">
@@ -112,23 +106,14 @@ export const FeaturedCompaniesHome = () => {
           <div className="top-employers-loading">
             <p>Đang tải danh sách nhà tuyển dụng hàng đầu...</p>
           </div>
-        ) : companies.length === 0 ? (
-          <div className="top-employers-empty">
-            <Icon name="company-building" size={36} />
-            <p>Hiện chưa có thông tin nhà tuyển dụng tiêu biểu.</p>
-            <Link to="/cong-ty" className="top-employers-explore-btn">
-              Khám phá danh bạ công ty
-            </Link>
-          </div>
         ) : (
-          /* Lưới 3 cột chuẩn mẫu */
+          /* Lưới 4 cột x 3 hàng (tối đa 12 ô) */
           <div className="top-employers-grid">
-            {companies.slice(0, 6).map((comp, index) => {
+            {companies.map((comp) => {
               const techTags = getCompanyTechTags(comp);
               const cityName = formatCity(comp.address);
               const hasJobs = comp.openJobsCount > 0;
-              // Thẻ có huy hiệu TOP HIRING (ví dụ công ty đầu hoặc các công ty có việc làm)
-              const showTopHiring = comp.isTopEmployer || comp.openJobsCount >= 5 || index === 1;
+              const showTopHiring = Boolean(comp.isTopEmployer);
 
               return (
                 <div key={comp.id} className="top-employer-card">

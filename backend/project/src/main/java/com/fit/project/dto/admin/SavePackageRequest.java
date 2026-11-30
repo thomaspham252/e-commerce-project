@@ -31,6 +31,7 @@ public record SavePackageRequest(
         Boolean canHighlightJobs,
         Boolean canPrioritizeJobs,
         Boolean canSearchCandidates,
-        Boolean canDirectContact
+        Boolean canDirectContact,
+        Boolean isTopEmployer
 ) {
 }

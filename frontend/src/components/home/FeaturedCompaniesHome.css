@@ -24,10 +24,10 @@
   margin: 0;
 }
 
-/* Lưới 3 cột */
+/* Lưới 4 cột x 3 hàng (tối đa 12 ô trên desktop) */
 .top-employers-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: var(--space-24);
 }
 
@@ -321,7 +321,7 @@
 /* ==========================================================================
    Responsive Top Employers
    ========================================================================== */
-@media (max-width: 992px) {
+@media (max-width: 1100px) {
   .top-employers-grid {
     grid-template-columns: repeat(2, 1fr);
   }

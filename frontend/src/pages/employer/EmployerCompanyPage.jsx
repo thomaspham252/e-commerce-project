@@ -44,18 +44,18 @@ export const EmployerCompanyPage = () => {
   };
 
   return (
-    <>
+    <div className="employer-form-page">
       <div className="page-header">
         <div>
-          <h2 className="page-title">Hồ sơ doanh nghiệp</h2>
+          <h1 className="page-title">Hồ sơ doanh nghiệp</h1>
           {company && (
-            <p style={{ color: 'var(--color-text-muted)', fontSize: '14px', marginTop: '4px' }}>
+            <p style={{ color: '#556070', fontSize: '14px', marginTop: '6px', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
               <StatusBadge status={COMPANY_STATUS_LABELS[company.verificationStatus]} />{' '}
-              {STATUS_HINT[company.verificationStatus]}
+              <span>{STATUS_HINT[company.verificationStatus]}</span>
             </p>
           )}
           {company === null && (
-            <p style={{ color: 'var(--color-text-muted)', fontSize: '14px', marginTop: '4px' }}>
+            <p style={{ color: '#556070', fontSize: '14px', marginTop: '6px' }}>
               Bạn chưa có hồ sơ doanh nghiệp. Tạo hồ sơ để admin xác minh trước khi đăng tin.
             </p>
           )}
@@ -65,14 +65,19 @@ export const EmployerCompanyPage = () => {
       {error && <div className="mgmt-error">{error}</div>}
 
       {company !== undefined && (
-        <form className="job-form" onSubmit={handleSubmit(onSubmit)}>
+        <form className="job-form employer-company-form" onSubmit={handleSubmit(onSubmit)}>
           <div className="form-section">
             <h3 className="section-title">Thông tin chung</h3>
-            <div className="form-row">
+            
+            {/* Lưới 2 cột đều nhau */}
+            <div className="form-row two-cols">
               <div className="form-group">
                 <label>Tên doanh nghiệp <span className="required">*</span></label>
-                <input className={errors.name ? 'error' : ''}
-                  {...register('name', { required: 'Vui lòng nhập tên doanh nghiệp' })} />
+                <input
+                  className={errors.name ? 'error' : ''}
+                  placeholder="VD: FPT Software"
+                  {...register('name', { required: 'Vui lòng nhập tên doanh nghiệp' })}
+                />
                 {errors.name && <span className="error-message">{errors.name.message}</span>}
               </div>
               <div className="form-group">
@@ -80,7 +85,8 @@ export const EmployerCompanyPage = () => {
                 <input placeholder="VD: IT - Phần mềm" {...register('industry')} />
               </div>
             </div>
-            <div className="form-row three-cols">
+
+            <div className="form-row two-cols">
               <div className="form-group">
                 <label>Quy mô</label>
                 <select {...register('size')}>
@@ -97,6 +103,47 @@ export const EmployerCompanyPage = () => {
                 <label>Website</label>
                 <input placeholder="https://..." {...register('website')} />
               </div>
+            </div>
+
+            {/* Địa chỉ và Giới thiệu chiếm cả hàng */}
+            <div className="form-group full-width">
+              <label>Địa chỉ</label>
+              <input placeholder="VD: Quận 9, TP.HCM" {...register('address')} />
+            </div>
+
+            <div className="form-group full-width">
+              <label>Giới thiệu doanh nghiệp</label>
+              <textarea
+                rows="4"
+                placeholder="Mô tả tóm tắt về công ty, môi trường làm việc, chế độ đãi ngộ..."
+                {...register('description')}
+              ></textarea>
+            </div>
+          </div>
+
+          <div className="form-section">
+            <h3 className="section-title">Thông tin pháp lý & Tài liệu xác minh</h3>
+            
+            <div className="form-row two-cols">
+              <div className="form-group">
+                <label>Tên pháp lý</label>
+                <input placeholder="Công ty TNHH ..." {...register('legalName')} />
+              </div>
+              <div className="form-group">
+                <label>Mã số thuế</label>
+                <input
+                  className={errors.taxCode ? 'error' : ''}
+                  placeholder="10 chữ số"
+                  {...register('taxCode', {
+                    pattern: { value: /^(\d{10}(-\d{3})?)?$/, message: 'Mã số thuế gồm 10 số (hoặc 10 số-3 số)' },
+                  })}
+                />
+                {errors.taxCode && <span className="error-message">{errors.taxCode.message}</span>}
+              </div>
+            </div>
+
+            {/* Logo và Giấy phép kinh doanh thành 2 khối ngang hàng */}
+            <div className="form-row two-cols upload-blocks-row">
               <div className="form-group">
                 <FileUploadField
                   label="Logo doanh nghiệp"
@@ -104,34 +151,8 @@ export const EmployerCompanyPage = () => {
                   onChange={(url) => setValue('logo', url, { shouldDirty: true, shouldValidate: true })}
                   isImage={true}
                   accept="image/*"
-                  helperText="Tải ảnh logo lên dự án (PNG, JPG, SVG)"
+                  helperText="Hỗ trợ PNG, JPG, WebP tối đa 5MB"
                 />
-              </div>
-            </div>
-            <div className="form-group full-width">
-              <label>Địa chỉ</label>
-              <input {...register('address')} />
-            </div>
-            <div className="form-group full-width">
-              <label>Giới thiệu doanh nghiệp</label>
-              <textarea rows="4" {...register('description')}></textarea>
-            </div>
-          </div>
-
-          <div className="form-section">
-            <h3 className="section-title">Thông tin pháp lý (dùng để xác minh)</h3>
-            <div className="form-row three-cols">
-              <div className="form-group">
-                <label>Tên pháp lý</label>
-                <input placeholder="Công ty TNHH ..." {...register('legalName')} />
-              </div>
-              <div className="form-group">
-                <label>Mã số thuế</label>
-                <input className={errors.taxCode ? 'error' : ''} placeholder="10 chữ số"
-                  {...register('taxCode', {
-                    pattern: { value: /^(\d{10}(-\d{3})?)?$/, message: 'Mã số thuế gồm 10 số (hoặc 10 số-3 số)' },
-                  })} />
-                {errors.taxCode && <span className="error-message">{errors.taxCode.message}</span>}
               </div>
               <div className="form-group">
                 <FileUploadField
@@ -140,19 +161,19 @@ export const EmployerCompanyPage = () => {
                   onChange={(url) => setValue('businessLicenseUrl', url, { shouldDirty: true, shouldValidate: true })}
                   isImage={false}
                   accept="image/*,.pdf,.doc,.docx"
-                  helperText="Tải tệp giấy phép lên dự án (PDF, Ảnh)"
+                  helperText="Hỗ trợ PDF, PNG, JPG tối đa 10MB"
                 />
               </div>
             </div>
           </div>
 
-          <div className="form-actions">
+          <div className="form-actions sticky-actions">
             <button type="submit" className="btn btn-primary" disabled={isSubmitting}>
               {isSubmitting ? 'Đang lưu...' : company ? 'Lưu thay đổi' : 'Tạo hồ sơ doanh nghiệp'}
             </button>
           </div>
         </form>
       )}
-    </>
+    </div>
   );
 };

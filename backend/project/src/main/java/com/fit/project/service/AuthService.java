@@ -18,6 +18,7 @@ import com.fit.project.exception.ApiException;
 import com.fit.project.repository.CandidateProfileRepository;
 import com.fit.project.repository.CompanyRepository;
 import com.fit.project.repository.UserRepository;
+import com.fit.project.security.JwtService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -37,6 +38,7 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final GoogleIdentityService googleIdentityService;
     private final EmailVerificationService emailVerificationService;
+    private final JwtService jwtService;
 
     @Transactional
     public LoginResponse register(RegisterRequest request) {
@@ -216,6 +218,7 @@ public class AuthService {
                 avatar = c.get().getLogo();
             }
         }
-        return new LoginResponse(user.getId(), user.getEmail(), user.getRole(), user.isPasswordLoginEnabled(), fullName, avatar);
+        String token = jwtService.generateToken(user);
+        return new LoginResponse(user.getId(), user.getEmail(), user.getRole(), user.isPasswordLoginEnabled(), fullName, avatar, token);
     }
 }

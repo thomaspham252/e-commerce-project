@@ -408,26 +408,26 @@
 }
 
 .header-dropdown-list {
-  max-height: 380px;
-  overflow-y: auto;
+  max-height: none;
 }
 
 .header-dropdown-item {
   display: flex;
   align-items: center;
-  gap: var(--space-10);
-  padding: var(--space-8) var(--space-16);
+  gap: 10px;
+  padding: 9px 16px;
   font-size: 13.5px;
-  color: var(--color-text-main);
+  font-weight: 500;
+  color: #17202E;
   text-decoration: none;
-  transition: background-color 0.12s ease;
+  transition: all 0.15s ease;
   width: 100%;
   box-sizing: border-box;
 }
 
 .header-dropdown-item:hover {
-  background-color: var(--color-page-bg);
-  color: var(--color-primary);
+  background-color: #F6F7F9;
+  color: #1F4FD8;
 }
 
 .dropdown-item-icon {

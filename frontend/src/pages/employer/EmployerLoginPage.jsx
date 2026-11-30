@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { authService } from '../../services/authService';
 import { getErrorMessage, saveAuthSession } from '../../services/apiClient';
 import { FiMail, FiLock, FiArrowRight, FiShield, FiAlertTriangle } from 'react-icons/fi';
@@ -11,6 +11,7 @@ import './EmployerLoginPage.css';
  */
 export const EmployerLoginPage = () => {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -39,15 +40,22 @@ export const EmployerLoginPage = () => {
         return;
       }
 
+      const searchParams = new URLSearchParams(location.search);
+      const redirectQuery = searchParams.get('redirect');
+      const fromTarget = location.state?.from || redirectQuery;
+
       if (user.role === 'ADMIN') {
         saveAuthSession(user, remember);
-        navigate('/admin', { replace: true });
+        navigate(fromTarget && fromTarget.startsWith('/admin') ? fromTarget : '/admin', { replace: true });
         return;
       }
 
       // Tài khoản vai trò EMPLOYER hợp lệ
       saveAuthSession(user, remember);
-      navigate('/employer/dashboard', { replace: true });
+      const employerTarget = (fromTarget && typeof fromTarget === 'string' && fromTarget.startsWith('/employer') && !fromTarget.startsWith('/employer/login'))
+        ? fromTarget
+        : '/employer/dashboard';
+      navigate(employerTarget, { replace: true });
     } catch (error) {
       setNotice(getErrorMessage(error));
     } finally {

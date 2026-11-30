@@ -51,7 +51,7 @@ import {
   Wallet,
   X,
   Zap
-} from 'lucide-react';
+} from '../../components/Icon';
 import { getAuthSession, getErrorMessage, updateAuthSession } from '../../services/apiClient';
 import { authService } from '../../services/authService';
 import { useSavedJobs } from '../../context/SavedJobsContext';

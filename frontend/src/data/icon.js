@@ -1,10 +1,10 @@
 /**
  * ============================================================================
- * BỘ THƯ VIỆN 56 ICON TUYỂN DỤNG & JOBVIET (HR & RECRUITMENT ICON LIBRARY)
+ * BỘ THƯ VIỆN 59 ICON TUYỂN DỤNG & JOBVIET (HR & RECRUITMENT ICON LIBRARY)
  * ============================================================================
  * Hướng dẫn cho AI (Antigravity, Cursor, Copilot) & Developer:
- * File này tổng hợp toàn bộ 56 vector icon chuẩn 24x24px (nét vẽ 1.75px)
- * bao phủ đầy đủ 32 icon tuyển dụng cốt lõi và 24 icon giao diện JobViet.
+ * File này tổng hợp toàn bộ 59 vector icon chuẩn 24x24px (nét vẽ 1.75px)
+ * bao phủ đầy đủ 32 icon tuyển dụng cốt lõi và 27 icon giao diện JobViet & Chuyên ngành IT.
  *
  * Cách dùng nhanh:
  * 1. JS / Vanilla HTML: getRecruitmentIcon('salary-money', { size: 20, className: 'text-emerald-600' })
@@ -66,7 +66,7 @@ export const RECRUITMENT_ICONS = {
     paths: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>'
   },
   'talent-pool': {
-    description: 'Nguồn ứng viên (Talent Pool), đội nhóm nhân sự, quy mô công ty, nhân sự / hành chính',
+    description: 'Nguồn ứng viên (Talent Pool), BA / PM, Business Analyst, Project Manager, đội nhóm nhân sự, quy mô công ty',
     paths: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>'
   },
   'education': {
@@ -146,7 +146,7 @@ export const RECRUITMENT_ICONS = {
     paths: '<path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline>'
   },
   'assessment-test': {
-    description: 'Bài kiểm tra năng lực, bài test đầu vào, đánh giá kỹ năng',
+    description: 'QA / Tester, kiểm thử phần mềm, bài kiểm tra năng lực, bài test đầu vào, đánh giá kỹ năng',
     paths: '<path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>'
   },
   'offer-letter': {
@@ -159,11 +159,23 @@ export const RECRUITMENT_ICONS = {
   },
 
   // ==========================================================================
-  // NHÓM 5: DANH MỤC NGÀNH NGHỀ - JOBVIET (7 icons)
+  // NHÓM 5: DANH MỤC NGÀNH NGHỀ & CHUYÊN NGÀNH IT - JOBVIET (10 icons)
   // ==========================================================================
   'industry-it': {
-    description: 'Ngành Công nghệ thông tin, lập trình, phần mềm, màn hình máy tính',
+    description: 'Frontend, Công nghệ thông tin, giao diện web, màn hình máy tính',
     paths: '<rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line>'
+  },
+  'mobile-dev': {
+    description: 'Lập trình Mobile, ứng dụng di động iOS / Android, điện thoại thông minh',
+    paths: '<rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line>'
+  },
+  'cloud-devops': {
+    description: 'DevOps / Cloud, hạ tầng đám mây, hệ thống máy chủ server',
+    paths: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>'
+  },
+  'database-ai': {
+    description: 'Data / AI, trí tuệ nhân tạo, dữ liệu lớn Big Data, cơ sở dữ liệu',
+    paths: '<ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>'
   },
   'industry-finance': {
     description: 'Ngành Tài chính, Kế toán, Ngân hàng, hóa đơn, sổ sách',
@@ -178,7 +190,7 @@ export const RECRUITMENT_ICONS = {
     paths: '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path>'
   },
   'industry-design': {
-    description: 'Ngành Thiết kế, Đồ họa, Sáng tạo, nghệ thuật, la bàn sáng tạo',
+    description: 'UI / UX Design, Thiết kế, Đồ họa, Sáng tạo, la bàn sáng tạo',
     paths: '<circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>'
   },
   'industry-support': {
@@ -188,18 +200,6 @@ export const RECRUITMENT_ICONS = {
   'industry-all': {
     description: 'Tất cả ngành nghề, danh mục tổng hợp, lưới 4 ô',
     paths: '<rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect>'
-  },
-  'mobile-dev': {
-    description: 'Lập trình Mobile, ứng dụng di động iOS/Android/Flutter, điện thoại smartphone',
-    paths: '<rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line>'
-  },
-  'cloud-devops': {
-    description: 'DevOps, điện toán đám mây Cloud, hạ tầng AWS/Azure/GCP, CI/CD, Docker, K8s',
-    paths: '<path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>'
-  },
-  'database-ai': {
-    description: 'Cơ sở dữ liệu Database, Data Engineer, Trí tuệ nhân tạo AI, Big Data',
-    paths: '<ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>'
   },
 
   // ==========================================================================
@@ -218,7 +218,7 @@ export const RECRUITMENT_ICONS = {
     paths: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>'
   },
   'code-skills': {
-    description: 'Kỹ năng lập trình, Tech Stack, thẻ code </>',
+    description: 'Backend, lập trình phần mềm, Tech Stack, thẻ code </>',
     paths: '<polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline>'
   },
   'heart-save': {
@@ -320,3 +320,4 @@ export function initRecruitmentIcons() {
     }
   });
 }
+

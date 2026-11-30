@@ -27,49 +27,49 @@ public class CandidateController {
     private final CandidateApplicationService applicationService;
 
     @GetMapping("/profile")
-    public CandidateProfileResponse getProfile(@RequestHeader(CurrentUserService.HEADER) Integer userId) {
+    public CandidateProfileResponse getProfile(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId) {
         return applicationService.getProfile(candidate(userId));
     }
 
     @PutMapping("/profile")
-    public CandidateProfileResponse updateProfile(@RequestHeader(CurrentUserService.HEADER) Integer userId,
+    public CandidateProfileResponse updateProfile(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId,
                                                  @Valid @RequestBody UpdateCandidateProfileRequest req) {
         return applicationService.updateProfile(candidate(userId), req);
     }
 
     @GetMapping("/cvs")
-    public List<CandidateCvResponse> listCvs(@RequestHeader(CurrentUserService.HEADER) Integer userId) {
+    public List<CandidateCvResponse> listCvs(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId) {
         return applicationService.listCvs(candidate(userId));
     }
 
     @PostMapping("/cvs")
     @ResponseStatus(HttpStatus.CREATED)
-    public CandidateCvResponse createCv(@RequestHeader(CurrentUserService.HEADER) Integer userId,
+    public CandidateCvResponse createCv(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId,
                                        @Valid @RequestBody CreateCvRequest req) {
         return applicationService.createCv(candidate(userId), req);
     }
 
     @DeleteMapping("/cvs/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteCv(@RequestHeader(CurrentUserService.HEADER) Integer userId, @PathVariable Integer id) {
+    public void deleteCv(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId, @PathVariable Integer id) {
         applicationService.deleteCv(candidate(userId), id);
     }
 
     @GetMapping("/applications")
-    public List<CandidateApplicationResponse> listApplications(@RequestHeader(CurrentUserService.HEADER) Integer userId) {
+    public List<CandidateApplicationResponse> listApplications(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId) {
         return applicationService.listMine(candidate(userId));
     }
 
     @PostMapping("/applications")
     @ResponseStatus(HttpStatus.CREATED)
-    public CandidateApplicationResponse apply(@RequestHeader(CurrentUserService.HEADER) Integer userId,
+    public CandidateApplicationResponse apply(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId,
                                               @Valid @RequestBody ApplyRequest req) {
         return applicationService.apply(candidate(userId), req);
     }
 
     @DeleteMapping("/applications/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void withdraw(@RequestHeader(CurrentUserService.HEADER) Integer userId, @PathVariable Integer id) {
+    public void withdraw(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId, @PathVariable Integer id) {
         applicationService.withdraw(candidate(userId), id);
     }
 

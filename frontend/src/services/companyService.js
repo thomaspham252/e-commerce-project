@@ -40,6 +40,17 @@ export const mapBackendCompany = (c) => ({
 });
 
 export const companyService = {
+  getFeaturedCompanies: async () => {
+    try {
+      const response = await apiClient.get('/companies/featured');
+      const list = Array.isArray(response.data) ? response.data : [];
+      return list.map(mapBackendCompany);
+    } catch (err) {
+      console.error('Lỗi tải danh sách doanh nghiệp nổi bật:', err);
+      return [];
+    }
+  },
+
   getCompaniesPaged: async (filters = {}) => {
     try {
       const {

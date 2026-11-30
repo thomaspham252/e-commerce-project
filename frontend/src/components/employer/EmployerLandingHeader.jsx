@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FiMenu, FiX, FiArrowRight, FiUser } from 'react-icons/fi';
+import { Menu, X, ArrowRight, User } from '../Icon';
 
 /**
  * Header chuyên biệt dành cho Landing Page Nhà tuyển dụng JobViet.
@@ -33,15 +33,15 @@ export const EmployerLandingHeader = () => {
         {/* Nút Hành Động Desktop */}
         <div className="header-actions-desktop">
           <Link to="/" className="btn-link-candidate" title="Chuyển sang trang Ứng viên tìm việc">
-            <FiUser size={15} />
-            <span>Dành cho Ứng viên</span>
+            <User size={15} />
+            <span className="btn-link-candidate-text">Dành cho Ứng viên</span>
           </Link>
           <Link to="/employer/login" className="btn-login-employer">
             Đăng nhập
           </Link>
           <Link to="/employer/register" className="btn-register-employer">
             <span>Đăng ký tuyển dụng</span>
-            <FiArrowRight size={16} />
+            <ArrowRight size={15} />
           </Link>
         </div>
 
@@ -51,7 +51,7 @@ export const EmployerLandingHeader = () => {
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-label={mobileMenuOpen ? 'Đóng menu' : 'Mở menu'}
         >
-          {mobileMenuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
+          {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
 
@@ -82,4 +82,5 @@ export const EmployerLandingHeader = () => {
     </header>
   );
 };
+
 

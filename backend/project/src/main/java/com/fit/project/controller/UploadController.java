@@ -14,7 +14,10 @@ import java.util.*;
  */
 @RestController
 @RequestMapping("/api/upload")
+@lombok.RequiredArgsConstructor
 public class UploadController {
+
+    private final com.fit.project.service.CurrentUserService currentUserService;
 
     private static final String UPLOAD_BASE_DIR = "uploads";
     private static final String IMAGES_SUBDIR = "images";
@@ -30,11 +33,13 @@ public class UploadController {
 
     @PostMapping("/image")
     public ResponseEntity<?> uploadImage(@RequestParam("file") MultipartFile file) {
+        currentUserService.requireCurrentUser();
         return handleFileUpload(file, IMAGES_SUBDIR, ALLOWED_IMAGE_EXTS, 10 * 1024 * 1024L);
     }
 
     @PostMapping("/file")
     public ResponseEntity<?> uploadFile(@RequestParam("file") MultipartFile file) {
+        currentUserService.requireCurrentUser();
         return handleFileUpload(file, DOCUMENTS_SUBDIR, ALLOWED_DOC_EXTS, 15 * 1024 * 1024L);
     }
 

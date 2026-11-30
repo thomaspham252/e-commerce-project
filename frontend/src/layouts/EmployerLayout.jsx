@@ -11,7 +11,7 @@ import {
   Building2,
   Star,
   Search
-} from 'lucide-react';
+} from '../components/Icon';
 import {
   EmployerMessagesProvider,
   useEmployerMessages
@@ -19,7 +19,7 @@ import {
 import { useEmployerPackage } from '../context/EmployerPackageContext';
 import { PackageLimitModal } from '../components/employer/PackageLimitModal';
 
-const EmployerLayoutContent = () => {
+const EmployerLayoutContent = ({ children }) => {
   const { totalUnreadCount } = useEmployerMessages();
   const { subscription } = useEmployerPackage();
   const [limitModalOpen, setLimitModalOpen] = useState(false);
@@ -53,7 +53,9 @@ const EmployerLayoutContent = () => {
 
   return (
     <>
-      <DashboardLayout title="Nhà Tuyển Dụng" sidebarItems={employerSidebarItems} />
+      <DashboardLayout title="Nhà Tuyển Dụng" sidebarItems={employerSidebarItems}>
+        {children}
+      </DashboardLayout>
       <PackageLimitModal
         isOpen={limitModalOpen}
         onClose={() => setLimitModalOpen(false)}
@@ -66,10 +68,10 @@ const EmployerLayoutContent = () => {
   );
 };
 
-export const EmployerLayout = () => {
+export const EmployerLayout = ({ children }) => {
   return (
     <EmployerMessagesProvider>
-      <EmployerLayoutContent />
+      <EmployerLayoutContent children={children} />
     </EmployerMessagesProvider>
   );
 };

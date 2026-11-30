@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft, ExternalLink } from 'lucide-react';
+import { ArrowLeft, ExternalLink } from '../../Icon';
 import { StatusBadge } from '../../common/StatusBadge';
 
 /**

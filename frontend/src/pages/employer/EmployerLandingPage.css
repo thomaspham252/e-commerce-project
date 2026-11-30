@@ -53,13 +53,16 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 76px;
+  height: 72px;
+  gap: 16px;
 }
 
 .header-brand-group {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .header-brand-group .brand-logo {
@@ -85,14 +88,17 @@
 .header-nav-desktop {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 22px;
+  flex-shrink: 1;
 }
 
 .header-nav-desktop .nav-item {
   color: var(--emp-text-muted);
   text-decoration: none;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 500;
+  white-space: nowrap;
+  padding: 6px 0;
   transition: color 0.2s ease;
 }
 
@@ -103,7 +109,9 @@
 .header-actions-desktop {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .btn-link-candidate {
@@ -112,10 +120,11 @@
   gap: 6px;
   color: var(--emp-text-muted);
   text-decoration: none;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 500;
   padding: 8px 12px;
   border-radius: 8px;
+  white-space: nowrap;
   transition: all 0.2s ease;
 }
 
@@ -128,13 +137,14 @@
   color: var(--emp-primary);
   border: 1px solid var(--emp-primary-border);
   background-color: var(--emp-primary-light);
-  padding: 9px 18px;
+  padding: 8px 16px;
   border-radius: var(--emp-radius-pill);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   text-decoration: none;
+  white-space: nowrap;
   transition: all 0.2s ease;
-  min-height: 44px;
+  min-height: 40px;
   display: inline-flex;
   align-items: center;
 }
@@ -147,17 +157,18 @@
 .btn-register-employer {
   background-color: var(--emp-primary);
   color: #ffffff;
-  padding: 10px 22px;
+  padding: 9px 18px;
   border-radius: var(--emp-radius-pill);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   text-decoration: none;
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   box-shadow: 0 4px 10px rgba(4, 120, 87, 0.2);
   transition: all 0.2s ease;
-  min-height: 44px;
+  min-height: 40px;
 }
 
 .btn-register-employer:hover {
@@ -1166,7 +1177,47 @@
 /* ==========================================================================
    Responsive Adaptations
    ========================================================================== */
+@media (max-width: 1240px) {
+  .header-nav-desktop {
+    gap: 14px;
+  }
+
+  .header-nav-desktop .nav-item {
+    font-size: 13.5px;
+  }
+
+  .btn-link-candidate .btn-link-candidate-text {
+    display: none;
+  }
+
+  .btn-link-candidate {
+    padding: 8px 10px;
+  }
+
+  .btn-login-employer {
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+
+  .btn-register-employer {
+    padding: 8px 14px;
+    font-size: 13px;
+    gap: 4px;
+  }
+}
+
 @media (max-width: 1024px) {
+  .header-nav-desktop,
+  .header-actions-desktop {
+    display: none;
+  }
+
+  .btn-mobile-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
   .hero-grid {
     grid-template-columns: 1fr;
     gap: 40px;
@@ -1196,17 +1247,6 @@
 }
 
 @media (max-width: 768px) {
-  .header-nav-desktop,
-  .header-actions-desktop {
-    display: none;
-  }
-
-  .btn-mobile-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
   .header-drawer-mobile {
     display: flex;
     flex-direction: column;
