@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, Zap, ShieldCheck, CheckCircle2, RefreshCw } from 'lucide-react';
+import { Sparkles, Zap, ShieldCheck, CheckCircle2, RefreshCw } from '../Icon';
 import {
   UTILITY_COMBOS_CONFIG,
   calculateSavings,

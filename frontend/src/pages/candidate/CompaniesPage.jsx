@@ -1,24 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import {
-  Building2,
-  Search,
-  MapPin,
-  Briefcase,
-  Star,
-  ShieldCheck,
-  Users,
-  ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-  SlidersHorizontal,
-  Sparkles,
-  RotateCcw,
-  Clock,
-  X,
-  Loader2,
-  Check
-} from 'lucide-react';
+import { Icon } from '../../components/Icon';
 import { CompanyLogo } from '../../components/common/CompanyLogo';
 import { companyService } from '../../services/companyService';
 import './CompaniesPage.css';
@@ -191,7 +173,7 @@ export const CompaniesPage = () => {
 
           <div className="companies-hero-content">
             <div className="companies-hero-tag">
-              <Sparkles size={15} />
+              <Icon name="ai-sparkle" size={15} />
               <span>Khám phá doanh nghiệp hàng đầu</span>
             </div>
             <h1 className="companies-hero-title">
@@ -204,7 +186,7 @@ export const CompaniesPage = () => {
             {/* Thanh tìm kiếm chính */}
             <form className="companies-search-bar" onSubmit={handleSearchSubmit}>
               <div className="search-input-group keyword-group">
-                <Search size={20} className="search-icon" />
+                <Icon name="job-search" size={20} className="search-icon" />
                 <input
                   type="text"
                   placeholder="Nhập tên doanh nghiệp, kỹ năng, lĩnh vực..."
@@ -217,7 +199,7 @@ export const CompaniesPage = () => {
               <div className="search-bar-divider" />
 
               <div className="search-input-group location-group">
-                <MapPin size={20} className="search-icon" />
+                <Icon name="location-pin" size={20} className="search-icon" />
                 <select
                   value={locationInput}
                   onChange={(e) => setLocationInput(e.target.value)}
@@ -233,7 +215,7 @@ export const CompaniesPage = () => {
 
               <button type="submit" className="companies-search-btn">
                 <span>Tìm kiếm</span>
-                <ArrowRight size={16} />
+                <Icon name="arrow-right" size={16} />
               </button>
             </form>
           </div>
@@ -249,7 +231,7 @@ export const CompaniesPage = () => {
             className="mobile-filter-toggle-btn"
             onClick={() => setMobileFilterOpen(true)}
           >
-            <SlidersHorizontal size={18} />
+            <Icon name="sliders-filter" size={18} />
             <span>Bộ lọc ({hasActiveFilters ? 'Đang bật' : 'Tất cả'})</span>
           </button>
           <span className="mobile-results-count">
@@ -261,7 +243,7 @@ export const CompaniesPage = () => {
         <aside className={`companies-sidebar-filter ${mobileFilterOpen ? 'is-open' : ''}`}>
           <div className="sidebar-filter-header">
             <div className="filter-title-wrap">
-              <SlidersHorizontal size={18} className="filter-header-icon" />
+              <Icon name="sliders-filter" size={18} className="filter-header-icon" />
               <h3>Bộ lọc tìm kiếm</h3>
             </div>
             {hasActiveFilters && (
@@ -279,14 +261,14 @@ export const CompaniesPage = () => {
               onClick={() => setMobileFilterOpen(false)}
               aria-label="Đóng bộ lọc"
             >
-              <X size={20} />
+              <Icon name="close-x" size={20} />
             </button>
           </div>
 
           {/* Nhóm lọc 1: Lĩnh vực hoạt động */}
           <div className="filter-section">
             <h4 className="filter-group-title">
-              <Building2 size={16} />
+              <Icon name="company-building" size={16} />
               <span>Lĩnh vực hoạt động</span>
             </h4>
             <div className="filter-options-list">
@@ -308,7 +290,7 @@ export const CompaniesPage = () => {
           {/* Nhóm lọc 2: Khu vực / Địa điểm */}
           <div className="filter-section">
             <h4 className="filter-group-title">
-              <MapPin size={16} />
+              <Icon name="location-pin" size={16} />
               <span>Khu vực</span>
             </h4>
             <div className="filter-options-list">
@@ -330,7 +312,7 @@ export const CompaniesPage = () => {
           {/* Nhóm lọc 3: Quy mô nhân sự */}
           <div className="filter-section">
             <h4 className="filter-group-title">
-              <Users size={16} />
+              <Icon name="talent-pool" size={16} />
               <span>Quy mô nhân sự</span>
             </h4>
             <div className="filter-options-list">
@@ -352,7 +334,7 @@ export const CompaniesPage = () => {
           {/* Nhóm lọc 4: Trạng thái & Uy tín */}
           <div className="filter-section">
             <h4 className="filter-group-title">
-              <ShieldCheck size={16} />
+              <Icon name="insurance-shield" size={16} />
               <span>Trạng thái & Uy tín</span>
             </h4>
             <div className="filter-options-list">
@@ -441,7 +423,7 @@ export const CompaniesPage = () => {
                 <span className="filter-chip">
                   {industryParam}
                   <button onClick={() => updateParams({ industry: 'all', page: 0 })} aria-label="Xóa lĩnh vực">
-                    <X size={12} />
+                    <Icon name="close-x" size={12} />
                   </button>
                 </span>
               )}
@@ -449,7 +431,7 @@ export const CompaniesPage = () => {
                 <span className="filter-chip">
                   Quy mô: {sizeParam}
                   <button onClick={() => updateParams({ size: 'all', page: 0 })} aria-label="Xóa quy mô">
-                    <X size={12} />
+                    <Icon name="close-x" size={12} />
                   </button>
                 </span>
               )}
@@ -457,7 +439,7 @@ export const CompaniesPage = () => {
                 <span className="filter-chip">
                   {STATUS_OPTIONS.find((s) => s.id === statusParam)?.label || statusParam}
                   <button onClick={() => updateParams({ status: 'all', page: 0 })} aria-label="Xóa trạng thái">
-                    <X size={12} />
+                    <Icon name="close-x" size={12} />
                   </button>
                 </span>
               )}
@@ -474,13 +456,12 @@ export const CompaniesPage = () => {
           {/* Danh sách thẻ công ty */}
           {loading ? (
             <div className="companies-loading-box">
-              <Loader2 size={36} className="companies-spinner" />
               <p>Đang tải danh sách doanh nghiệp uy tín...</p>
             </div>
           ) : companies.length === 0 ? (
             <div className="companies-empty-state">
               <div className="empty-icon-wrap">
-                <Building2 size={32} />
+                <Icon name="company-building" size={32} />
               </div>
               <h3>Không tìm thấy doanh nghiệp phù hợp</h3>
               <p>Hãy thử thay đổi từ khóa tìm kiếm hoặc làm mới bộ lọc để khám phá các doanh nghiệp khác.</p>
@@ -512,8 +493,14 @@ export const CompaniesPage = () => {
                           </Link>
                           {company.verificationStatus === 'VERIFIED' && (
                             <span className="company-verified-tag" title="Doanh nghiệp đã được xác thực">
-                              <ShieldCheck size={13} />
+                              <Icon name="verified-employer" size={13} />
                               <span>Xác thực</span>
+                            </span>
+                          )}
+                          {company.isTopEmployer && (
+                            <span className="company-verified-tag" style={{ background: '#FFF7ED', color: '#C2410C', borderColor: '#FED7AA' }} title="Doanh nghiệp nổi bật (Gói Enterprise)">
+                              <Icon name="crown" size={12} />
+                              <span>TOP HIRING</span>
                             </span>
                           )}
                         </div>
@@ -522,7 +509,7 @@ export const CompaniesPage = () => {
                           {company.reviewCount > 0 && company.rating != null ? (
                             <>
                               <div className="company-stars-badge">
-                                <Star size={13} fill="#F59E0B" color="#F59E0B" />
+                                <Icon name="star-rating" size={13} fill="#F59E0B" color="#F59E0B" />
                                 <strong>{Number(company.rating).toFixed(1)}</strong>
                               </div>
                               <span className="company-review-text">
@@ -544,15 +531,15 @@ export const CompaniesPage = () => {
                     {/* Thông tin chi tiết: Lĩnh vực, Địa điểm, Quy mô */}
                     <div className="company-card-info-list">
                       <div className="company-info-row" title={company.industry}>
-                        <Building2 size={15} className="info-icon" />
+                        <Icon name="company-building" size={15} className="info-icon" />
                         <span>{company.industry || 'IT - Phần mềm'}</span>
                       </div>
                       <div className="company-info-row" title={company.address || company.location}>
-                        <MapPin size={15} className="info-icon" />
+                        <Icon name="location-pin" size={15} className="info-icon" />
                         <span>{company.address || company.location || 'Việt Nam'}</span>
                       </div>
                       <div className="company-info-row" title={company.size}>
-                        <Users size={15} className="info-icon" />
+                        <Icon name="talent-pool" size={15} className="info-icon" />
                         <span>{company.size || '100 - 499 nhân viên'}</span>
                       </div>
                     </div>
@@ -565,7 +552,7 @@ export const CompaniesPage = () => {
                     {/* Footer card: Việc làm mở & Nút chi tiết */}
                     <div className="company-card-foot">
                       <div className="company-open-jobs-badge">
-                        <Briefcase size={14} />
+                        <Icon name="briefcase" size={14} />
                         <span>
                           <strong>{company.openJobsCount || 0}</strong> việc làm đang tuyển
                         </span>
@@ -576,7 +563,7 @@ export const CompaniesPage = () => {
                         className="btn-company-detail"
                       >
                         <span>Xem công ty</span>
-                        <ArrowRight size={14} />
+                        <Icon name="arrow-right" size={14} />
                       </Link>
                     </div>
                   </article>
@@ -593,7 +580,7 @@ export const CompaniesPage = () => {
                     onClick={() => updateParams({ page: pagination.page - 1 })}
                     aria-label="Trang trước"
                   >
-                    <ChevronLeft size={16} />
+                    <Icon name="chevron-left" size={16} />
                     <span>Trước</span>
                   </button>
 
@@ -618,7 +605,7 @@ export const CompaniesPage = () => {
                     aria-label="Trang sau"
                   >
                     <span>Sau</span>
-                    <ChevronRight size={16} />
+                    <Icon name="chevron-right" size={16} />
                   </button>
                 </div>
               )}

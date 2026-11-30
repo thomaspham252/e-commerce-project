@@ -163,7 +163,7 @@ public class WalletController {
     public ResponseEntity<Map<String, Object>> consumeTokens(
             @RequestBody ConsumeTokenRequest request,
             @RequestHeader(value = "X-Idempotency-Key", required = false) String headerIdempotencyKey,
-            @RequestHeader(value = CurrentUserService.HEADER, required = true) Integer currentUserId) {
+            @RequestHeader(value = CurrentUserService.HEADER, required = false) Integer currentUserId) {
         User user = currentUserService.requireUser(currentUserId);
         Map<String, Object> result = walletService.consumeTokens(user, request, headerIdempotencyKey);
         return ResponseEntity.ok(result);

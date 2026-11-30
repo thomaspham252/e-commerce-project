@@ -37,8 +37,8 @@ import java.util.Optional;
 @Transactional(readOnly = true)
 public class EmployerSubscriptionService {
 
-    @Value("${app.employer.free-job-posts:3}")
-    private int freeJobPosts = 3;
+    @Value("${app.employer.free-job-posts:1}")
+    private int freeJobPosts = 1;
 
     private final SubscriptionRepository subscriptionRepository;
     private final JobRepository jobRepository;

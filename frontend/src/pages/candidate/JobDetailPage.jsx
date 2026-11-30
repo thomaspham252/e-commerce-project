@@ -31,7 +31,7 @@ import {
   Wallet,
   X,
   MessageSquare
-} from 'lucide-react';
+} from '../../components/Icon';
 import { CompanyLogo } from '../../components/CompanyLogo';
 import { useSavedJobs } from '../../context/SavedJobsContext';
 import { useApplications } from '../../context/ApplicationsContext';

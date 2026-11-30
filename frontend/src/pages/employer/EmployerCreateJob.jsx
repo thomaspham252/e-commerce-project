@@ -87,7 +87,7 @@ export const EmployerCreateJob = () => {
   const companyBlocked = !isEdit && company !== undefined && company?.verificationStatus !== 'VERIFIED';
 
   return (
-    <>
+    <div className="employer-form-page">
       <div className="page-header" style={{ marginBottom: '20px' }}>
         <div>
           <h2 className="page-title">{isEdit ? 'Sửa tin tuyển dụng' : 'Đăng tin tuyển dụng mới'}</h2>
@@ -150,6 +150,6 @@ export const EmployerCreateJob = () => {
         reason={modalReason}
         currentSubscription={subscription}
       />
-    </>
+    </div>
   );
 };

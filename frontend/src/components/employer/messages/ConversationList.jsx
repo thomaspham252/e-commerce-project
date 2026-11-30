@@ -1,5 +1,5 @@
 import React from 'react';
-import { Search, X, MessageSquare, Inbox } from 'lucide-react';
+import { Search, X, MessageSquare, Inbox } from '../../Icon';
 import { ConversationItem } from './ConversationItem';
 
 /**

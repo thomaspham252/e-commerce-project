@@ -31,7 +31,7 @@ public class AdminController {
     // ===== Người dùng =====
 
     @GetMapping("/users")
-    public PageResponse<AdminUserResponse> listUsers(@RequestHeader(CurrentUserService.HEADER) Integer userId,
+    public PageResponse<AdminUserResponse> listUsers(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId,
                                                      @RequestParam(required = false) String keyword,
                                                      @RequestParam(required = false) UserRole role,
                                                      @RequestParam(required = false) UserStatus status,
@@ -42,21 +42,21 @@ public class AdminController {
     }
 
     @PatchMapping("/users/{id}/status")
-    public void updateUserStatus(@RequestHeader(CurrentUserService.HEADER) Integer userId,
+    public void updateUserStatus(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId,
                                  @PathVariable Integer id,
                                  @Valid @RequestBody UpdateUserStatusRequest req) {
         adminService.updateUserStatus(admin(userId), id, req.status());
     }
 
     @GetMapping("/users/{id}")
-    public AdminUserDetailResponse getUser(@RequestHeader(CurrentUserService.HEADER) Integer userId,
+    public AdminUserDetailResponse getUser(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId,
                                            @PathVariable Integer id) {
         admin(userId);
         return adminService.getUser(id);
     }
 
     @PatchMapping("/users/{id}/searchable")
-    public void updateSearchable(@RequestHeader(CurrentUserService.HEADER) Integer userId,
+    public void updateSearchable(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId,
                                  @PathVariable Integer id,
                                  @Valid @RequestBody UpdateSearchableRequest req) {
         admin(userId);
@@ -66,7 +66,7 @@ public class AdminController {
     // ===== Doanh nghiệp =====
 
     @GetMapping("/companies")
-    public PageResponse<CompanyResponse> listCompanies(@RequestHeader(CurrentUserService.HEADER) Integer userId,
+    public PageResponse<CompanyResponse> listCompanies(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId,
                                                        @RequestParam(required = false) String keyword,
                                                        @RequestParam(required = false) VerificationStatus status,
                                                        @RequestParam(defaultValue = "0") int page,
@@ -76,7 +76,7 @@ public class AdminController {
     }
 
     @PatchMapping("/companies/{id}/verification")
-    public CompanyResponse verifyCompany(@RequestHeader(CurrentUserService.HEADER) Integer userId,
+    public CompanyResponse verifyCompany(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId,
                                          @PathVariable Integer id,
                                          @Valid @RequestBody VerifyCompanyRequest req) {
         return adminService.verifyCompany(admin(userId), id, req.status());
@@ -85,7 +85,7 @@ public class AdminController {
     // ===== Tin tuyển dụng =====
 
     @GetMapping("/jobs")
-    public PageResponse<JobResponse> listJobs(@RequestHeader(CurrentUserService.HEADER) Integer userId,
+    public PageResponse<JobResponse> listJobs(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId,
                                               @RequestParam(required = false) String keyword,
                                               @RequestParam(required = false) JobStatus status,
                                               @RequestParam(defaultValue = "0") int page,
@@ -95,14 +95,14 @@ public class AdminController {
     }
 
     @PatchMapping("/jobs/{id}/review")
-    public JobResponse reviewJob(@RequestHeader(CurrentUserService.HEADER) Integer userId,
+    public JobResponse reviewJob(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId,
                                  @PathVariable Integer id,
                                  @Valid @RequestBody ReviewJobRequest req) {
         return adminService.reviewJob(admin(userId), id, req);
     }
 
     @PatchMapping("/jobs/{id}/take-down")
-    public JobResponse takeDownJob(@RequestHeader(CurrentUserService.HEADER) Integer userId,
+    public JobResponse takeDownJob(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId,
                                    @PathVariable Integer id,
                                    @Valid @RequestBody TakeDownJobRequest req) {
         return adminService.takeDownJob(admin(userId), id, req.reason());
@@ -111,13 +111,13 @@ public class AdminController {
     // ===== Thống kê =====
 
     @GetMapping("/stats/overview")
-    public AdminOverviewResponse overview(@RequestHeader(CurrentUserService.HEADER) Integer userId) {
+    public AdminOverviewResponse overview(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId) {
         admin(userId);
         return statisticsService.adminOverview();
     }
 
     @GetMapping("/stats/monthly")
-    public List<MonthlyStat> monthly(@RequestHeader(CurrentUserService.HEADER) Integer userId,
+    public List<MonthlyStat> monthly(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId,
                                      @RequestParam(defaultValue = "6") int months,
                                      @RequestParam(required = false) @DateTimeFormat(pattern = "yyyy-MM") YearMonth from,
                                      @RequestParam(required = false) @DateTimeFormat(pattern = "yyyy-MM") YearMonth to) {
@@ -126,14 +126,14 @@ public class AdminController {
     }
 
     @GetMapping("/stats/job-status")
-    public List<CountItem> jobStatus(@RequestHeader(CurrentUserService.HEADER) Integer userId) {
+    public List<CountItem> jobStatus(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId) {
         admin(userId);
         return statisticsService.adminJobStatus();
     }
 
     /** Báo cáo doanh thu từ các đơn đã thanh toán; from/to dạng yyyy-MM-dd, có thể bỏ trống. */
     @GetMapping("/stats/revenue")
-    public RevenueReportResponse revenue(@RequestHeader(CurrentUserService.HEADER) Integer userId,
+    public RevenueReportResponse revenue(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId,
                                          @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
                                          @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to) {
         admin(userId);

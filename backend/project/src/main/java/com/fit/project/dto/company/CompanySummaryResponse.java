@@ -16,9 +16,14 @@ public record CompanySummaryResponse(
         VerificationStatus verificationStatus,
         long openJobsCount,
         Double rating,
-        long reviewCount
+        long reviewCount,
+        Boolean isTopEmployer
 ) {
     public static CompanySummaryResponse of(Company c, long openJobsCount, Double rating, long reviewCount) {
+        return of(c, openJobsCount, rating, reviewCount, false);
+    }
+
+    public static CompanySummaryResponse of(Company c, long openJobsCount, Double rating, long reviewCount, boolean isTopEmployer) {
         return new CompanySummaryResponse(
                 c.getId(),
                 c.getName(),
@@ -32,8 +37,8 @@ public record CompanySummaryResponse(
                 c.getVerificationStatus(),
                 openJobsCount,
                 rating,
-                reviewCount
+                reviewCount,
+                isTopEmployer
         );
     }
 }
-

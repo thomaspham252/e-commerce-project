@@ -54,7 +54,8 @@
 .current-pkg-code {
   font-size: 0.8rem;
   color: #64748b;
-  font-family: monospace;
+  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .current-pkg-title {

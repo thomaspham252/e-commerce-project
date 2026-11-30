@@ -8,7 +8,6 @@ import {
   FiInfo,
   FiArrowRight,
 } from 'react-icons/fi';
-import { Sparkles } from 'lucide-react';
 
 import { useEmployerPackage } from '../../context/EmployerPackageContext.jsx';
 import { createPaymentOrder } from '../../services/paymentService.js';
@@ -17,9 +16,31 @@ import { EmployerPackageCard } from '../../components/employer/EmployerPackageCa
 
 import './EmployerPricingPage.css';
 
+const formatShortDate = (isoStr) => {
+  if (!isoStr) return '';
+  const d = new Date(isoStr);
+  if (Number.isNaN(d.getTime())) return '';
+  const day = String(d.getDate()).padStart(2, '0');
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const year = d.getFullYear();
+  return `${day}/${month}/${year}`;
+};
+
+const resolveCurrentPackagePrice = (subscription, packages) => {
+  if (!subscription || subscription.status !== 'ACTIVE') return null;
+  const matched = packages.find((p) => p.id === subscription.packageId);
+  if (matched) return matched.priceVND;
+
+  const name = String(subscription.packageName || '').toLowerCase();
+  if (name.includes('enterprise') || name.includes('doanh nghiệp')) return 4000000;
+  if (name.includes('pro') || name.includes('chuyên nghiệp')) return 1500000;
+  if (name.includes('basic') || name.includes('khởi nghiệp')) return 500000;
+  return 0;
+};
+
 /**
  * Trang Bảng giá Gói Dịch vụ Nhà tuyển dụng (/employer/pricing).
- * Hiển thị các gói đăng tin, quyền chat realtime và kết nối thanh toán VietQR SePay.
+ * Hiển thị các gói đăng tin, quyền lợi chi tiết và kết nối thanh toán VietQR SePay.
  */
 export const EmployerPricingPage = () => {
   const navigate = useNavigate();
@@ -33,16 +54,41 @@ export const EmployerPricingPage = () => {
     setTimeout(() => setToastMessage(null), 4500);
   };
 
+  const hasActiveSub = subscription?.status === 'ACTIVE';
+  const currentPkgPrice = resolveCurrentPackagePrice(subscription, packages);
+  const nextStartDate = formatShortDate(subscription?.queuedSubscription?.endDate || subscription?.endDate);
+
+  const getPackageAction = (pkg) => {
+    if (!hasActiveSub) {
+      return { label: 'Mua gói', orderActionName: 'Đăng ký', variant: 'primary' };
+    }
+    if (subscription.packageId === pkg.id) {
+      return { label: 'Gia hạn', orderActionName: 'Gia hạn', variant: 'primary' };
+    }
+    if (currentPkgPrice != null && pkg.priceVND > currentPkgPrice) {
+      return { label: 'Nâng cấp ngay', orderActionName: 'Nâng cấp', variant: 'primary' };
+    }
+    return {
+      label: nextStartDate ? `Mua gói tiếp theo (từ ${nextStartDate})` : 'Mua gói tiếp theo',
+      orderActionName: 'Mua tiếp theo',
+      variant: 'secondary',
+    };
+  };
+
   const handleSelectPackage = async (pkg) => {
+    const session = getAuthSession();
+    if (!session || session.role !== 'EMPLOYER') {
+      navigate(`/employer/login?redirect=${encodeURIComponent('/employer/pricing')}`);
+      return;
+    }
+
     try {
       setLoadingOrder(true);
-      const isSamePackage = subscription?.packageId === pkg.id;
-      const orderActionName = isSamePackage ? 'Gia hạn' : 'Nâng cấp';
+      const { orderActionName } = getPackageAction(pkg);
 
-      const session = getAuthSession();
       const order = await createPaymentOrder({
         orderType: 'SUBSCRIPTION',
-        packageId: pkg.id, // id thật của gói trong bảng packages
+        packageId: pkg.id,
         serviceName: `${orderActionName} ${pkg.name} (${pkg.durationDays} ngày)`,
         amount: pkg.priceVND,
         userId: session?.id,
@@ -76,14 +122,11 @@ export const EmployerPricingPage = () => {
       )}
 
       <div className="employer-pricing-container">
-        {/* Tiêu đề trang */}
+        {/* Tiêu đề trang canh trái, không badge */}
         <div className="employer-pricing-header">
-          <div className="emp-pricing-badge">
-            <Sparkles size={14} /> Gói Tuyển Dụng Doanh Nghiệp
-          </div>
           <h1 className="employer-pricing-title">Bảng Giá Gói Dịch Vụ Tuyển Dụng</h1>
           <p className="employer-pricing-subtitle">
-            Gia tăng hiệu quả tuyển mộ nhân tài với vị trí hiển thị nổi bật, tăng hạn mức đăng tin và tính năng Chat Realtime trực tiếp với ứng viên.
+            Lựa chọn gói dịch vụ phù hợp để mở rộng hạn mức đăng tin, tìm kiếm hồ sơ ứng viên và tối ưu hiệu quả tuyển dụng.
           </p>
         </div>
 
@@ -125,32 +168,42 @@ export const EmployerPricingPage = () => {
 
         {/* Lưới các gói dịch vụ */}
         <div className="employer-packages-grid">
-          {packages.map((pkg) => (
-            <EmployerPackageCard
-              key={pkg.id}
-              pkg={pkg}
-              isCurrentPackage={subscription?.status === 'ACTIVE' && subscription?.packageId === pkg.id}
-              onSelectPackage={handleSelectPackage}
-              loading={loadingOrder || contextLoading}
-            />
-          ))}
+          {packages.map((pkg) => {
+            const isCurrent = hasActiveSub && subscription?.packageId === pkg.id;
+            const action = getPackageAction(pkg);
+            return (
+              <EmployerPackageCard
+                key={pkg.id}
+                pkg={pkg}
+                isCurrentPackage={isCurrent}
+                actionLabel={action.label}
+                actionVariant={action.variant}
+                onSelectPackage={handleSelectPackage}
+                loading={loadingOrder || contextLoading}
+              />
+            );
+          })}
         </div>
 
-        {/* Chính sách và câu hỏi thường gặp */}
+        {/* Chính sách gia hạn và nâng cấp */}
         <div className="emp-pricing-policy-section">
           <div className="policy-box">
             <FiZap className="policy-box-icon text-amber" />
             <div>
               <h4>Kích Hoạt Tự Động Tức Thì</h4>
-              <p>Hệ thống tự động kích hoạt gói và tăng hạn mức đăng tin ngay sau khi bạn quét mã VietQR SePay thành công.</p>
+              <p>Hệ thống tự động kích hoạt gói và cập nhật quyền lợi ngay sau khi bạn thanh toán VietQR SePay thành công.</p>
             </div>
           </div>
 
           <div className="policy-box">
             <FiInfo className="policy-box-icon text-blue" />
             <div>
-              <h4>Quy Tắc Gia Hạn & Nâng Cấp</h4>
-              <p>Mua thêm gói khi gói hiện tại còn hạn: gói mới tự động bắt đầu ngay khi gói hiện tại kết thúc. Hạn mức tin đăng tính riêng theo từng gói. Chưa mua gói được đăng miễn phí 3 tin.</p>
+              <h4>Quy Tắc Gia Hạn &amp; Nâng Cấp</h4>
+              <p>
+                Nâng cấp lên gói cao hơn: kích hoạt ngay và cộng dồn số tin đăng, lượt xem CV còn dư.
+                Mua cùng gói hoặc gói thấp hơn: tự động nối tiếp sau khi gói hiện tại kết thúc.
+                Chưa mua gói được đăng miễn phí 1 tin.
+              </p>
             </div>
           </div>
         </div>

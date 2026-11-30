@@ -1,205 +1,283 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  Banknote,
-  MapPin,
-  Clock,
-  Heart,
-  ArrowRight,
-  Flame,
-  Sparkles,
-  Briefcase,
-  Loader2,
-  AlertCircle
-} from 'lucide-react';
+import { Icon } from '../Icon';
 import { CompanyLogo } from '../common/CompanyLogo';
 import { useSavedJobs } from '../../context/SavedJobsContext';
 import { jobService } from '../../services/jobService';
 import './FeaturedJobsHome.css';
 
 /**
- * Khối Việc làm mới nhất trên Trang chủ:
- * Chỉ hiển thị 6 công việc mới vừa tạo, tạo ấn tượng ban đầu cho người dùng,
- * kèm nút điều hướng đến trang "Tất cả việc làm" (/viec-lam).
+ * Skeleton Loader hiển thị 2 cột khi đang tải dữ liệu việc làm
+ */
+const JobSkeletonCard = () => (
+  <div className="job-item-card is-skeleton" aria-hidden="true">
+    <div className="card-top-group">
+      <div className="skeleton-logo skeleton-line" />
+      <div className="skeleton-info-col">
+        <div className="skeleton-line skeleton-title-bar" />
+        <div className="skeleton-line skeleton-company-bar" />
+      </div>
+      <div className="skeleton-heart-btn skeleton-line" />
+    </div>
+    <div className="skeleton-meta-group">
+      <div className="skeleton-line skeleton-meta-pill" style={{ width: '110px' }} />
+      <div className="skeleton-line skeleton-meta-pill" style={{ width: '75px' }} />
+      <div className="skeleton-line skeleton-meta-pill" style={{ width: '85px' }} />
+    </div>
+    <div className="skeleton-tags-group">
+      <div className="skeleton-line skeleton-tech-pill" style={{ width: '60px' }} />
+      <div className="skeleton-line skeleton-tech-pill" style={{ width: '70px' }} />
+      <div className="skeleton-line skeleton-tech-pill" style={{ width: '55px' }} />
+      <div className="skeleton-line skeleton-tech-pill" style={{ width: '65px' }} />
+    </div>
+  </div>
+);
+
+/**
+ * Khối Việc làm mới đăng / nổi bật trên Trang chủ:
+ * Thiết kế 2 cột chuẩn IT, ưu tiên quét nhanh mức lương, tech stack,
+ * cấp bậc, hình thức làm việc và thời gian cập nhật.
  */
 export const FeaturedJobsHome = () => {
   const [jobs, setJobs] = useState([]);
   const [totalJobs, setTotalJobs] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [sortOption, setSortOption] = useState('latest');
   const { toggleSaveJob, isJobSaved } = useSavedJobs();
 
   useEffect(() => {
     let active = true;
 
-    const loadLatestJobs = async () => {
+    const loadJobs = async () => {
       setLoading(true);
       setError(null);
       try {
-        const paged = await jobService.getJobsPaged({ sort: 'latest', page: 0, size: 6 });
+        const paged = await jobService.getJobsPaged({
+          sort: sortOption,
+          page: 0,
+          size: 8,
+        });
         if (!active) return;
-        setJobs(paged.content);
-        setTotalJobs(paged.totalElements);
+        setJobs(paged.content || []);
+        setTotalJobs(paged.totalElements || 0);
       } catch (err) {
-        console.error('Lỗi khi tải việc làm mới nhất:', err);
-        if (active) setError('Không thể tải việc làm mới nhất.');
+        console.error('Lỗi khi tải việc làm trang chủ:', err);
+        if (active) setError('Không thể tải danh sách việc làm lúc này.');
       } finally {
         if (active) setLoading(false);
       }
     };
 
-    loadLatestJobs();
+    loadJobs();
     return () => {
       active = false;
     };
-  }, []);
+  }, [sortOption]);
+
+  const handleRetry = () => {
+    setLoading(true);
+    setError(null);
+    jobService
+      .getJobsPaged({ sort: sortOption, page: 0, size: 8 })
+      .then((paged) => {
+        setJobs(paged.content || []);
+        setTotalJobs(paged.totalElements || 0);
+      })
+      .catch(() => {
+        setError('Không thể tải danh sách việc làm lúc này.');
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  };
 
   return (
     <section className="featured-jobs-section" id="featured-jobs-section">
       <div className="container">
-        {/* Tiêu đề & Nút dẫn sang trang Việc làm */}
-        <div className="section-head-row">
-          <div>
-            <div className="section-pill-tag">
-              <Sparkles size={14} strokeWidth={1.75} />
-              <span>Cập nhật liên tục</span>
-            </div>
-            <h2 className="section-main-title">Việc làm mới đăng hôm nay</h2>
-            <p className="section-sub-title">
-              Khám phá các vị trí tuyển dụng vừa được các doanh nghiệp đăng tuyển gần đây
+        {/* Header section: Canh trái, tiêu đề rõ ràng, không badge rườm rà */}
+        <div className="jobs-section-header">
+          <div className="header-left-col">
+            <h2 className="jobs-section-title">
+              {sortOption === 'latest' ? 'Việc làm IT mới nhất' : 'Việc làm IT lương cao'}
+            </h2>
+            <p className="jobs-section-subtitle">
+              Tổng hợp các vị trí tuyển dụng công nghệ thông tin vừa được mở tuyển từ các doanh nghiệp uy tín
             </p>
           </div>
 
-          <Link to="/viec-lam" className="home-view-all-link">
-            <span>Xem tất cả {totalJobs > 0 ? `${totalJobs} ` : ''}việc làm</span>
-            <ArrowRight size={16} strokeWidth={2} />
-          </Link>
-        </div>
+          <div className="header-right-controls">
+            {/* Bộ chuyển đổi tab sắp xếp */}
+            <div className="jobs-sort-tabs" role="tablist" aria-label="Sắp xếp việc làm">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={sortOption === 'latest'}
+                className={`sort-tab-item ${sortOption === 'latest' ? 'is-active' : ''}`}
+                onClick={() => setSortOption('latest')}
+              >
+                Mới nhất
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={sortOption === 'salary_desc'}
+                className={`sort-tab-item ${sortOption === 'salary_desc' ? 'is-active' : ''}`}
+                onClick={() => setSortOption('salary_desc')}
+              >
+                Lương cao nhất
+              </button>
+            </div>
 
-        {/* Trạng thái Loading */}
-        {loading ? (
-          <div className="jobs-loading-state">
-            <Loader2 size={32} className="jobs-spinner" />
-            <p>Đang cập nhật việc làm mới nhất từ máy chủ...</p>
-          </div>
-        ) : error ? (
-          <div className="empty-jobs-notice">
-            <AlertCircle size={32} color="#EF4444" />
-            <p>{error}</p>
-            <Link to="/viec-lam" className="btn btn-primary">
-              Xem trang việc làm
+            <Link to="/viec-lam" className="jobs-all-link">
+              <span>Xem tất cả {totalJobs > 0 ? `(${totalJobs.toLocaleString('vi-VN')})` : ''}</span>
+              <Icon name="arrow-right" size={15} />
             </Link>
           </div>
+        </div>
+
+        {/* Trạng thái Loading: 8 Skeleton Cards (2 cột x 4 dòng) */}
+        {loading ? (
+          <div className="jobs-grid-two-col">
+            {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
+              <JobSkeletonCard key={n} />
+            ))}
+          </div>
+        ) : error ? (
+          /* Trạng thái Lỗi có nút thử lại */
+          <div className="jobs-state-box">
+            <Icon name="alert-circle" size={28} className="state-icon-error" />
+            <p className="state-message">{error}</p>
+            <div className="state-actions">
+              <button type="button" className="btn-state-retry" onClick={handleRetry}>
+                Thử tải lại
+              </button>
+              <Link to="/viec-lam" className="btn-state-link">
+                Đến trang việc làm
+              </Link>
+            </div>
+          </div>
         ) : jobs.length === 0 ? (
-          <div className="empty-jobs-notice">
-            <p>Hiện chưa có công việc mới nào được tạo.</p>
-            <Link to="/viec-lam" className="btn btn-primary">
-              Khám phá tất cả việc làm
+          /* Trạng thái Rỗng */
+          <div className="jobs-state-box">
+            <Icon name="briefcase" size={28} className="state-icon-empty" />
+            <p className="state-message">Hiện chưa có công việc nào theo tiêu chí được chọn.</p>
+            <Link to="/viec-lam" className="btn-state-link">
+              Khám phá toàn bộ việc làm
             </Link>
           </div>
         ) : (
-          <>
-            <div className="jobs-cards-grid">
-              {jobs.map((job) => {
-                const saved = isJobSaved(job.id);
-                return (
-                  <article key={job.id} className="home-job-card">
-                    {/* Header thẻ: Logo + Chức danh + Nút lưu */}
-                    <div className="job-card-top">
-                      <CompanyLogo
-                        companyName={job.companyName}
-                        initials={job.initials}
-                        logoUrl={job.logoUrl}
-                        size={48}
-                        className="job-card-logo"
-                      />
+          /* Danh sách việc làm 2 cột */
+          <div className="jobs-grid-two-col">
+            {jobs.map((job) => {
+              const saved = isJobSaved(job.id);
+              const techTags = (Array.isArray(job.skills) ? job.skills : [])
+                .filter(Boolean)
+                .slice(0, 4);
 
-                      <div className="job-card-title-box">
-                        <Link to={`/viec-lam/${job.id}`} className="job-card-title-link">
-                          <h3 className="job-card-title" title={job.title}>
-                            {job.title}
-                          </h3>
-                        </Link>
-                        <p className="job-card-company">{job.companyName}</p>
-                      </div>
+              // Xác định hình thức làm việc từ vị trí hoặc địa điểm
+              const isRemote =
+                (job.location || '').toLowerCase().includes('remote') ||
+                (job.location || '').toLowerCase().includes('từ xa') ||
+                (job.title || '').toLowerCase().includes('remote');
+              const workMode = isRemote ? 'Remote' : (job.jobType || 'Onsite');
 
-                      <button
-                        type="button"
-                        className={`job-card-save-btn ${saved ? 'is-saved' : ''}`}
-                        onClick={() => toggleSaveJob(job.id)}
-                        title={saved ? 'Bỏ lưu việc làm' : 'Lưu việc làm'}
-                        aria-label={saved ? 'Bỏ lưu việc làm' : 'Lưu việc làm'}
-                      >
-                        <Heart
-                          size={18}
-                          strokeWidth={1.75}
-                          className={saved ? 'heart-fill' : ''}
-                        />
-                      </button>
+              return (
+                <article key={job.id} className="job-item-card">
+                  {/* Hàng trên: Logo công ty + Tiêu đề & Công ty + Nút lưu trái tim */}
+                  <div className="card-top-group">
+                    <CompanyLogo
+                      companyName={job.companyName}
+                      initials={job.initials}
+                      logoUrl={job.logoUrl}
+                      size={48}
+                      className="job-brand-logo"
+                    />
+
+                    <div className="job-heading-col">
+                      <Link to={`/viec-lam/${job.id}`} className="job-title-link">
+                        <h3 className="job-title-text" title={job.title}>
+                          {job.title}
+                        </h3>
+                      </Link>
+                      <p className="job-company-text" title={job.companyName}>
+                        {job.companyName}
+                      </p>
                     </div>
 
-                    {/* Badges / Thẻ phụ */}
-                    <div className="job-card-meta-tags">
-                      {job.isHot ? (
-                        <span className="card-badge badge-danger">
-                          <Flame size={12} strokeWidth={1.75} />
+                    <button
+                      type="button"
+                      className={`job-save-btn ${saved ? 'is-saved' : ''}`}
+                      onClick={() => toggleSaveJob(job.id)}
+                      title={saved ? 'Bỏ lưu việc làm' : 'Lưu việc làm'}
+                      aria-label={saved ? 'Bỏ lưu việc làm' : 'Lưu việc làm'}
+                    >
+                      <Icon
+                        name="heart-save"
+                        size={17}
+                        className={saved ? 'heart-icon-fill' : 'heart-icon-outline'}
+                        fill={saved ? '#DC2626' : 'none'}
+                        color={saved ? '#DC2626' : 'currentColor'}
+                      />
+                    </button>
+                  </div>
+
+                  {/* Hàng giữa: Lương nổi bật (#0F7B4F) + Cấp bậc + Hình thức + Địa điểm + Nhãn Hot nếu có */}
+                  <div className="card-middle-group">
+                    <div className="job-salary-box">
+                      <Icon name="salary-money" size={15} className="salary-icon" />
+                      <span className="salary-text">{job.salary}</span>
+                    </div>
+
+                    <div className="job-meta-pills">
+                      {job.isHot && (
+                        <span className="meta-badge badge-hot">
+                          <Icon name="hot-job" size={12} />
                           <span>Hot</span>
                         </span>
-                      ) : (
-                        <span className="card-badge badge-warning">
-                          <Sparkles size={12} strokeWidth={1.75} />
-                          <span>Mới</span>
+                      )}
+                      {job.level && (
+                        <span className="meta-badge badge-level">
+                          {job.level}
                         </span>
                       )}
-                      <span className="card-badge badge-neutral">{job.jobType || 'Toàn thời gian'}</span>
-                      {job.level && <span className="card-badge badge-neutral">{job.level}</span>}
+                      <span className="meta-badge badge-mode">
+                        {workMode}
+                      </span>
+                      <span className="meta-badge badge-location">
+                        <Icon name="location-pin" size={12} className="loc-pin" />
+                        <span>{job.location}</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Dãy tối đa 4 tag công nghệ */}
+                  {techTags.length > 0 && (
+                    <div className="card-tech-group">
+                      {techTags.map((tech, idx) => (
+                        <span key={idx} className="tech-stack-pill">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Hàng dưới: Thời gian đăng + Link xem chi tiết */}
+                  <div className="card-bottom-group">
+                    <div className="job-posted-time">
+                      <Icon name="work-hours" size={13} />
+                      <span>{job.timeAgo || 'Vừa đăng'}</span>
                     </div>
 
-                    {/* Lương + Địa điểm */}
-                    <div className="job-card-attributes">
-                      <div className="attribute-item salary-attribute">
-                        <Banknote size={15} strokeWidth={1.75} className="attribute-icon" />
-                        <span className="attribute-text">{job.salary}</span>
-                      </div>
-
-                      <div className="attribute-item location-attribute">
-                        <MapPin size={15} strokeWidth={1.75} className="attribute-icon" />
-                        <span className="attribute-text">{job.location}</span>
-                      </div>
-                    </div>
-
-                    {/* Footer thẻ: Thời gian đăng + Nút xem chi tiết */}
-                    <div className="job-card-footer">
-                      <div className="job-post-time">
-                        <Clock size={14} strokeWidth={1.75} />
-                        <span>{job.timeAgo}</span>
-                      </div>
-
-                      <Link
-                        to={`/viec-lam/${job.id}`}
-                        className="job-apply-link-btn"
-                      >
-                        <span>Chi tiết</span>
-                        <ArrowRight size={14} strokeWidth={1.75} />
-                      </Link>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-
-            {/* Banner kêu gọi xem tất cả việc làm ở chân khối */}
-            <div className="home-jobs-cta-box">
-              <div className="cta-box-text">
-                <h4>Vẫn chưa tìm thấy vị trí phù hợp với bạn?</h4>
-                <p>Khám phá toàn bộ danh sách việc làm với đầy đủ bộ lọc ngành nghề, mức lương và địa điểm.</p>
-              </div>
-              <Link to="/viec-lam" className="cta-box-button">
-                <span>Xem tất cả việc làm</span>
-                <ArrowRight size={16} />
-              </Link>
-            </div>
-          </>
+                    <Link to={`/viec-lam/${job.id}`} className="job-detail-link">
+                      <span>Chi tiết</span>
+                      <Icon name="arrow-right" size={13} />
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         )}
       </div>
     </section>

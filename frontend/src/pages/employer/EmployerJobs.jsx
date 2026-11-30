@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import { PlusCircle } from 'lucide-react';
+import { PlusCircle } from '../../components/Icon';
 import { DataTable } from '../../components/common/DataTable';
 import { StatusBadge } from '../../components/common/StatusBadge';
 import { employerService } from '../../services/employerService';
@@ -41,9 +41,11 @@ export const EmployerJobs = () => {
       width: '28%',
       render: (row) => (
         <>
-          <div style={{ fontWeight: 600 }}>{row.title}</div>
+          <div style={{ fontWeight: 600, color: '#17202E' }}>{row.title}</div>
           {row.status === 'REJECTED' && row.rejectionReason && (
-            <div className="mgmt-muted" style={{ color: '#B91C1C' }}>Lý do từ chối: {row.rejectionReason}</div>
+            <div style={{ color: '#B42318', fontSize: '13px', marginTop: '3px' }}>
+              Lý do từ chối: {row.rejectionReason}
+            </div>
           )}
         </>
       ),
@@ -53,7 +55,9 @@ export const EmployerJobs = () => {
       width: '9%',
       render: (row) => (
         <button
-          className="btn btn-outline mgmt-btn"
+          type="button"
+          className="btn btn-outline mgmt-btn tabular-nums"
+          style={{ minWidth: '36px', height: '30px', padding: '0 8px', fontWeight: 600, fontSize: '13px' }}
           title="Xem hồ sơ ứng tuyển của tin này"
           onClick={() => navigate(`/employer/applications?jobId=${row.id}`)}
         >
@@ -61,31 +65,75 @@ export const EmployerJobs = () => {
         </button>
       ),
     },
-    { header: 'Mức lương', width: '13%', render: (row) => formatSalaryRange(row.salaryMin, row.salaryMax) },
-    { header: 'Trạng thái', width: '12%', render: (row) => <StatusBadge status={JOB_STATUS[row.status]?.label} /> },
-    { header: 'Hạn nộp', width: '11%', render: (row) => formatDate(row.deadline) },
+    {
+      header: 'Mức lương',
+      width: '14%',
+      render: (row) => (
+        <span className="tabular-nums" style={{ fontWeight: 500, color: '#17202E' }}>
+          {formatSalaryRange(row.salaryMin, row.salaryMax)}
+        </span>
+      ),
+    },
+    {
+      header: 'Trạng thái',
+      width: '12%',
+      render: (row) => <StatusBadge status={JOB_STATUS[row.status]?.label} />,
+    },
+    {
+      header: 'Hạn nộp',
+      width: '12%',
+      render: (row) => (
+        <span className="tabular-nums" style={{ color: '#556070', fontSize: '13.5px' }}>
+          {formatDate(row.deadline)}
+        </span>
+      ),
+    },
     {
       header: 'Thao tác',
-      width: '27%',
+      width: '25%',
       render: (row) => (
         <div className="mgmt-actions">
           {EDITABLE.includes(row.status) && (
-            <button className="btn btn-outline mgmt-btn" disabled={busyId === row.id}
-              onClick={() => navigate(`/employer/jobs/${row.id}/edit`)}>
+            <button
+              type="button"
+              className="btn btn-outline mgmt-btn"
+              disabled={busyId === row.id}
+              onClick={() => navigate(`/employer/jobs/${row.id}/edit`)}
+            >
               Sửa
             </button>
           )}
           {row.status !== 'CLOSED' && (
-            <button className="btn btn-outline mgmt-btn" disabled={busyId === row.id}
-              onClick={() => run(row, `Đóng tin "${row.title}"? Ứng viên sẽ không thể ứng tuyển nữa.`,
-                employerService.closeJob, 'Đã đóng tin tuyển dụng')}>
+            <button
+              type="button"
+              className="btn btn-outline mgmt-btn"
+              disabled={busyId === row.id}
+              onClick={() =>
+                run(
+                  row,
+                  `Đóng tin "${row.title}"? Ứng viên sẽ không thể ứng tuyển nữa.`,
+                  employerService.closeJob,
+                  'Đã đóng tin tuyển dụng'
+                )
+              }
+            >
               Đóng tin
             </button>
           )}
           {row.applicationCount === 0 && (
-            <button className="btn btn-outline mgmt-btn mgmt-btn-danger" disabled={busyId === row.id}
-              onClick={() => run(row, `Xóa vĩnh viễn tin "${row.title}"?`,
-                employerService.deleteJob, 'Đã xóa tin tuyển dụng')}>
+            <button
+              type="button"
+              className="btn btn-danger mgmt-btn mgmt-btn-danger"
+              disabled={busyId === row.id}
+              onClick={() =>
+                run(
+                  row,
+                  `Xóa vĩnh viễn tin "${row.title}"?`,
+                  employerService.deleteJob,
+                  'Đã xóa tin tuyển dụng'
+                )
+              }
+            >
               Xóa
             </button>
           )}
@@ -97,13 +145,14 @@ export const EmployerJobs = () => {
   return (
     <>
       <div className="page-header">
-        <h2 className="page-title">Tin tuyển dụng của tôi</h2>
+        <h1 className="page-title">Tin tuyển dụng của tôi</h1>
         <button
+          type="button"
           className="btn btn-primary"
-          style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
           onClick={() => navigate('/employer/jobs/create')}
         >
-          <PlusCircle size={18} /> Đăng tin mới
+          <PlusCircle size={18} />
+          <span>Đăng tin mới</span>
         </button>
       </div>
 
@@ -119,9 +168,17 @@ export const EmployerJobs = () => {
         placeholder="Tìm kiếm tin tuyển dụng của bạn..."
         emptyText="Bạn chưa có tin tuyển dụng nào"
         filters={
-          <select className="mgmt-select" value={status} onChange={(e) => setStatus(e.target.value)}>
+          <select
+            className="mgmt-select"
+            value={status}
+            onChange={(e) => setStatus(e.target.value)}
+          >
             <option value="">Tất cả trạng thái</option>
-            {toOptions(JOB_STATUS).map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+            {toOptions(JOB_STATUS).map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
           </select>
         }
       />

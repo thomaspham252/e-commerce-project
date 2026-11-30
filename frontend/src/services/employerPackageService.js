@@ -19,19 +19,24 @@ const buildFeatures = (pkg) => {
   if (pkg.canPrioritizeJobs) features.push('Ưu tiên hiển thị tin lên đầu');
   if (pkg.canSearchCandidates) features.push('Tìm kiếm trong kho hồ sơ ứng viên');
   if (pkg.canDirectContact) features.push('Nhắn tin trực tiếp với ứng viên');
-  if (pkg.isTopEmployer) features.push('🏆 Huy hiệu Nhà tuyển dụng hàng đầu');
+  if (pkg.isTopEmployer) features.push('Huy hiệu Nhà tuyển dụng hàng đầu');
   return features;
 };
 
 /** Bổ sung các trường giao diện thẻ gói cần (giữ nguyên các cột DB). */
-const toPackageCard = (pkg) => ({
-  ...pkg,
-  priceVND: Number(pkg.priceVND ?? pkg.price ?? 0),
-  maxJobPosts: pkg.jobPostLimit,
-  allowRealtimeChat: Boolean(pkg.canDirectContact),
-  description: `Thời hạn ${pkg.durationDays} ngày`,
-  features: buildFeatures(pkg),
-});
+const toPackageCard = (pkg) => {
+  const normalizedName = String(pkg.name || '').trim().toLowerCase();
+  const isPro = normalizedName === 'pro' || normalizedName.includes('chuyên nghiệp');
+  return {
+    ...pkg,
+    priceVND: Number(pkg.priceVND ?? pkg.price ?? 0),
+    maxJobPosts: pkg.jobPostLimit,
+    allowRealtimeChat: Boolean(pkg.canDirectContact),
+    isPopular: isPro,
+    description: `Thời hạn ${pkg.durationDays} ngày`,
+    features: buildFeatures(pkg),
+  };
+};
 
 /**
  * 1. Lấy danh sách gói dịch vụ tuyển dụng từ database.

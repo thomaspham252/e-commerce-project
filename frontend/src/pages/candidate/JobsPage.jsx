@@ -19,7 +19,7 @@ import {
   AlertCircle,
   Building2,
   Check
-} from 'lucide-react';
+} from '../../components/Icon';
 import { CompanyLogo } from '../../components/common/CompanyLogo';
 import { useSavedJobs } from '../../context/SavedJobsContext';
 import { jobService } from '../../services/jobService';

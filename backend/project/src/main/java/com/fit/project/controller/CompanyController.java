@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.*;
 public class CompanyController {
 
     private final CompanyPublicService companyService;
+    private final CurrentUserService currentUserService;
 
     @GetMapping
     public PageResponse<CompanySummaryResponse> listCompanies(
@@ -23,11 +24,17 @@ public class CompanyController {
             @RequestParam(required = false) String location,
             @RequestParam(required = false) String companySize,
             @RequestParam(required = false) String status,
+            @RequestParam(required = false) Boolean isTopEmployer,
             @RequestParam(defaultValue = "latest") String sort,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "8") int size
     ) {
-        return companyService.getPublicCompanies(keyword, industry, location, companySize, status, sort, page, size);
+        return companyService.getPublicCompanies(keyword, industry, location, companySize, status, sort, isTopEmployer, page, size);
+    }
+
+    @GetMapping("/featured")
+    public java.util.List<CompanySummaryResponse> listFeaturedCompanies() {
+        return companyService.getFeaturedCompaniesForHome();
     }
 
     @GetMapping("/{id}")
@@ -51,8 +58,8 @@ public class CompanyController {
             @PathVariable Integer id,
             @Valid @RequestBody CreateReviewRequest request
     ) {
-        Integer activeUserId = userId != null ? userId : 5; // Mặc định ungvien1 nếu chạy test
-        return companyService.createReview(activeUserId, id, request);
+        var user = currentUserService.require(userId, com.fit.project.enums.UserRole.CANDIDATE);
+        return companyService.createReview(user.getId(), id, request);
     }
 
     @PostMapping("/{id}/reviews/{reviewId}/reply")
@@ -62,8 +69,8 @@ public class CompanyController {
             @PathVariable Integer reviewId,
             @Valid @RequestBody CreateReplyRequest request
     ) {
-        Integer activeUserId = userId != null ? userId : 2; // Mặc định employer
-        return companyService.replyReview(activeUserId, id, reviewId, request);
+        var user = currentUserService.require(userId, com.fit.project.enums.UserRole.EMPLOYER);
+        return companyService.replyReview(user.getId(), id, reviewId, request);
     }
 }
 

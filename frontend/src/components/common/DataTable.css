@@ -1,25 +1,40 @@
+/**
+ * JobViet - Shared DataTable Styles
+ * Quy chuẩn thiết kế:
+ * - Khối #FFFFFF, viền 1px #E2E5EA, radius 8px, không đổ bóng lồng
+ * - Toolbar: Tìm kiếm & bộ lọc cùng một hàng, cao 40px, cách nhau 12px, padding khối 16px
+ * - Ô bảng padding 12px 16px, dòng cao tối thiểu 56px, header nền #F6F7F9
+ * - Cột thao tác canh phải, các nút cách nhau 8px
+ * - Số và lương dùng tabular-nums
+ * - Phân trang padding 14px 16px, trạng thái disabled rõ ràng
+ */
+
 .data-table-container {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  background: #FFFFFF;
+  border: 1px solid #E2E5EA;
+  border-radius: 8px;
+  box-shadow: none;
   overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
 }
 
+/* Toolbar: Tìm kiếm và bộ lọc cùng một hàng, cao 40px, cách nhau 12px, padding khối 16px */
 .data-table-toolbar {
-  padding: var(--spacing-md) var(--spacing-lg);
-  border-bottom: 1px solid var(--color-border);
+  padding: 16px;
+  border-bottom: 1px solid #E2E5EA;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  gap: 12px;
   flex-wrap: wrap;
-  gap: var(--spacing-md);
+  background-color: #FFFFFF;
 }
 
 .data-table-search {
   position: relative;
   width: 100%;
-  max-width: 300px;
+  max-width: 360px;
+  min-width: 240px;
 }
 
 .data-table-search .search-icon {
@@ -27,26 +42,75 @@
   left: 12px;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--color-text-muted);
+  color: #8492A6;
+  pointer-events: none;
 }
 
 .data-table-search input {
   width: 100%;
-  padding: 10px 12px 10px 38px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  height: 40px;
+  padding: 0 14px 0 38px;
+  border: 1px solid #E2E5EA;
+  border-radius: 8px;
   font-size: 14px;
-  transition: border-color 0.2s;
+  color: #17202E;
+  background-color: #FFFFFF;
+  font-family: inherit;
   outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  box-sizing: border-box;
 }
 
 .data-table-search input:focus {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.1);
+  border-color: #1F4FD8;
+  box-shadow: 0 0 0 3px rgba(31, 79, 216, 0.1);
 }
 
+.data-table-search input::placeholder {
+  color: #8492A6;
+}
+
+.data-table-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.data-table-actions select,
+.data-table-toolbar .mgmt-select {
+  height: 40px;
+  min-width: 180px;
+  padding: 0 34px 0 12px;
+  border: 1px solid #E2E5EA;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #17202E;
+  background-color: #FFFFFF;
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+  box-sizing: border-box;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23556070' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 14px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.data-table-actions select:focus,
+.data-table-toolbar .mgmt-select:focus {
+  border-color: #1F4FD8;
+  box-shadow: 0 0 0 3px rgba(31, 79, 216, 0.1);
+}
+
+/* Bảng */
 .table-responsive {
+  width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .data-table {
@@ -56,57 +120,135 @@
 }
 
 .data-table th {
-  padding: 14px var(--spacing-lg);
+  padding: 12px 16px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--color-text-muted);
-  background-color: #F9FAFB;
-  border-bottom: 1px solid var(--color-border);
+  color: #556070;
+  background-color: #F6F7F9;
+  border-bottom: 1px solid #E2E5EA;
   white-space: nowrap;
+  letter-spacing: 0.1px;
 }
 
 .data-table td {
-  padding: 16px var(--spacing-lg);
+  padding: 12px 16px;
   font-size: 14px;
-  color: var(--color-text-main);
-  border-bottom: 1px solid var(--color-border);
+  color: #17202E;
+  border-bottom: 1px solid #E2E5EA;
   vertical-align: middle;
 }
 
 .data-table tbody tr {
-  transition: background-color 0.2s;
+  min-height: 56px;
+  height: 56px;
+  transition: background-color 0.15s ease;
+}
+
+.data-table tbody tr:hover {
+  background-color: #F8FAFC;
 }
 
 .data-table tbody tr.clickable-row {
   cursor: pointer;
 }
 
-.data-table tbody tr:hover {
-  background-color: #F9FAFB;
+.data-table th.text-right,
+.data-table td.text-right {
+  text-align: right;
 }
 
+/* Cột thao tác: Canh phải, các nút cách nhau 8px, nút bị ẩn không làm lệch */
+.data-table .mgmt-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+/* Empty State */
 .empty-state {
-  padding: 40px !important;
-  color: var(--color-text-muted) !important;
-  text-align: center;
+  padding: 48px 16px !important;
+  color: #8492A6 !important;
+  text-align: center !important;
+  font-size: 14px;
 }
 
+/* Phân trang: có padding, background trắng, disabled rõ ràng */
 .data-table-pagination {
-  padding: var(--spacing-md) var(--spacing-lg);
+  padding: 14px 16px;
+  border-top: 1px solid #E2E5EA;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 13px;
-  color: var(--color-text-muted);
-  background-color: var(--color-surface);
+  font-size: 13.5px;
+  color: #556070;
+  background-color: #FFFFFF;
 }
 
 .pagination-controls {
   display: flex;
+  align-items: center;
   gap: 8px;
 }
 
 .pagination-controls button {
-  padding: 6px 12px;
+  height: 32px;
+  padding: 0 12px;
   font-size: 13px;
+  font-weight: 500;
+  border-radius: 6px;
+  border: 1px solid #E2E5EA;
+  background-color: #FFFFFF;
+  color: #17202E;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.pagination-controls button:hover:not(:disabled) {
+  background-color: #F6F7F9;
+  border-color: #CBD5E1;
+  color: #1F4FD8;
+}
+
+.pagination-controls button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  background-color: #F6F7F9;
+  color: #8492A6;
+  border-color: #E2E5EA;
+  pointer-events: none;
+}
+
+/* Tabular nums cho số và lương */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+@media (max-width: 640px) {
+  .data-table-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .data-table-search {
+    max-width: 100%;
+  }
+
+  .data-table-actions {
+    width: 100%;
+  }
+
+  .data-table-actions select,
+  .data-table-toolbar .mgmt-select {
+    width: 100%;
+  }
+
+  .data-table-pagination {
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
 }

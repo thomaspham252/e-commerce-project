@@ -18,6 +18,7 @@ import com.fit.project.exception.ApiException;
 import com.fit.project.repository.CandidateProfileRepository;
 import com.fit.project.repository.CompanyRepository;
 import com.fit.project.repository.UserRepository;
+import com.fit.project.security.JwtService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -37,6 +38,7 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final GoogleIdentityService googleIdentityService;
     private final EmailVerificationService emailVerificationService;
+    private final JwtService jwtService;
 
     @Transactional
     public LoginResponse register(RegisterRequest request) {
@@ -201,6 +203,22 @@ public class AuthService {
     }
 
     private LoginResponse toLoginResponse(User user) {
-        return new LoginResponse(user.getId(), user.getEmail(), user.getRole(), user.isPasswordLoginEnabled());
+        String fullName = null;
+        String avatar = null;
+        if (user.getRole() == UserRole.CANDIDATE) {
+            var cp = candidateProfileRepository.findById(user.getId());
+            if (cp.isPresent()) {
+                fullName = cp.get().getFullName();
+                avatar = cp.get().getAvatar();
+            }
+        } else if (user.getRole() == UserRole.EMPLOYER) {
+            var c = companyRepository.findFirstByOwnerIdOrderByIdAsc(user.getId());
+            if (c.isPresent()) {
+                fullName = c.get().getName();
+                avatar = c.get().getLogo();
+            }
+        }
+        String token = jwtService.generateToken(user);
+        return new LoginResponse(user.getId(), user.getEmail(), user.getRole(), user.isPasswordLoginEnabled(), fullName, avatar, token);
     }
 }

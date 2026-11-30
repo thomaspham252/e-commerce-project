@@ -1,42 +1,29 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { apiClient } from '../../services/apiClient';
-import {
-  Search,
-  MapPin,
-  ChevronRight,
-  Monitor,
-  Calculator,
-  Megaphone,
-  ShoppingCart,
-  Building2,
-  Compass,
-  Headphones,
-  CheckCircle2,
-  Sparkles,
-  ArrowRight,
-  Briefcase,
-  Users
-} from 'lucide-react';
+import { Icon } from '../Icon';
 import {
   HERO_POPULAR_KEYWORDS,
   HERO_SIDEBAR_CATEGORIES,
-  
 } from '../../data/homeConstants';
 import './HeroHomeSection.css';
 
-const ICON_MAP = {
-  Monitor,
-  Calculator,
-  Megaphone,
-  ShoppingCart,
-  Building2,
-  Compass,
-  Headphones
+const CATEGORY_ICON_MAP = {
+  Monitor: 'industry-it',
+  Calculator: 'industry-finance',
+  Megaphone: 'industry-marketing',
+  ShoppingCart: 'industry-sales',
+  Building2: 'company-building',
+  Compass: 'industry-design',
+  Headphones: 'industry-support',
+  Briefcase: 'briefcase',
+  Users: 'talent-pool',
 };
 
 export const HeroHomeSection = ({ onSearch }) => {
   const [keyword, setKeyword] = useState('');
   const [location, setLocation] = useState('');
+  const [stats, setStats] = useState(null);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -52,193 +39,255 @@ export const HeroHomeSection = ({ onSearch }) => {
     }
   };
 
-  // Lấy 3 chỉ số chính để hiển thị gọn gàng trong Hero
-  const [stats, setStats] = useState({ jobCount: 0, companyCount: 0, candidateCount: 0 });
-
+  // Lấy số liệu thực tế từ API /public/stats
   useEffect(() => {
     let active = true;
-    apiClient.get('/public/stats').then((res) => {
-      if (active && res.data) {
-        setStats({
-          jobCount: res.data.jobCount || 0,
-          companyCount: res.data.companyCount || 0,
-          candidateCount: res.data.candidateCount || 0,
-        });
-      }
-    }).catch(() => {});
-    return () => { active = false; };
+    apiClient
+      .get('/public/stats')
+      .then((res) => {
+        if (active && res.data) {
+          setStats({
+            jobCount: res.data.jobCount || 0,
+            companyCount: res.data.companyCount || 0,
+            candidateCount: res.data.candidateCount || 0,
+          });
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
   }, []);
-
-  const heroStats = [
-    { id: 'jobs', value: stats.jobCount > 0 ? stats.jobCount.toLocaleString('vi-VN') + '+' : '100+', label: 'Việc làm mở tuyển', iconName: 'Briefcase' },
-    { id: 'companies', value: stats.companyCount > 0 ? stats.companyCount.toLocaleString('vi-VN') + '+' : '20+', label: 'Doanh nghiệp uy tín', iconName: 'Building2' },
-    { id: 'candidates', value: stats.candidateCount > 0 ? stats.candidateCount.toLocaleString('vi-VN') + '+' : '10+', label: 'Ứng viên gia nhập', iconName: 'Users' },
-  ];
 
   return (
     <div className="hero-section-wrapper">
-      {/* Vùng Hero nền Emerald đậm */}
-      <section className="hero-home-banner">
+      {/* 1. Hero Banner chính (Nền tối phẳng #0E1726, không gradient, không blob trang trí) */}
+      <section className="hero-it-banner">
         <div className="container hero-banner-container">
-          {/* Tiêu đề lớn căn giữa */}
-          <div className="hero-header-content">
-            <h1 className="hero-title">
-              Tìm việc làm mơ ước. <span className="hero-title-highlight">Định hình tương lai.</span>
-            </h1>
-            <p className="hero-subtitle">
-              Khám phá hơn 18.500+ cơ hội nghề nghiệp chất lượng cao từ các doanh nghiệp hàng đầu Việt Nam
-            </p>
-          </div>
+          <div className="hero-grid-layout">
+            {/* Cột trái (60%): Tiêu đề, Ô tìm kiếm điểm nhấn, Tech tags, Thống kê thực tế */}
+            <div className="hero-col-left">
+              <h1 className="hero-title hero-home-title">
+                Việc làm IT cho lập trình viên Việt Nam
+              </h1>
 
-          {/* Ô tìm kiếm lớn màu trắng nổi bật */}
-          <form className="hero-search-box" onSubmit={handleSubmit}>
-            <div className="hero-search-field keyword-field">
-              <Search size={20} strokeWidth={1.75} className="field-icon" />
-              <input
-                type="text"
-                placeholder="Vị trí tuyển dụng, kỹ năng, công ty..."
-                value={keyword}
-                onChange={(e) => setKeyword(e.target.value)}
-                aria-label="Từ khóa tìm kiếm"
-              />
-            </div>
+              <p className="hero-subtitle">
+                Tìm kiếm cơ hội việc làm IT từ các công ty công nghệ hàng đầu với mức lương minh bạch, tech stack rõ ràng và quy trình tuyển dụng nhanh chóng.
+              </p>
 
-            <div className="search-field-divider" />
-
-            <div className="hero-search-field location-field">
-              <MapPin size={20} strokeWidth={1.75} className="field-icon" />
-              <select
-                value={location}
-                onChange={(e) => setLocation(e.target.value)}
-                aria-label="Lọc theo địa điểm"
-              >
-                <option value="">Tất cả địa điểm</option>
-                <option value="Hà Nội">Hà Nội</option>
-                <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
-                <option value="Đà Nẵng">Đà Nẵng</option>
-                <option value="Cần Thơ">Cần Thơ</option>
-                <option value="Làm việc từ xa">Làm việc từ xa (Remote)</option>
-              </select>
-            </div>
-
-            <button type="submit" className="hero-search-btn">
-              <Search size={18} strokeWidth={1.75} />
-              <span>Tìm kiếm</span>
-            </button>
-          </form>
-
-          {/* Từ khóa phổ biến dạng chip trong suốt viền trắng mờ */}
-          <div className="hero-trending-tags">
-            <span className="trending-label">Từ khóa phổ biến:</span>
-            <div className="trending-list">
-              {HERO_POPULAR_KEYWORDS.map((item) => (
-                <button
-                  key={item}
-                  type="button"
-                  className="trending-tag-chip"
-                  onClick={() => handleKeywordClick(item)}
-                >
-                  {item}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Hàng số liệu nền tảng tích hợp gọn gàng dưới chip */}
-          <div className="hero-stats-row">
-            {heroStats.map((st) => {
-              const StatIcon =
-                st.iconName === 'Building2'
-                  ? Building2
-                  : st.iconName === 'Users'
-                  ? Users
-                  : Briefcase;
-              return (
-                <div key={st.id} className="hero-stat-item">
-                  <StatIcon size={18} strokeWidth={1.75} className="hero-stat-icon" />
-                  <div className="hero-stat-text">
-                    <strong className="hero-stat-val">{st.value}</strong>
-                    <span className="hero-stat-lbl">{st.label}</span>
-                  </div>
+              {/* Thanh tìm kiếm là điểm nhấn chính */}
+              <form className="hero-search-bar" onSubmit={handleSubmit}>
+                <div className="search-field search-keyword">
+                  <Icon name="job-search" size={18} className="search-field-icon" />
+                  <input
+                    type="text"
+                    placeholder="Vị trí tuyển dụng, công nghệ (React, Java, Python...)"
+                    value={keyword}
+                    onChange={(e) => setKeyword(e.target.value)}
+                    aria-label="Từ khóa tìm kiếm vị trí hoặc kỹ năng"
+                  />
                 </div>
-              );
-            })}
+
+                <div className="search-field-separator" />
+
+                <div className="search-field search-location">
+                  <Icon name="location-pin" size={18} className="search-field-icon" />
+                  <select
+                    value={location}
+                    onChange={(e) => setLocation(e.target.value)}
+                    aria-label="Chọn địa điểm làm việc"
+                  >
+                    <option value="">Tất cả địa điểm</option>
+                    <option value="Hà Nội">Hà Nội</option>
+                    <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
+                    <option value="Đà Nẵng">Đà Nẵng</option>
+                    <option value="Làm việc từ xa">Remote / Từ xa</option>
+                  </select>
+                </div>
+
+                <button type="submit" className="hero-search-btn">
+                  <Icon name="job-search" size={16} strokeWidth={2} />
+                  <span>Tìm việc IT</span>
+                </button>
+              </form>
+
+              {/* Dãy từ khóa công nghệ & vị trí IT */}
+              <div className="hero-tech-row">
+                <span className="tech-row-label">Từ khóa:</span>
+                <div className="tech-tags-list">
+                  {HERO_POPULAR_KEYWORDS.map((item) => (
+                    <button
+                      key={item}
+                      type="button"
+                      className="tech-tag-btn"
+                      onClick={() => handleKeywordClick(item)}
+                    >
+                      {item}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Số liệu thống kê thực tế từ API (chỉ hiện khi có số liệu thật) */}
+              {stats && (stats.jobCount > 0 || stats.companyCount > 0) && (
+                <div className="hero-stats-row">
+                  {stats.jobCount > 0 && (
+                    <div className="hero-stat-item">
+                      <span className="hero-stat-value">{stats.jobCount.toLocaleString('vi-VN')}</span>
+                      <span className="hero-stat-label">Việc làm IT đang tuyển</span>
+                    </div>
+                  )}
+                  {stats.jobCount > 0 && stats.companyCount > 0 && (
+                    <div className="hero-stat-sep" />
+                  )}
+                  {stats.companyCount > 0 && (
+                    <div className="hero-stat-item">
+                      <span className="hero-stat-value">{stats.companyCount.toLocaleString('vi-VN')}</span>
+                      <span className="hero-stat-label">Công ty công nghệ</span>
+                    </div>
+                  )}
+                  {stats.companyCount > 0 && stats.candidateCount > 0 && (
+                    <div className="hero-stat-sep" />
+                  )}
+                  {stats.candidateCount > 0 && (
+                    <div className="hero-stat-item">
+                      <span className="hero-stat-value">{stats.candidateCount.toLocaleString('vi-VN')}</span>
+                      <span className="hero-stat-label">Lập trình viên tham gia</span>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Cột phải (40%): Ảnh văn phòng IT thực tế, không có card nổi đè lên */}
+            <div className="hero-col-right">
+              <div className="hero-media-frame">
+                <img
+                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80"
+                  alt="Đội ngũ kỹ sư công nghệ làm việc tại văn phòng IT"
+                  className="hero-media-photo"
+                  loading="eager"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Cụm 2 cột đè lên mép dưới Hero với margin âm (-56px) */}
-      <section className="hero-overlap-section">
-        <div className="container hero-overlap-container">
-          <div className="hero-split-grid">
-            {/* Cột trái: Danh mục nghề phổ biến (Thẻ nền trắng, viền mảnh) */}
-            <div className="hero-category-sidebar">
-              <div className="category-sidebar-header">
-                <h2 className="sidebar-title">Danh mục nghề phổ biến</h2>
+      {/* 2. Thanh Danh mục nhanh & Banner Career Boost */}
+      <section className="hero-docked-section">
+        <div className="container hero-docked-container">
+          <div className="hero-docked-grid">
+            {/* Cột trái (lg:col-span-4): Card Danh mục IT phổ biến */}
+            <div className="docked-categories-card">
+              <div className="docked-card-header">
+                <h2 className="docked-card-title">Danh mục IT phổ biến</h2>
+                <Link to="/viec-lam" className="docked-view-all-link">
+                  <span>Xem tất cả</span>
+                  <Icon name="chevron-right" size={13} />
+                </Link>
               </div>
-              <ul className="category-nav-list">
-                {HERO_SIDEBAR_CATEGORIES.map((cat) => {
-                  const IconComponent = ICON_MAP[cat.icon] || Monitor;
-                  return (
-                    <li key={cat.id}>
-                      <button
-                        type="button"
-                        className="category-nav-item"
-                        onClick={() => handleKeywordClick(cat.name)}
-                      >
-                        <div className="category-nav-left">
-                          <span className="category-nav-icon">
-                            <IconComponent size={18} strokeWidth={1.75} />
-                          </span>
-                          <span className="category-nav-name">{cat.name}</span>
-                        </div>
-                        <div className="category-nav-right">
-                          {cat.count && <span className="category-nav-count">{cat.count}</span>}
-                          <ChevronRight size={16} strokeWidth={1.75} className="category-nav-arrow" />
-                        </div>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
+
+              <div className="docked-categories-list">
+                {HERO_SIDEBAR_CATEGORIES.map((cat) => (
+                  <a
+                    key={cat.id}
+                    href={`/viec-lam?keyword=${encodeURIComponent(cat.name)}`}
+                    className="docked-category-item"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleKeywordClick(cat.name);
+                    }}
+                  >
+                    <div className="cat-item-left">
+                      <span className="cat-icon-box">
+                        <Icon name={cat.icon || 'code-skills'} size={16} />
+                      </span>
+                      <span className="cat-item-name">{cat.name}</span>
+                    </div>
+                    <div className="cat-item-right">
+                      <span className="cat-item-count">{cat.count}</span>
+                      <Icon name="chevron-right" size={13} className="cat-arrow" />
+                    </div>
+                  </a>
+                ))}
+              </div>
             </div>
 
-            {/* Cột phải: Banner Career Boost nền trắng tinh khôi, nhấn emerald, không dùng nền đậm */}
-            <div className="hero-career-card">
-              <div className="career-card-inner">
-                <div className="career-badge">
-                  <Sparkles size={14} strokeWidth={1.75} />
-                  <span>JobViet Career Boost</span>
+            {/* Cột phải (lg:col-span-8): Card Khởi đầu sự nghiệp với hồ sơ chuẩn tuyển dụng IT */}
+            <div className="docked-career-card">
+              <div className="docked-career-layout">
+                {/* Khối nội dung bên trái (flex-1 space-y-5) */}
+                <div className="career-card-content">
+                  <h2 className="career-card-title">
+                    Khởi đầu sự nghiệp với hồ sơ chuẩn tuyển dụng IT
+                  </h2>
+
+                  <p className="career-card-desc">
+                    Tạo CV chuẩn ATS chỉ trong 5 phút, tối ưu hóa từ khóa kỹ năng công nghệ và kết nối hồ sơ trực tiếp đến các nhà tuyển dụng IT hàng đầu.
+                  </p>
+
+                  <div className="career-perks-list">
+                    <div className="career-perk-item">
+                      <Icon name="check-circle" size={18} className="perk-icon" />
+                      <span>Hơn 50+ mẫu CV chuyên nghiệp chuẩn ATS được các công ty công nghệ ưa chuộng</span>
+                    </div>
+                    <div className="career-perk-item">
+                      <Icon name="check-circle" size={18} className="perk-icon" />
+                      <span>Gợi ý việc làm phù hợp dựa trên tech stack, số năm kinh nghiệm và mức lương kỳ vọng</span>
+                    </div>
+                    <div className="career-perk-item">
+                      <Icon name="check-circle" size={18} className="perk-icon" />
+                      <span>Bảo mật thông tin cá nhân và chủ động bật/tắt trạng thái tìm việc linh hoạt</span>
+                    </div>
+                  </div>
+
+                  <div className="career-cta-row">
+                    <Link to="/ung-vien/tao-cv" className="career-action-btn">
+                      <span>Tạo CV ngay</span>
+                      <Icon name="arrow-right" size={16} />
+                    </Link>
+                    <a href="#candidate-tools-section" className="career-secondary-link">
+                      Xem công cụ ứng viên
+                    </a>
+                  </div>
                 </div>
 
-                <h2 className="career-heading">
-                  Khởi đầu sự nghiệp vững vàng với <span className="text-emerald">hồ sơ chuẩn tuyển dụng</span>
-                </h2>
+                {/* Khối thẻ Mockup CV bên phải (w-full xl:w-[290px] shrink-0) */}
+                <div className="career-cv-preview-col">
+                  <div className="cv-mockup-frame">
+                    <div className="cv-mockup-topbar">
+                      <div className="cv-mockup-dots">
+                        <span className="mockup-dot" />
+                        <span className="mockup-dot" />
+                        <span className="mockup-dot" />
+                      </div>
+                      <span className="cv-mockup-badge">ATS Score 98%</span>
+                    </div>
 
-                <p className="career-desc">
-                  Tạo CV chuẩn ATS, nhận gợi ý việc làm tương thích từ thuật toán thông minh và ứng tuyển nhanh chóng chỉ với 1 cú click.
-                </p>
+                    <div className="cv-mockup-body">
+                      <div className="cv-mockup-user">
+                        <div className="cv-mockup-avatar">IT</div>
+                        <div className="cv-mockup-meta">
+                          <strong className="cv-mockup-name">Lập trình viên IT</strong>
+                          <span className="cv-mockup-role">Senior Fullstack Developer</span>
+                        </div>
+                      </div>
 
-                <div className="career-checklist">
-                  <div className="career-check-item">
-                    <CheckCircle2 size={18} strokeWidth={1.75} className="check-icon" />
-                    <span>Tiếp cận mạng lưới hơn 5.200+ doanh nghiệp đã xác thực</span>
-                  </div>
-                  <div className="career-check-item">
-                    <CheckCircle2 size={18} strokeWidth={1.75} className="check-icon" />
-                    <span>Bảo mật dữ liệu cá nhân và thông tin liên hệ 100%</span>
-                  </div>
-                  <div className="career-check-item">
-                    <CheckCircle2 size={18} strokeWidth={1.75} className="check-icon" />
-                    <span>Tham khảo mức lương thị trường chuẩn xác theo từng cấp bậc</span>
-                  </div>
-                </div>
+                      <div className="cv-mockup-tags">
+                        <span className="cv-tag-pill">React</span>
+                        <span className="cv-tag-pill">Node.js</span>
+                        <span className="cv-tag-pill">Java</span>
+                        <span className="cv-tag-pill">AWS</span>
+                      </div>
 
-                <div className="career-card-actions">
-                  <a href="#candidate-tools-section" className="career-cta-btn">
-                    <span>Khám phá công cụ cho ứng viên</span>
-                    <ArrowRight size={16} strokeWidth={1.75} />
-                  </a>
+                      <div className="cv-mockup-lines">
+                        <div className="cv-line line-full" />
+                        <div className="cv-line line-five-sixths" />
+                        <div className="cv-line line-four-sixths" />
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

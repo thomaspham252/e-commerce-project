@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles } from 'lucide-react';
+import { Sparkles } from '../Icon';
 import { FiCheck, FiArrowRight, FiInfo } from 'react-icons/fi';
 import './ServiceFeeTable.css';
 

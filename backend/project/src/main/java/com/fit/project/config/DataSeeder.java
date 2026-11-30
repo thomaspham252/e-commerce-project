@@ -166,18 +166,18 @@ public class DataSeeder implements CommandLineRunner {
 
     private void seedPackagesIfEmpty() {
         if (packageRepository.count() == 0) {
-            packageRepository.save(Package.builder().name("Gói Khởi nghiệp (Basic)")
+            packageRepository.save(Package.builder().name("Basic")
                     .price(BigDecimal.valueOf(500_000)).durationDays(30).jobPostLimit(5).cvViewLimit(20)
                     .includedTokens(0).canHighlightJobs(false).canPrioritizeJobs(false)
-                    .canSearchCandidates(false).canDirectContact(false).isTopEmployer(false).isActive(true).build());
+                    .canSearchCandidates(true).canDirectContact(true).isTopEmployer(false).isActive(true).build());
 
-            packageRepository.save(Package.builder().name("Gói Chuyên nghiệp (Pro)")
-                    .price(BigDecimal.valueOf(1_500_000)).durationDays(30).jobPostLimit(20).cvViewLimit(100)
+            packageRepository.save(Package.builder().name("Pro")
+                    .price(BigDecimal.valueOf(1_200_000)).durationDays(30).jobPostLimit(15).cvViewLimit(100)
                     .includedTokens(0).canHighlightJobs(true).canPrioritizeJobs(true)
                     .canSearchCandidates(true).canDirectContact(true).isTopEmployer(false).isActive(true).build());
 
-            packageRepository.save(Package.builder().name("Gói Doanh nghiệp (Enterprise)")
-                    .price(BigDecimal.valueOf(4_000_000)).durationDays(90).jobPostLimit(100).cvViewLimit(500)
+            packageRepository.save(Package.builder().name("Enterprise")
+                    .price(BigDecimal.valueOf(3_000_000)).durationDays(90).jobPostLimit(45).cvViewLimit(300)
                     .includedTokens(0).canHighlightJobs(true).canPrioritizeJobs(true)
                     .canSearchCandidates(true).canDirectContact(true).isTopEmployer(true).isActive(true).build());
             log.info("Đã tạo dữ liệu mẫu cho danh mục packages.");

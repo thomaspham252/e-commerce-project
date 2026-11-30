@@ -18,7 +18,7 @@ import {
   ShieldCheck,
   Sparkles,
   X
-} from 'lucide-react';
+} from '../../components/Icon';
 import { employerService } from '../../services/employerService';
 import { getErrorMessage } from '../../services/apiClient';
 import { formatDate } from '../../utils/formatDate';

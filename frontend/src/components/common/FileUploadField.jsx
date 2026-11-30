@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { Upload, Image as ImageIcon, FileText, CheckCircle2, Loader2, X, RefreshCw, ExternalLink } from 'lucide-react';
+import { Upload, Image as ImageIcon, FileText, CheckCircle2, Loader2, X, RefreshCw } from './Icon';
 import { uploadService } from '../../services/uploadService';
 import './FileUploadField.css';
 
@@ -65,7 +65,20 @@ export const FileUploadField = ({
     setUploadError(null);
   };
 
-  const hasValue = Boolean(value && value.trim());
+  const hasValue = Boolean(
+    value &&
+    typeof value === 'string' &&
+    value.trim() !== '' &&
+    value.trim() !== '0'
+  );
+
+  const getDisplayName = (val) => {
+    if (!val || typeof val !== 'string') return 'Tài liệu đính kèm';
+    const clean = val.trim();
+    if (clean === '0') return 'Tài liệu đã tải lên';
+    const name = clean.split('/').pop() || clean;
+    return name === '0' ? 'Tài liệu đã tải lên' : name;
+  };
 
   return (
     <div className="file-upload-field-container">
@@ -80,7 +93,7 @@ export const FileUploadField = ({
         </button>
       </div>
 
-      {/* Ẩn input file */}
+      {/* Input file ẩn */}
       <input
         type="file"
         ref={fileInputRef}
@@ -93,13 +106,13 @@ export const FileUploadField = ({
         /* Chế độ nhập tay URL trực tiếp */
         <input
           type="text"
-          className={`itv-input-text ${error ? 'error' : ''}`}
-          placeholder="https://... hoặc /images/..."
+          className={`fuf-manual-input ${error ? 'error' : ''}`}
+          placeholder="https://... hoặc /uploads/..."
           value={value || ''}
           onChange={(e) => onChange(e.target.value)}
         />
       ) : hasValue ? (
-        /* Đã có file/ảnh: hiển thị hộp preview */
+        /* Đã có file/ảnh: hiển thị hộp preview chuẩn */
         <div className="fuf-preview-box">
           {isImage ? (
             <img
@@ -112,7 +125,7 @@ export const FileUploadField = ({
             />
           ) : (
             <div className="fuf-preview-file-icon">
-              <FileText size={22} />
+              <FileText size={26} />
             </div>
           )}
 
@@ -124,10 +137,11 @@ export const FileUploadField = ({
               className="fuf-preview-url"
               title={value}
             >
-              {value.split('/').pop()}
+              {getDisplayName(value)}
             </a>
             <span className="fuf-preview-status">
-              <CheckCircle2 size={13} /> Đã sẵn sàng
+              <CheckCircle2 size={13} />
+              <span>Đã sẵn sàng</span>
             </span>
           </div>
 
@@ -137,9 +151,10 @@ export const FileUploadField = ({
               className="fuf-btn-action"
               onClick={() => fileInputRef.current?.click()}
               disabled={uploading}
-              title="Tải ảnh khác thay thế"
+              title="Tải tệp khác thay thế"
             >
-              <RefreshCw size={13} /> Thay đổi
+              <RefreshCw size={13} />
+              <span>Thay đổi</span>
             </button>
             <button
               type="button"
@@ -148,7 +163,8 @@ export const FileUploadField = ({
               disabled={uploading}
               title="Xóa tệp này"
             >
-              <X size={13} /> Xóa
+              <X size={13} />
+              <span>Xóa</span>
             </button>
           </div>
         </div>
@@ -160,7 +176,7 @@ export const FileUploadField = ({
         >
           <div className="fuf-icon-circle">
             {uploading ? (
-              <Loader2 size={20} className="jobs-spinner" />
+              <Loader2 size={20} className="fuf-spinner" />
             ) : isImage ? (
               <ImageIcon size={20} />
             ) : (
@@ -186,4 +202,3 @@ export const FileUploadField = ({
     </div>
   );
 };
-

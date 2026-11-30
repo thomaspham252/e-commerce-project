@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { X } from 'lucide-react';
+import { X } from './Icon';
 import './Modal.css';
 
 /** Hộp thoại đơn giản dùng chung. Đóng bằng nút X, phím Esc hoặc bấm ra ngoài. */

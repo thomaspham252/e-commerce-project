@@ -1,11 +1,13 @@
 import './DataTable.css';
-import { Search } from 'lucide-react';
+import { Search } from './Icon';
 
 /**
- * Bảng dữ liệu dùng chung.
- * - Không truyền `pagination` / `onSearchChange`: hoạt động như cũ (dữ liệu tĩnh).
- * - `pagination` = { page, size, totalElements, totalPages, onPageChange } (page bắt đầu từ 0, khớp PageResponse của backend).
- * - `filters`: phần tử đặt bên phải ô tìm kiếm (VD: select lọc trạng thái).
+ * Bảng dữ liệu dùng chung JobViet.
+ * - Tuân thủ quy chuẩn thiết kế: Tìm kiếm & bộ lọc cùng hàng (40px, gap 12px, padding 16px).
+ * - Ô bảng padding 12px 16px, dòng cao tối thiểu 56px, header nền #F6F7F9.
+ * - Cột thao tác canh phải, nút cách nhau 8px.
+ * - Số và lương dùng tabular-nums.
+ * - Phân trang có padding và trạng thái disabled rõ ràng.
  */
 export const DataTable = ({
   columns,
@@ -39,7 +41,7 @@ export const DataTable = ({
               />
             </div>
           )}
-          <div className="data-table-actions">{filters}</div>
+          {filters && <div className="data-table-actions">{filters}</div>}
         </div>
       )}
 
@@ -47,15 +49,26 @@ export const DataTable = ({
         <table className="data-table">
           <thead>
             <tr>
-              {columns.map((col, index) => (
-                <th key={index} style={{ width: col.width }}>{col.header}</th>
-              ))}
+              {columns.map((col, index) => {
+                const isRight = col.align === 'right' || col.header === 'Thao tác';
+                return (
+                  <th
+                    key={index}
+                    style={{ width: col.width }}
+                    className={isRight ? 'text-right' : ''}
+                  >
+                    {col.header}
+                  </th>
+                );
+              })}
             </tr>
           </thead>
           <tbody>
             {loading ? (
               <tr>
-                <td colSpan={columns.length} className="text-center empty-state">Đang tải dữ liệu...</td>
+                <td colSpan={columns.length} className="text-center empty-state">
+                  Đang tải dữ liệu...
+                </td>
               </tr>
             ) : data.length > 0 ? (
               data.map((row, rowIndex) => (
@@ -64,11 +77,17 @@ export const DataTable = ({
                   onClick={() => onRowClick && onRowClick(row)}
                   className={onRowClick ? 'clickable-row' : ''}
                 >
-                  {columns.map((col, colIndex) => (
-                    <td key={colIndex}>
-                      {col.render ? col.render(row) : row[col.accessor]}
-                    </td>
-                  ))}
+                  {columns.map((col, colIndex) => {
+                    const isRight = col.align === 'right' || col.header === 'Thao tác';
+                    return (
+                      <td
+                        key={colIndex}
+                        className={isRight ? 'text-right' : ''}
+                      >
+                        {col.render ? col.render(row) : row[col.accessor]}
+                      </td>
+                    );
+                  })}
                 </tr>
               ))
             ) : (
@@ -83,17 +102,21 @@ export const DataTable = ({
       </div>
 
       <div className="data-table-pagination">
-        <span>Hiển thị {from} - {to} trong {total} kết quả</span>
+        <span className="tabular-nums">
+          Hiển thị {from} - {to} trong {total} kết quả
+        </span>
         <div className="pagination-controls">
           <button
-            className="btn btn-outline"
+            type="button"
+            className="btn btn-outline btn-sm"
             disabled={!pagination || pagination.page <= 0 || loading}
             onClick={() => pagination.onPageChange(pagination.page - 1)}
           >
             Trang trước
           </button>
           <button
-            className="btn btn-outline"
+            type="button"
+            className="btn btn-outline btn-sm"
             disabled={!pagination || pagination.page + 1 >= pagination.totalPages || loading}
             onClick={() => pagination.onPageChange(pagination.page + 1)}
           >

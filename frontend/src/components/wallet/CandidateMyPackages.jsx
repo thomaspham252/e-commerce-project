@@ -12,7 +12,7 @@ import {
   History,
   ArrowRight,
   ShieldCheck,
-} from 'lucide-react';
+} from '../Icon';
 import './CandidateMyPackages.css';
 
 /**

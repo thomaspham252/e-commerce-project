@@ -96,6 +96,7 @@ public class PackageController {
         pkg.setCanPrioritizeJobs(Boolean.TRUE.equals(req.canPrioritizeJobs()));
         pkg.setCanSearchCandidates(Boolean.TRUE.equals(req.canSearchCandidates()));
         pkg.setCanDirectContact(Boolean.TRUE.equals(req.canDirectContact()));
+        pkg.setIsTopEmployer(Boolean.TRUE.equals(req.isTopEmployer()));
     }
 
     private static EmployerPackageResponse toResponse(Package p) {
@@ -113,6 +114,7 @@ public class PackageController {
                 .canPrioritizeJobs(Boolean.TRUE.equals(p.getCanPrioritizeJobs()))
                 .canSearchCandidates(Boolean.TRUE.equals(p.getCanSearchCandidates()))
                 .canDirectContact(Boolean.TRUE.equals(p.getCanDirectContact()))
+                .isTopEmployer(Boolean.TRUE.equals(p.getIsTopEmployer()))
                 .isActive(Boolean.TRUE.equals(p.getIsActive()))
                 .build();
     }

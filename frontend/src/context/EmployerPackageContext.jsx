@@ -19,22 +19,22 @@ export const EmployerPackageProvider = ({ children }) => {
   const [packages, setPackages] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // Chỉ tải gói khi người đang đăng nhập là Nhà tuyển dụng (Provider bọc toàn bộ app)
+  // Tải danh sách gói tuyển dụng công khai, kèm thông tin đăng ký nếu là Nhà tuyển dụng
   const fetchSubscription = useCallback(async () => {
-    if (getAuthSession()?.role !== 'EMPLOYER') {
-      setSubscription(null);
-      setPackages([]);
-      setLoading(false);
-      return;
-    }
+    const session = getAuthSession();
     try {
       setLoading(true);
-      const [subData, pkgsData] = await Promise.all([
-        getCurrentSubscription(),
-        getEmployerPackages({ includeInactive: false }),
-      ]);
-      setSubscription(subData);
+      // Gói dịch vụ tuyển dụng là công khai, mọi người dùng (kể cả khách) đều có thể xem
+      const pkgsData = await getEmployerPackages({ includeInactive: false });
       setPackages(pkgsData);
+
+      // Chỉ tải gói hiện tại nếu người dùng đăng nhập là Nhà tuyển dụng
+      if (session?.role === 'EMPLOYER') {
+        const subData = await getCurrentSubscription();
+        setSubscription(subData);
+      } else {
+        setSubscription(null);
+      }
     } catch (err) {
       console.error('Không thể tải thông tin gói tuyển dụng:', err);
     } finally {

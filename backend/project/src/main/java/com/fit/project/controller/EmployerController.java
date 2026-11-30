@@ -39,13 +39,13 @@ public class EmployerController {
 
     /** Gói đang dùng (ACTIVE / EXPIRED / FREE) và hạn mức tin đăng đã dùng. */
     @GetMapping("/subscription")
-    public EmployerSubscriptionResponse getSubscription(@RequestHeader(CurrentUserService.HEADER) Integer userId) {
+    public EmployerSubscriptionResponse getSubscription(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId) {
         return subscriptionService.getCurrent(employer(userId));
     }
 
     /** Lịch sử đơn mua gói của chính NTD. */
     @GetMapping("/orders")
-    public List<EmployerOrderResponse> listOrders(@RequestHeader(CurrentUserService.HEADER) Integer userId) {
+    public List<EmployerOrderResponse> listOrders(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId) {
         return subscriptionService.listOrders(employer(userId));
     }
 
@@ -53,14 +53,14 @@ public class EmployerController {
 
     /** 204 khi NTD chưa tạo hồ sơ doanh nghiệp. */
     @GetMapping("/company")
-    public ResponseEntity<CompanyResponse> getCompany(@RequestHeader(CurrentUserService.HEADER) Integer userId) {
+    public ResponseEntity<CompanyResponse> getCompany(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId) {
         return employerService.getCompany(employer(userId))
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.noContent().build());
     }
 
     @PutMapping("/company")
-    public CompanyResponse saveCompany(@RequestHeader(CurrentUserService.HEADER) Integer userId,
+    public CompanyResponse saveCompany(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId,
                                        @Valid @RequestBody CompanyRequest req) {
         return employerService.saveCompany(employer(userId), req);
     }
@@ -68,7 +68,7 @@ public class EmployerController {
     // ===== Tin tuyển dụng =====
 
     @GetMapping("/jobs")
-    public PageResponse<JobResponse> listJobs(@RequestHeader(CurrentUserService.HEADER) Integer userId,
+    public PageResponse<JobResponse> listJobs(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId,
                                               @RequestParam(required = false) String keyword,
                                               @RequestParam(required = false) JobStatus status,
                                               @RequestParam(defaultValue = "0") int page,
@@ -77,32 +77,32 @@ public class EmployerController {
     }
 
     @GetMapping("/jobs/{id}")
-    public JobResponse getJob(@RequestHeader(CurrentUserService.HEADER) Integer userId, @PathVariable Integer id) {
+    public JobResponse getJob(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId, @PathVariable Integer id) {
         return employerService.getJob(employer(userId), id);
     }
 
     @PostMapping("/jobs")
     @ResponseStatus(HttpStatus.CREATED)
-    public JobResponse createJob(@RequestHeader(CurrentUserService.HEADER) Integer userId,
+    public JobResponse createJob(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId,
                                  @Valid @RequestBody JobRequest req) {
         return employerService.createJob(employer(userId), req);
     }
 
     @PutMapping("/jobs/{id}")
-    public JobResponse updateJob(@RequestHeader(CurrentUserService.HEADER) Integer userId,
+    public JobResponse updateJob(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId,
                                  @PathVariable Integer id,
                                  @Valid @RequestBody JobRequest req) {
         return employerService.updateJob(employer(userId), id, req);
     }
 
     @PatchMapping("/jobs/{id}/close")
-    public JobResponse closeJob(@RequestHeader(CurrentUserService.HEADER) Integer userId, @PathVariable Integer id) {
+    public JobResponse closeJob(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId, @PathVariable Integer id) {
         return employerService.closeJob(employer(userId), id);
     }
 
     @DeleteMapping("/jobs/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteJob(@RequestHeader(CurrentUserService.HEADER) Integer userId, @PathVariable Integer id) {
+    public void deleteJob(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId, @PathVariable Integer id) {
         employerService.deleteJob(employer(userId), id);
     }
 
@@ -110,7 +110,7 @@ public class EmployerController {
 
     @GetMapping("/candidates")
     public PageResponse<CandidateSummaryResponse> searchCandidates(
-            @RequestHeader(CurrentUserService.HEADER) Integer userId,
+            @RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId,
             @RequestParam(required = false) String keyword,
             @RequestParam(required = false) String location,
             @RequestParam(defaultValue = "0") int page,
@@ -125,14 +125,14 @@ public class EmployerController {
 
     @GetMapping("/candidates/{id}")
     public CandidateDetailResponse getCandidateDetail(
-            @RequestHeader(CurrentUserService.HEADER) Integer userId,
+            @RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId,
             @PathVariable Integer id
     ) {
         return candidateSearchService.getCandidateDetail(employer(userId), id);
     }
 
     @GetMapping("/applications")
-    public PageResponse<ApplicationResponse> listApplications(@RequestHeader(CurrentUserService.HEADER) Integer userId,
+    public PageResponse<ApplicationResponse> listApplications(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId,
                                                               @RequestParam(required = false) Integer jobId,
                                                               @RequestParam(required = false) ApplicationStatus status,
                                                               @RequestParam(required = false) String keyword,
@@ -142,13 +142,13 @@ public class EmployerController {
     }
 
     @GetMapping("/applications/{id}")
-    public ApplicationDetailResponse applicationDetail(@RequestHeader(CurrentUserService.HEADER) Integer userId,
+    public ApplicationDetailResponse applicationDetail(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId,
                                                        @PathVariable Integer id) {
         return applicationService.detail(employer(userId), id);
     }
 
     @PatchMapping("/applications/{id}/status")
-    public ApplicationDetailResponse updateApplicationStatus(@RequestHeader(CurrentUserService.HEADER) Integer userId,
+    public ApplicationDetailResponse updateApplicationStatus(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId,
                                                              @PathVariable Integer id,
                                                              @Valid @RequestBody UpdateApplicationStatusRequest req) {
         return applicationService.updateStatus(employer(userId), id, req);
@@ -157,7 +157,7 @@ public class EmployerController {
     // ===== Thống kê =====
 
     @GetMapping("/stats")
-    public EmployerStatsResponse stats(@RequestHeader(CurrentUserService.HEADER) Integer userId,
+    public EmployerStatsResponse stats(@RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId,
                                        @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
                                        @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to) {
         return statisticsService.employerStats(employer(userId).getId(), from, to);
@@ -167,7 +167,7 @@ public class EmployerController {
 
     @GetMapping("/reviews")
     public EmployerReviewsSummaryResponse getEmployerReviews(
-            @RequestHeader(CurrentUserService.HEADER) Integer userId,
+            @RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId,
             @RequestParam(required = false) Integer rating,
             @RequestParam(required = false) String replyStatus,
             @RequestParam(required = false) String sentiment,
@@ -180,7 +180,7 @@ public class EmployerController {
 
     @PostMapping("/reviews/{reviewId}/reply")
     public CompanyReviewResponse replyReview(
-            @RequestHeader(CurrentUserService.HEADER) Integer userId,
+            @RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId,
             @PathVariable Integer reviewId,
             @Valid @RequestBody CreateReplyRequest req
     ) {
@@ -195,7 +195,7 @@ public class EmployerController {
     @DeleteMapping("/reviews/{reviewId}/reply")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteReply(
-            @RequestHeader(CurrentUserService.HEADER) Integer userId,
+            @RequestHeader(value = CurrentUserService.HEADER, required = false) Integer userId,
             @PathVariable Integer reviewId
     ) {
         companyPublicService.deleteReply(employer(userId).getId(), reviewId);

@@ -57,6 +57,16 @@ public interface SubscriptionRepository extends JpaRepository<Subscription, Inte
                                                 @Param("status") SubscriptionStatus status,
                                                 @Param("now") LocalDateTime now);
 
+    /** Lấy danh sách ID nhà tuyển dụng đang có gói Enterprise (isTopEmployer = true) còn hiệu lực. */
+    @Query("""
+            select distinct s.employer.id from Subscription s
+            where s.status = :status
+              and s.startAt <= :now and s.endAt > :now
+              and s.packageEntity.isTopEmployer = true
+            """)
+    List<Integer> findActiveTopEmployerOwnerIds(@Param("status") SubscriptionStatus status,
+                                                @Param("now") LocalDateTime now);
+
     /** Gói gần nhất của NTD (kể cả đã hết hạn) để báo "gói đã hết hạn". */
     @EntityGraph(attributePaths = {"packageEntity", "order"})
     Optional<Subscription> findFirstByEmployerIdOrderByEndAtDesc(Integer employerId);

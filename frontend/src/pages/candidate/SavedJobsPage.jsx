@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight, Clock, Heart, Search, Trash2 } from 'lucide-react';
+import { ChevronRight, Clock, Heart, Search, Trash2 } from '../../components/Icon';
 import { JobCard } from '../../components/JobCard';
 import { useSavedJobs } from '../../context/SavedJobsContext';
 import { jobService } from '../../services/jobService';

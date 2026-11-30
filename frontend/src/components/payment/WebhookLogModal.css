@@ -144,7 +144,8 @@
 }
 
 .info-val.mono {
-  font-family: monospace;
+  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .info-val.text-success {
@@ -216,7 +217,7 @@
 
 .json-pre {
   margin: 0;
-  font-family: 'Courier New', Courier, monospace;
+  font-family: var(--font-family-mono);
   font-size: 13px;
   color: #38BDF8;
   line-height: 1.5;

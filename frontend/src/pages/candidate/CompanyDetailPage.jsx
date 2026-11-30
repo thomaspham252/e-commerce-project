@@ -27,7 +27,7 @@ import {
   Trophy,
   Users,
   X
-} from 'lucide-react';
+} from '../../components/Icon';
 import { CompanyLogo } from '../../components/CompanyLogo';
 import { companyService } from '../../services/companyService';
 import { getAuthSession, getErrorMessage } from '../../services/apiClient';

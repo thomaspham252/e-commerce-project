@@ -41,11 +41,21 @@ export const AuthPage = () => {
         return;
       }
       saveAuthSession(user, formData.get('remember') === 'on');
-      const destination = {
+      const searchParams = new URLSearchParams(location.search);
+      const redirectQuery = searchParams.get('redirect');
+      const fromTarget = location.state?.from || redirectQuery;
+      let destination = {
         ADMIN: '/admin',
-        EMPLOYER: '/employer',
+        EMPLOYER: '/employer/dashboard',
         CANDIDATE: '/',
       }[user.role] || '/';
+
+      if (fromTarget && typeof fromTarget === 'string' && fromTarget.startsWith('/') && !fromTarget.startsWith('//')) {
+        if (fromTarget.startsWith('/admin') && user.role === 'ADMIN') destination = fromTarget;
+        else if (fromTarget.startsWith('/employer') && user.role === 'EMPLOYER') destination = fromTarget;
+        else if (!fromTarget.startsWith('/admin') && !fromTarget.startsWith('/employer')) destination = fromTarget;
+      }
+
       navigate(destination, { replace: true });
     } catch (error) {
       setNotice(getErrorMessage(error));
@@ -61,11 +71,21 @@ export const AuthPage = () => {
     try {
       const user = await authService.loginWithGoogle(credential);
       saveAuthSession(user, rememberGoogleLogin.current);
-      const destination = {
+      const searchParams = new URLSearchParams(location.search);
+      const redirectQuery = searchParams.get('redirect');
+      const fromTarget = location.state?.from || redirectQuery;
+      let destination = {
         ADMIN: '/admin',
-        EMPLOYER: '/employer',
+        EMPLOYER: '/employer/dashboard',
         CANDIDATE: '/',
       }[user.role] || '/';
+
+      if (fromTarget && typeof fromTarget === 'string' && fromTarget.startsWith('/') && !fromTarget.startsWith('//')) {
+        if (fromTarget.startsWith('/admin') && user.role === 'ADMIN') destination = fromTarget;
+        else if (fromTarget.startsWith('/employer') && user.role === 'EMPLOYER') destination = fromTarget;
+        else if (!fromTarget.startsWith('/admin') && !fromTarget.startsWith('/employer')) destination = fromTarget;
+      }
+
       navigate(destination, { replace: true });
     } catch (error) {
       setNotice(getErrorMessage(error));

@@ -6,6 +6,7 @@ import com.fit.project.dto.company.*;
 import com.fit.project.entity.*;
 import com.fit.project.enums.JobStatus;
 import com.fit.project.enums.ReviewStatus;
+import com.fit.project.enums.SubscriptionStatus;
 import com.fit.project.enums.VerificationStatus;
 import com.fit.project.exception.ApiException;
 import com.fit.project.repository.*;
@@ -23,15 +24,27 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
+import java.time.Clock;
 import java.time.Duration;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.*;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 @Slf4j
 @Service
 @RequiredArgsConstructor
 public class CompanyPublicService {
+
+    private static final int HOME_SLOTS = 12;
+    private static final Duration FEATURED_CACHE_TTL = Duration.ofMinutes(5);
+    private static final ZoneId VIETNAM_ZONE = ZoneId.of("Asia/Ho_Chi_Minh");
 
     private final CompanyRepository companyRepository;
     private final JobRepository jobRepository;
@@ -40,6 +53,13 @@ public class CompanyPublicService {
     private final UserRepository userRepository;
     private final CandidateProfileRepository candidateProfileRepository;
     private final ApplicationRepository applicationRepository;
+    private final SubscriptionRepository subscriptionRepository;
+
+    private final AtomicLong rotationCounter = new AtomicLong();
+    private final Object featuredCacheLock = new Object();
+    private Clock clock = Clock.system(VIETNAM_ZONE);
+    private volatile List<CompanySummaryResponse> cachedEligibleFeatured;
+    private volatile Instant cachedEligibleAt;
 
     private static final String ML_SENTIMENT_URL = "http://localhost:8000/api/sentiment/predict";
     private final HttpClient httpClient = HttpClient.newBuilder()
@@ -99,7 +119,7 @@ public class CompanyPublicService {
             int page,
             int size
     ) {
-        return getPublicCompanies(keyword, industry, location, null, null, "latest", page, size);
+        return getPublicCompanies(keyword, industry, location, null, null, "latest", null, page, size);
     }
 
     @Transactional(readOnly = true)
@@ -110,6 +130,100 @@ public class CompanyPublicService {
             String companySize,
             String status,
             String sort,
+            int page,
+            int size
+    ) {
+        return getPublicCompanies(keyword, industry, location, companySize, status, sort, null, page, size);
+    }
+
+    public void setClock(Clock clock) {
+        this.clock = clock != null ? clock : Clock.system(VIETNAM_ZONE);
+    }
+
+    public void clearFeaturedCache() {
+        synchronized (featuredCacheLock) {
+            cachedEligibleFeatured = null;
+            cachedEligibleAt = null;
+        }
+    }
+
+    public void resetRotationCounter() {
+        rotationCounter.set(0);
+    }
+
+    /**
+     * Lấy danh sách doanh nghiệp nổi bật cho Trang chủ (tối đa 12 ô):
+     * - Điều kiện: isTopEmployer = true, gói còn hạn, có ít nhất 1 tin đang mở (openJobsCount > 0).
+     * - Chỉ cache danh sách đủ điều kiện (DTO bất biến) trong 5 phút, KHÔNG cache kết quả xoay vòng 12 DN.
+     */
+    @Transactional(readOnly = true)
+    public List<CompanySummaryResponse> getFeaturedCompaniesForHome() {
+        List<CompanySummaryResponse> eligible = getCachedEligibleFeatured();
+        return pickFeatured(eligible);
+    }
+
+    public <T> List<T> pickFeatured(List<T> eligible) {
+        int n = eligible.size();
+        if (n <= HOME_SLOTS) return eligible;
+        long turn = rotationCounter.getAndIncrement();
+        int start = (int) Math.floorMod(turn * HOME_SLOTS, (long) n);
+        return IntStream.range(0, HOME_SLOTS)
+                .mapToObj(i -> eligible.get((start + i) % n))
+                .toList();
+    }
+
+    private List<CompanySummaryResponse> getCachedEligibleFeatured() {
+        Instant nowInstant = clock.instant();
+        List<CompanySummaryResponse> current = cachedEligibleFeatured;
+        Instant loadedAt = cachedEligibleAt;
+        if (current != null && loadedAt != null && Duration.between(loadedAt, nowInstant).compareTo(FEATURED_CACHE_TTL) < 0) {
+            return current;
+        }
+        synchronized (featuredCacheLock) {
+            nowInstant = clock.instant();
+            if (cachedEligibleFeatured != null && cachedEligibleAt != null
+                    && Duration.between(cachedEligibleAt, nowInstant).compareTo(FEATURED_CACHE_TTL) < 0) {
+                return cachedEligibleFeatured;
+            }
+            List<CompanySummaryResponse> fresh = List.copyOf(loadEligibleFeaturedCompanies());
+            cachedEligibleFeatured = fresh;
+            cachedEligibleAt = nowInstant;
+            return fresh;
+        }
+    }
+
+    private List<CompanySummaryResponse> loadEligibleFeaturedCompanies() {
+        LocalDateTime now = LocalDateTime.now(clock);
+        LocalDate today = now.toLocalDate();
+        List<Integer> activeTopOwnerIds = subscriptionRepository.findActiveTopEmployerOwnerIds(SubscriptionStatus.ACTIVE, now);
+        if (activeTopOwnerIds.isEmpty()) {
+            return List.of();
+        }
+        List<Company> companies = companyRepository.findByOwnerIdIn(activeTopOwnerIds);
+        if (companies.isEmpty()) {
+            return List.of();
+        }
+        // Loại trùng theo company.id và sắp xếp tăng dần theo id
+        Map<Integer, Company> uniqueById = new TreeMap<>();
+        for (Company c : companies) {
+            uniqueById.putIfAbsent(c.getId(), c);
+        }
+        Set<Integer> ownerIdSet = new HashSet<>(activeTopOwnerIds);
+        List<CompanySummaryResponse> summaries = buildCompanySummaries(new ArrayList<>(uniqueById.values()), ownerIdSet, today);
+        return summaries.stream()
+                .filter(c -> Boolean.TRUE.equals(c.isTopEmployer()) && c.openJobsCount() > 0)
+                .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public PageResponse<CompanySummaryResponse> getPublicCompanies(
+            String keyword,
+            String industry,
+            String location,
+            String companySize,
+            String status,
+            String sort,
+            Boolean isTopEmployer,
             int page,
             int size
     ) {
@@ -147,13 +261,26 @@ public class CompanyPublicService {
                     .toList();
         }
 
-        List<CompanySummaryResponse> responses = new ArrayList<>(allMatching.stream().map(c -> {
-            long openJobsCount = jobRepository.countByCompanyIdAndStatus(c.getId(), JobStatus.OPEN);
-            long reviewCount = reviewRepository.countByCompanyIdAndStatus(c.getId(), ReviewStatus.visible);
-            Double avg = reviewRepository.calculateAverageRating(c.getId(), ReviewStatus.visible);
-            Double rating = (reviewCount > 0 && avg != null) ? Math.round(avg * 10.0) / 10.0 : null;
-            return CompanySummaryResponse.of(c, openJobsCount, rating, reviewCount);
-        }).toList());
+        LocalDateTime now = LocalDateTime.now(clock);
+        LocalDate today = now.toLocalDate();
+        Set<Integer> ownerIds = allMatching.stream()
+                .map(c -> c.getOwner() != null ? c.getOwner().getId() : null)
+                .filter(Objects::nonNull)
+                .collect(Collectors.toSet());
+
+        List<Subscription> activeSubs = ownerIds.isEmpty() ? Collections.emptyList()
+                : subscriptionRepository.findInEffectForEmployers(ownerIds, SubscriptionStatus.ACTIVE, now);
+
+        Set<Integer> topEmployerOwnerIds = activeSubs.stream()
+                .filter(s -> s.getPackageEntity() != null && Boolean.TRUE.equals(s.getPackageEntity().getIsTopEmployer()))
+                .map(s -> s.getEmployer().getId())
+                .collect(Collectors.toSet());
+
+        List<CompanySummaryResponse> responses = new ArrayList<>(buildCompanySummaries(allMatching, topEmployerOwnerIds, today));
+
+        if (Boolean.TRUE.equals(isTopEmployer)) {
+            responses.removeIf(c -> !Boolean.TRUE.equals(c.isTopEmployer()));
+        }
 
         if ("high_rating".equalsIgnoreCase(status)) {
             responses.removeIf(c -> c.rating() == null || c.rating() < 4.5);
@@ -161,28 +288,91 @@ public class CompanyPublicService {
             responses.removeIf(c -> c.openJobsCount() <= 0);
         }
 
-        String sortType = sort != null ? sort.trim().toLowerCase() : "latest";
-        switch (sortType) {
-            case "rating_desc" -> responses.sort((a, b) -> {
-                double rA = a.rating() != null ? a.rating() : 0.0;
-                double rB = b.rating() != null ? b.rating() : 0.0;
-                return Double.compare(rB, rA);
-            });
-            case "jobs_desc" -> responses.sort((a, b) -> Long.compare(b.openJobsCount(), a.openJobsCount()));
-            case "name_asc" -> responses.sort((a, b) -> a.name().compareToIgnoreCase(b.name()));
-            default -> responses.sort((a, b) -> Integer.compare(b.id(), a.id()));
+        // Tách nhóm Enterprise còn hạn và nhóm còn lại sau khi đã áp dụng toàn bộ filter/search
+        List<CompanySummaryResponse> topCompanies = new ArrayList<>();
+        List<CompanySummaryResponse> normalCompanies = new ArrayList<>();
+        for (CompanySummaryResponse c : responses) {
+            if (Boolean.TRUE.equals(c.isTopEmployer())) {
+                topCompanies.add(c);
+            } else {
+                normalCompanies.add(c);
+            }
         }
 
-        int totalElements = responses.size();
+        String sortType = sort != null ? sort.trim().toLowerCase() : "latest";
+        if ("latest".equals(sortType) || sortType.isBlank()) {
+            topCompanies.sort(Comparator.comparing(CompanySummaryResponse::id));
+            long seed = LocalDate.now(clock.withZone(VIETNAM_ZONE)).toEpochDay();
+            Collections.shuffle(topCompanies, new Random(seed));
+            normalCompanies.sort((a, b) -> Integer.compare(b.id(), a.id()));
+        } else {
+            Comparator<CompanySummaryResponse> comparator = switch (sortType) {
+                case "rating_desc" -> (a, b) -> Double.compare(
+                        b.rating() != null ? b.rating() : 0.0,
+                        a.rating() != null ? a.rating() : 0.0);
+                case "jobs_desc" -> (a, b) -> Long.compare(b.openJobsCount(), a.openJobsCount());
+                case "name_asc" -> (a, b) -> a.name().compareToIgnoreCase(b.name());
+                default -> (a, b) -> Integer.compare(b.id(), a.id());
+            };
+            topCompanies.sort(comparator);
+            normalCompanies.sort(comparator);
+        }
+
+        List<CompanySummaryResponse> ordered = new ArrayList<>(topCompanies.size() + normalCompanies.size());
+        ordered.addAll(topCompanies);
+        ordered.addAll(normalCompanies);
+
+        int totalElements = ordered.size();
         int pageSize = Math.max(1, size);
         int totalPages = Math.max(1, (int) Math.ceil((double) totalElements / pageSize));
-        int currentPage = Math.max(0, Math.min(page, totalPages - 1));
+        int requestedPage = Math.max(0, page);
 
-        int fromIndex = Math.min(currentPage * pageSize, totalElements);
-        int toIndex = Math.min(fromIndex + pageSize, totalElements);
-        List<CompanySummaryResponse> pagedContent = responses.subList(fromIndex, toIndex);
+        int fromIndex = requestedPage * pageSize;
+        List<CompanySummaryResponse> pagedContent;
+        if (fromIndex >= totalElements) {
+            pagedContent = List.of();
+        } else {
+            int toIndex = Math.min(fromIndex + pageSize, totalElements);
+            pagedContent = ordered.subList(fromIndex, toIndex);
+        }
 
-        return new PageResponse<>(pagedContent, currentPage, pageSize, totalElements, totalPages);
+        return new PageResponse<>(pagedContent, requestedPage, pageSize, totalElements, totalPages);
+    }
+
+    private List<CompanySummaryResponse> buildCompanySummaries(
+            List<Company> companies,
+            Set<Integer> topEmployerOwnerIds,
+            LocalDate today
+    ) {
+        if (companies == null || companies.isEmpty()) {
+            return List.of();
+        }
+        List<Integer> companyIds = companies.stream().map(Company::getId).toList();
+        Map<Integer, Long> openJobsMap = new HashMap<>();
+        for (Object[] row : jobRepository.countOpenJobsGroupByCompanyIds(companyIds, JobStatus.OPEN, today)) {
+            openJobsMap.put((Integer) row[0], ((Number) row[1]).longValue());
+        }
+
+        Map<Integer, Long> reviewCountMap = new HashMap<>();
+        Map<Integer, Double> ratingAvgMap = new HashMap<>();
+        for (Object[] row : reviewRepository.getReviewStatsGroupByCompanyIds(companyIds, ReviewStatus.visible)) {
+            Integer cid = (Integer) row[0];
+            long count = ((Number) row[1]).longValue();
+            Double avg = row[2] != null ? ((Number) row[2]).doubleValue() : null;
+            reviewCountMap.put(cid, count);
+            if (count > 0 && avg != null) {
+                ratingAvgMap.put(cid, Math.round(avg * 10.0) / 10.0);
+            }
+        }
+
+        return companies.stream().map(c -> {
+            long openJobsCount = openJobsMap.getOrDefault(c.getId(), 0L);
+            long reviewCount = reviewCountMap.getOrDefault(c.getId(), 0L);
+            Double rating = ratingAvgMap.get(c.getId());
+            Integer ownerId = c.getOwner() != null ? c.getOwner().getId() : null;
+            boolean isTop = ownerId != null && topEmployerOwnerIds.contains(ownerId);
+            return CompanySummaryResponse.of(c, openJobsCount, rating, reviewCount, isTop);
+        }).toList();
     }
 
     @Transactional(readOnly = true)
@@ -213,6 +403,13 @@ public class CompanyPublicService {
         long positiveReviews = breakdown.get(4) + breakdown.get(5);
         Integer recommendRate = reviewCount > 0 ? (int) Math.round((double) positiveReviews * 100.0 / reviewCount) : null;
 
+        Integer ownerId = company.getOwner() != null ? company.getOwner().getId() : null;
+        boolean isTop = false;
+        if (ownerId != null) {
+            List<Subscription> subs = subscriptionRepository.findInEffect(ownerId, SubscriptionStatus.ACTIVE, LocalDateTime.now());
+            isTop = subs.stream().anyMatch(s -> s.getPackageEntity() != null && Boolean.TRUE.equals(s.getPackageEntity().getIsTopEmployer()));
+        }
+
         return new CompanyDetailResponse(
                 company.getId(),
                 company.getName(),
@@ -230,7 +427,8 @@ public class CompanyPublicService {
                 recommendRate,
                 breakdown,
                 openJobs,
-                reviews
+                reviews,
+                isTop
         );
     }
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { FiCheck, FiArrowRight } from 'react-icons/fi';
-import { Sparkles, Coins } from 'lucide-react';
+import { Sparkles, Coins } from '../Icon';
 import './TokenPackageCard.css';
 
 /**

@@ -103,7 +103,7 @@ public class FulfillmentService {
         }
 
         int durationDays = packageEntity.getDurationDays();
-        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = LocalDateTime.now().withNano(0);
         LocalDateTime startAt = now;
         LocalDateTime endAt = now.plusDays(durationDays);
         int bonusJobPosts = 0;

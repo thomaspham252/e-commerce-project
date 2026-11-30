@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, Phone, MapPin, Globe, MessageCircle, Share2 } from 'lucide-react';
+import { Mail, Phone, MapPin, Globe, MessageCircle, Share2 } from './common/Icon';
 import { Link } from 'react-router-dom';
 import './Footer.css';
 

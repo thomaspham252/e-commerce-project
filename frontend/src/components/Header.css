@@ -1,105 +1,186 @@
+/**
+ * Header Styles (Design Tokens Refactored)
+ * Quy chuẩn: Cao đúng 64px, nền trắng #FFFFFF, viền dưới 1px #E2E5EA,
+ * đánh dấu mục đang chọn sắc nét, token và tài khoản gọn gàng.
+ */
+
 .header {
-  background-color: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(8px);
+  height: var(--header-height);
+  background-color: var(--color-card-bg);
   border-bottom: 1px solid var(--color-border);
-  padding: var(--spacing-md) 0;
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: 100;
+  display: flex;
+  align-items: center;
 }
 
 .header-container {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  height: 100%;
 }
 
 .header-left-cluster {
   display: flex;
   align-items: center;
-  gap: var(--spacing-xl);
+  gap: var(--space-32);
+  height: 100%;
 }
 
+/* Logo thương hiệu */
 .logo {
-  font-size: 28px;
-  font-weight: 800;
+  font-size: 22px;
+  font-weight: var(--font-weight-bold);
   color: var(--color-primary);
-  letter-spacing: -0.5px;
+  letter-spacing: -0.4px;
+  display: inline-flex;
+  align-items: center;
+  user-select: none;
+}
+
+.logo:hover {
+  color: var(--color-primary-hover);
+}
+
+/* Menu điều hướng chính */
+.main-nav {
+  height: 100%;
 }
 
 .main-nav ul {
   display: flex;
-  gap: var(--spacing-lg);
+  align-items: center;
+  gap: var(--space-8);
+  height: 100%;
 }
 
-.main-nav a {
-  font-weight: 600;
-  color: var(--color-text-main);
-  transition: color 0.2s;
+.main-nav li {
+  height: 100%;
+  display: flex;
+  align-items: center;
 }
 
-.main-nav a:hover {
-  color: var(--color-primary);
-}
-
-/* Mục điều hướng có icon và số đếm (việc đã lưu, lịch sử ứng tuyển) */
+.main-nav a,
 .main-nav .nav-link {
+  height: 100%;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-6);
+  padding: 0 var(--space-12);
+  font-size: 14.5px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-sub);
+  position: relative;
+  transition: color 0.15s ease;
 }
 
+.main-nav a:hover,
+.main-nav .nav-link:hover {
+  color: var(--color-text-main);
+}
+
+/* Đánh dấu mục đang chọn (Gạch chân dưới 2px màu #1F4FD8) */
 .main-nav .nav-link.active {
   color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
 }
 
-.nav-count {
-  min-width: 20px;
-  height: 20px;
-  padding: 0 6px;
-  border-radius: var(--radius-full);
+.main-nav .nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: var(--space-12);
+  right: var(--space-12);
+  height: 2px;
   background-color: var(--color-primary);
-  color: white;
-  font-size: 11.5px;
-  font-weight: 700;
+  border-radius: 2px 2px 0 0;
+}
+
+/* Badge số đếm việc đã lưu */
+.nav-count {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-round);
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary-border);
+  font-size: 11px;
+  font-weight: var(--font-weight-bold);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-variant-numeric: tabular-nums;
 }
 
+/* Khu vực thao tác bên phải */
 .header-actions {
   display: flex;
-  gap: var(--spacing-md);
   align-items: center;
+  gap: var(--space-12);
 }
 
-/* Huy hiệu số dư Token */
+/* Nút khách: Đăng nhập / Nhà tuyển dụng */
+.header-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 var(--space-16);
+  font-size: 14px;
+  border-radius: var(--radius-btn);
+  transition: all 0.15s ease;
+}
+
+.header-actions .btn-outline {
+  color: var(--color-text-main);
+  border: 1px solid var(--color-border);
+  background-color: transparent;
+  font-weight: var(--font-weight-medium);
+}
+
+.header-actions .btn-outline:hover {
+  background-color: var(--color-page-bg);
+  border-color: var(--color-border-hover);
+}
+
+.header-actions .btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-text-white);
+  border: 1px solid var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.header-actions .btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+/* 1. Huy hiệu Token (Gọn gàng, phẳng, không gradient) */
 .header-token-badge {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  background: linear-gradient(135deg, #fefce8 0%, #fef3c7 100%);
-  border: 1px solid #fde68a;
-  padding: 6px 12px;
-  border-radius: 999px;
+  gap: var(--space-6);
+  height: 36px;
+  padding: 0 var(--space-10);
+  background-color: var(--color-page-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-btn);
   text-decoration: none;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 4px rgba(245, 158, 11, 0.1);
+  transition: all 0.15s ease;
 }
 
 .header-token-badge:hover {
-  background: linear-gradient(135deg, #fef3c7 0%, #fde047 100%);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 8px rgba(245, 158, 11, 0.2);
-  border-color: #f59e0b;
+  border-color: var(--color-primary-border);
+  background-color: var(--color-primary-light);
 }
 
 .token-badge-icon-box {
-  color: #d97706;
+  color: var(--color-hot);
   display: flex;
   align-items: center;
-  justify-content: center;
 }
 
 .token-badge-info {
@@ -109,105 +190,102 @@
 }
 
 .token-badge-amount {
-  font-weight: 800;
-  color: #92400e;
-  font-size: 0.925rem;
+  font-size: 13.5px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-main);
+  font-variant-numeric: tabular-nums;
 }
 
 .token-badge-unit {
-  font-weight: 600;
-  color: #b45309;
-  font-size: 0.775rem;
+  font-size: 11.5px;
+  color: var(--color-text-sub);
 }
 
 .token-badge-add-btn {
-  color: #d97706;
+  color: var(--color-primary);
   display: flex;
   align-items: center;
   margin-left: 2px;
 }
 
-.nav-wallet-link {
-  color: #2563eb !important;
-  font-weight: 700 !important;
+/* 2. Nút Chat hành động */
+.header-chat-action-btn {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-btn);
+  background-color: var(--color-card-bg);
+  color: var(--color-text-sub);
+  position: relative;
+  transition: all 0.15s ease;
 }
 
-.btn {
-  padding: 10px 20px;
-  border-radius: var(--radius-full);
-  font-weight: 600;
-  transition: all 0.2s;
+.header-chat-action-btn:hover {
+  color: var(--color-text-main);
+  background-color: var(--color-page-bg);
+  border-color: var(--color-border-hover);
 }
 
-.btn-outline {
-  border: 1px solid var(--color-primary);
-  color: var(--color-primary);
-}
-
-.btn-outline:hover {
-  background-color: var(--color-mint);
-  color: var(--color-primary-hover);
-}
-
-.btn-primary {
-  background-color: var(--color-primary);
-  color: white;
-  box-shadow: var(--shadow-sm);
+.header-chat-unread-dot {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  background-color: var(--color-danger);
+  color: #FFFFFF;
+  border-radius: var(--radius-round);
+  font-size: 10px;
+  font-weight: var(--font-weight-bold);
   display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #FFFFFF;
 }
 
-.btn-primary:hover {
-  background-color: var(--color-primary-hover);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-1px);
-}
-
-/* User Menu & Dropdown */
-/* User Menu & Dropdown Phong Cách ITviec */
+/* 3. Menu người dùng / Tài khoản (Gọn hơn) */
 .header-user-menu {
   position: relative;
-  display: inline-block;
 }
 
 .header-user-btn {
-  display: flex;
+  height: 38px;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 9999px;
-  padding: 4px 14px 4px 5px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  font-family: inherit;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  gap: var(--space-8);
+  padding: 0 var(--space-10) 0 var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-btn);
+  background-color: var(--color-card-bg);
+  transition: all 0.15s ease;
 }
 
 .header-user-btn:hover,
 .header-user-btn.is-active {
-  background: #F8FAFC;
-  border-color: #CBD5E1;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  border-color: var(--color-border-hover);
+  background-color: var(--color-page-bg);
 }
 
 .header-user-avatar {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #EA4335 0%, #D93025 100%);
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-round);
+  background-color: var(--color-primary);
   color: #FFFFFF;
+  font-size: 12px;
+  font-weight: var(--font-weight-bold);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 800;
-  font-size: 15px;
-  box-shadow: 0 2px 6px rgba(234, 67, 53, 0.35);
-  flex-shrink: 0;
   overflow: hidden;
+  flex-shrink: 0;
 }
 
-.header-user-avatar img,
-.dropdown-avatar-circle img {
+.header-user-avatar img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -215,49 +293,32 @@
 
 .header-user-summary {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
+  align-items: center;
+  gap: var(--space-6);
 }
 
 .header-user-name {
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: #0F172A;
-  max-width: 140px;
+  font-size: 13.5px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-main);
+  max-width: 130px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  line-height: 1.25;
 }
 
 .header-role-badge {
-  font-size: 0.65rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
-  padding: 1px 6px;
-  border-radius: 4px;
-  line-height: 1.2;
-}
-
-.role-badge-admin {
-  background: #fee2e2;
-  color: #991b1b;
-}
-
-.role-badge-employer {
-  background: #e0f2fe;
-  color: #0369a1;
-}
-
-.role-badge-candidate {
-  background: #dcfce7;
-  color: #15803d;
+  font-size: 11px;
+  font-weight: var(--font-weight-medium);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-page-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-sub);
 }
 
 .header-chevron {
-  color: #64748b;
+  color: var(--color-text-sub);
   transition: transform 0.2s ease;
 }
 
@@ -265,35 +326,25 @@
   transform: rotate(180deg);
 }
 
-/* Khung Dropdown xuất hiện khi Hover / Click */
+/* Dropdown Menu người dùng */
 .header-dropdown-menu {
   position: absolute;
-  top: calc(100% + 8px);
+  top: calc(100% + 6px);
   right: 0;
-  width: 275px;
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 12px;
-  box-shadow: 0 12px 30px -4px rgba(0, 0, 0, 0.12), 0 4px 10px -2px rgba(0, 0, 0, 0.05);
-  padding: 8px 0;
-  z-index: 1000;
-  animation: itvDropdownFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 250px;
+  background-color: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-dropdown);
+  padding: var(--space-6) 0;
+  z-index: 110;
+  animation: dropdownFadeIn 0.15s ease-out;
 }
 
-/* Tạo vùng đệm cầu nối vô hình để chuột di chuyển không bị đứt quãng */
-.header-dropdown-menu::before {
-  content: '';
-  position: absolute;
-  top: -12px;
-  left: 0;
-  right: 0;
-  height: 12px;
-}
-
-@keyframes itvDropdownFadeIn {
+@keyframes dropdownFadeIn {
   from {
     opacity: 0;
-    transform: translateY(-6px);
+    transform: translateY(-4px);
   }
   to {
     opacity: 1;
@@ -301,51 +352,50 @@
   }
 }
 
-/* Phần User Info trên đầu Menu */
 .header-dropdown-user-header {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 18px 14px;
+  gap: var(--space-10);
+  padding: var(--space-10) var(--space-16);
 }
 
 .dropdown-avatar-circle {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #EA4335 0%, #D93025 100%);
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-round);
+  background-color: var(--color-primary);
   color: #FFFFFF;
+  font-size: 14px;
+  font-weight: var(--font-weight-bold);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 19px;
-  font-weight: 800;
-  flex-shrink: 0;
-  box-shadow: 0 3px 8px rgba(234, 67, 53, 0.3);
   overflow: hidden;
+  flex-shrink: 0;
+}
+
+.dropdown-avatar-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .dropdown-user-info-text {
-  min-width: 0;
-  flex: 1;
+  overflow: hidden;
 }
 
 .dropdown-user-name {
-  font-size: 15.5px;
-  font-weight: 700;
-  color: #0F172A;
-  margin: 0 0 2px 0;
-  line-height: 1.3;
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-main);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .dropdown-user-email {
-  font-size: 12.5px;
-  color: #64748B;
-  margin: 0;
-  line-height: 1.3;
+  font-size: 12px;
+  color: var(--color-text-sub);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -353,101 +403,40 @@
 
 .header-dropdown-divider {
   height: 1px;
-  background: #F1F5F9;
-  margin: 4px 0;
+  background-color: var(--color-border);
+  margin: var(--space-4) 0;
 }
 
 .header-dropdown-list {
-  display: flex;
-  flex-direction: column;
+  max-height: none;
 }
 
 .header-dropdown-item {
   display: flex;
   align-items: center;
-  gap: 12px;
-  width: 100%;
-  padding: 10px 18px;
-  font-size: 14.5px;
+  gap: 10px;
+  padding: 9px 16px;
+  font-size: 13.5px;
   font-weight: 500;
-  color: #1E293B;
+  color: #17202E;
   text-decoration: none;
-  background: none;
-  border: none;
-  cursor: pointer;
-  text-align: left;
   transition: all 0.15s ease;
-  line-height: 1.4;
-}
-
-.header-dropdown-item .dropdown-item-icon {
-  color: #1E293B;
-  flex-shrink: 0;
-  transition: color 0.15s ease;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .header-dropdown-item:hover {
-  background: #F8FAFC;
-  color: #EA1E30;
+  background-color: #F6F7F9;
+  color: #1F4FD8;
+}
+
+.dropdown-item-icon {
+  color: var(--color-text-sub);
+  flex-shrink: 0;
 }
 
 .header-dropdown-item:hover .dropdown-item-icon {
-  color: #EA1E30;
-}
-
-.header-logout-item {
-  color: #1E293B;
-  padding: 11px 18px;
-}
-
-.header-logout-item:hover {
-  background: #FEF2F2;
-  color: #DC2626;
-}
-
-.header-logout-item:hover .dropdown-item-icon {
-  color: #DC2626;
-}
-
-/* Nút chat nhanh với Nhà tuyển dụng trên Header */
-.header-chat-action-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: #F8FAFC;
-  border: 1px solid #E2E8F0;
-  color: #334155;
-  text-decoration: none;
-  position: relative;
-  transition: all 0.2s ease;
-}
-
-.header-chat-action-btn:hover {
-  background: #FEF2F2;
-  color: #EA1E30;
-  border-color: #FECDD3;
-  box-shadow: 0 2px 6px rgba(234, 30, 48, 0.15);
-}
-
-.header-chat-unread-dot {
-  position: absolute;
-  top: -3px;
-  right: -3px;
-  min-width: 17px;
-  height: 17px;
-  padding: 0 4px;
-  border-radius: 9999px;
-  background: #EA1E30;
-  color: #FFFFFF;
-  font-size: 10px;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid #FFFFFF;
+  color: var(--color-primary);
 }
 
 .header-dropdown-badge-row {
@@ -457,11 +446,42 @@
   width: 100%;
 }
 
-@media (max-width: 768px) {
+.itv-pill-count {
+  font-size: 11px;
+  padding: 1px 6px;
+  background-color: var(--color-danger);
+  color: #FFFFFF;
+  border-radius: var(--radius-round);
+  font-weight: var(--font-weight-bold);
+}
+
+.header-logout-item {
+  color: var(--color-danger);
+}
+
+.header-logout-item .dropdown-item-icon {
+  color: var(--color-danger);
+}
+
+.header-logout-item:hover {
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+/* ==========================================================================
+   Responsive Header
+   ========================================================================== */
+@media (max-width: 992px) {
   .main-nav {
     display: none;
   }
-  .header-actions {
+}
+
+@media (max-width: 576px) {
+  .header-user-summary {
+    display: none;
+  }
+  .header-token-badge .token-badge-unit {
     display: none;
   }
 }

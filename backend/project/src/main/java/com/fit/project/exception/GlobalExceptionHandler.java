@@ -39,6 +39,16 @@ public class GlobalExceptionHandler {
         return body(HttpStatus.BAD_REQUEST, "Giá trị tham số '" + ex.getName() + "' không hợp lệ", null);
     }
 
+    @ExceptionHandler(org.springframework.security.access.AccessDeniedException.class)
+    public ResponseEntity<Map<String, Object>> handleAccessDenied(org.springframework.security.access.AccessDeniedException ex) {
+        return body(HttpStatus.FORBIDDEN, "Bạn không có quyền truy cập chức năng này", null);
+    }
+
+    @ExceptionHandler(org.springframework.security.core.AuthenticationException.class)
+    public ResponseEntity<Map<String, Object>> handleAuthentication(org.springframework.security.core.AuthenticationException ex) {
+        return body(HttpStatus.UNAUTHORIZED, "Chưa đăng nhập hoặc phiên đăng nhập đã hết hạn", null);
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, Object>> handleGeneral(Exception ex) {
         log.error("Lỗi hệ thống chưa được phân loại: ", ex);

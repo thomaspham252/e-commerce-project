@@ -1,45 +1,41 @@
 import React from 'react';
-import { FiCheck, FiX, FiArrowRight, FiShield, FiMessageSquare } from 'react-icons/fi';
-import { Sparkles, Briefcase } from 'lucide-react';
+import { FiCheck, FiArrowRight } from 'react-icons/fi';
 import './EmployerPackageCard.css';
 
 /**
- * Thẻ hiển thị gói cước dịch vụ dành cho Nhà tuyển dụng.
- * Thiết kế so sánh tính năng trực quan, nhận biết gói hiện tại và gói phổ biến.
+ * Thẻ hiển thị gói dịch vụ Nhà tuyển dụng.
+ * Hiển thị: tên, giá, thời hạn, danh sách quyền lợi từ dữ liệu (không lặp) và 1 nút hành động theo trạng thái gói.
  */
 export const EmployerPackageCard = ({
   pkg,
   isCurrentPackage = false,
+  actionLabel = 'Mua gói',
+  actionVariant = 'primary',
   onSelectPackage,
   loading = false,
 }) => {
-  const isPopular = pkg.isPopular;
+  const isRecommended = Boolean(pkg.isPopular);
 
   return (
     <div
       className={`employer-package-card ${
         isCurrentPackage ? 'employer-package-card--current' : ''
-      } ${isPopular ? 'employer-package-card--popular' : ''}`}
+      } ${!isCurrentPackage && isRecommended ? 'employer-package-card--popular' : ''}`}
       id={`emp-package-${pkg.id}`}
     >
-      {/* Huy hiệu trên cùng */}
+      {/* Nhãn trạng thái: Đang sử dụng hoặc Đề xuất (cho Pro) */}
       {isCurrentPackage ? (
         <div className="emp-pkg-badge emp-pkg-badge--current">
-          <FiShield size={13} /> Đang sử dụng
+          Đang sử dụng
         </div>
-      ) : isPopular ? (
+      ) : isRecommended ? (
         <div className="emp-pkg-badge emp-pkg-badge--popular">
-          <Sparkles size={13} /> {pkg.badge || 'Phổ biến nhất ⭐'}
-        </div>
-      ) : pkg.badge ? (
-        <div className="emp-pkg-badge emp-pkg-badge--custom">
-          {pkg.badge}
+          Đề xuất
         </div>
       ) : null}
 
       <div className="emp-pkg-card-top">
         <h3 className="emp-pkg-name">{pkg.name}</h3>
-        <p className="emp-pkg-desc">{pkg.description}</p>
       </div>
 
       <div className="emp-pkg-price-row">
@@ -52,30 +48,8 @@ export const EmployerPackageCard = ({
         <span className="emp-pkg-period">/ {pkg.durationDays} ngày</span>
       </div>
 
-      <div className="emp-pkg-highlights">
-        <div className="emp-highlight-item">
-          <Briefcase className="emp-highlight-icon" />
-          {pkg.maxJobPosts == null ? (
-            <span>Đăng tin <strong>không giới hạn</strong></span>
-          ) : (
-            <span>Đăng tối đa <strong>{pkg.maxJobPosts} tin</strong> tuyển dụng</span>
-          )}
-        </div>
-        <div className="emp-highlight-item">
-          <FiMessageSquare className="emp-highlight-icon" />
-          <span>
-            Nhắn tin trực tiếp ứng viên:{' '}
-            {pkg.allowRealtimeChat ? (
-              <strong className="text-success">Có hỗ trợ</strong>
-            ) : (
-              <span className="text-muted">Không hỗ trợ</span>
-            )}
-          </span>
-        </div>
-      </div>
-
       <div className="emp-pkg-features-list">
-        <span className="emp-features-title">Quyền lợi chi tiết:</span>
+        <span className="emp-features-title">Quyền lợi gói:</span>
         <ul>
           {pkg.features?.map((feature, idx) => (
             <li key={idx} className="emp-feature-item">
@@ -83,26 +57,18 @@ export const EmployerPackageCard = ({
               <span>{feature}</span>
             </li>
           ))}
-          {!pkg.allowRealtimeChat && (
-            <li className="emp-feature-item text-muted">
-              <FiX className="feature-x-icon" />
-              <span>Chưa hỗ trợ nhắn tin trực tiếp với ứng viên</span>
-            </li>
-          )}
         </ul>
       </div>
 
       <div className="emp-pkg-card-footer">
         <button
           type="button"
-          className={`emp-pkg-btn-action ${
-            isCurrentPackage ? 'emp-pkg-btn-action--renew' : 'emp-pkg-btn-action--upgrade'
-          }`}
+          className={`emp-pkg-btn-action emp-pkg-btn-action--${actionVariant}`}
           onClick={() => onSelectPackage?.(pkg)}
           disabled={loading}
           id={`btn-buy-pkg-${pkg.id}`}
         >
-          <span>{isCurrentPackage ? 'Gia hạn gói này' : 'Nâng cấp gói ngay'}</span>
+          <span>{actionLabel}</span>
           <FiArrowRight />
         </button>
       </div>

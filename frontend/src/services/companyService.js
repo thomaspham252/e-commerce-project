@@ -15,6 +15,7 @@ export const mapBackendCompany = (c) => ({
   description: c.description || '',
   website: c.website || '',
   verificationStatus: c.verificationStatus || 'PENDING',
+  isTopEmployer: Boolean(c.isTopEmployer ?? c.is_top_employer),
   openJobsCount: c.openJobsCount ?? (c.openJobs ? c.openJobs.length : 0),
   rating: c.rating != null ? Number(c.rating) : null,
   reviewCount: c.reviewCount ?? 0,
@@ -39,6 +40,17 @@ export const mapBackendCompany = (c) => ({
 });
 
 export const companyService = {
+  getFeaturedCompanies: async () => {
+    try {
+      const response = await apiClient.get('/companies/featured');
+      const list = Array.isArray(response.data) ? response.data : [];
+      return list.map(mapBackendCompany);
+    } catch (err) {
+      console.error('Lỗi tải danh sách doanh nghiệp nổi bật:', err);
+      return [];
+    }
+  },
+
   getCompaniesPaged: async (filters = {}) => {
     try {
       const {
@@ -46,24 +58,25 @@ export const companyService = {
         industry = '',
         location = '',
         companySize = '',
-        size: filterSize = '',
         status = '',
         sort = 'latest',
         page = 0,
+        size,
         pageSize = 8,
       } = filters;
 
-      const sizeParam = filterSize || companySize;
+      const effectivePageSize = size !== undefined ? size : pageSize;
       const response = await apiClient.get('/companies', {
         params: cleanParams({
           keyword,
           industry: industry === 'all' ? '' : industry,
           location: location === 'all' ? '' : location,
-          companySize: sizeParam === 'all' ? '' : sizeParam,
+          companySize: companySize === 'all' ? '' : companySize,
           status: status === 'all' ? '' : status,
+          isTopEmployer: filters.isTopEmployer,
           sort,
           page,
-          size: pageSize,
+          size: effectivePageSize,
         }),
       });
 

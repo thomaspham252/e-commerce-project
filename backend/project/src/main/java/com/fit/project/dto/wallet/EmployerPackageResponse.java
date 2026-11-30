@@ -25,5 +25,6 @@ public class EmployerPackageResponse {
     private Boolean canPrioritizeJobs;
     private Boolean canSearchCandidates;
     private Boolean canDirectContact;
+    private Boolean isTopEmployer;
     private Boolean isActive;
 }
