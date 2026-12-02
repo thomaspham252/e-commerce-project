@@ -538,6 +538,93 @@
   color: #D97706;
 }
 
+.card-badge.badge-priority {
+  background-color: #EEF4FF;
+  color: #1F4FD8;
+  border: 1px solid #D1E0FF;
+}
+
+.card-badge.badge-top-employer {
+  background-color: #FFF7ED;
+  color: #C2410C;
+  border: 1px solid #FED7AA;
+  font-weight: 700;
+}
+
+.directory-job-card.is-highlighted {
+  border-color: #BFDBFE;
+  background-color: #FAFCFF;
+}
+
+/* Dải ribbon xếp hàng ngang ở góc trên bên phải giống mẫu */
+.card-top-ribbon-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.card-ribbon-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: -28px;
+  position: relative;
+}
+
+.card-ribbon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 9px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #FFFFFF;
+  border-radius: 4px;
+  white-space: nowrap;
+  letter-spacing: 0.2px;
+}
+
+.card-ribbon--priority {
+  background-color: #1F4FD8;
+}
+
+.card-ribbon--hot {
+  background-color: #E11D48;
+}
+
+.card-ribbon--top {
+  background-color: #EA580C;
+}
+
+.card-ribbon:last-child {
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 0;
+  padding-right: 11px;
+}
+
+.card-ribbon:last-child::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -6px;
+  width: 0;
+  height: 0;
+  border-top: 6px solid #9A3412;
+  border-right: 8px solid transparent;
+}
+
+.card-ribbon--priority:last-child::after {
+  border-top-color: #173EAD;
+}
+
+.card-ribbon--hot:last-child::after {
+  border-top-color: #9F1239;
+}
+
 /* Card Attributes */
 .card-attributes-list {
   display: flex;

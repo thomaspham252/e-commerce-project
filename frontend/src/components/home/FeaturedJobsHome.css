@@ -119,6 +119,77 @@
   transform: translateY(-1px);
 }
 
+.job-item-card.is-highlighted {
+  border-color: #BFDBFE;
+  background-color: #FAFCFF;
+}
+
+/* Dải ribbon xếp hàng ngang góc trên phải giống mẫu */
+.home-job-ribbon-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.home-job-ribbon-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: -28px;
+  position: relative;
+}
+
+.home-job-ribbon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 23px;
+  padding: 0 9px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #FFFFFF;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.home-job-ribbon--priority {
+  background-color: #1F4FD8;
+}
+
+.home-job-ribbon--hot {
+  background-color: #E11D48;
+}
+
+.home-job-ribbon--top {
+  background-color: #EA580C;
+}
+
+.home-job-ribbon:last-child {
+  border-bottom-right-radius: 0;
+  padding-right: 11px;
+}
+
+.home-job-ribbon:last-child::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -6px;
+  width: 0;
+  height: 0;
+  border-top: 6px solid #9A3412;
+  border-right: 8px solid transparent;
+}
+
+.home-job-ribbon--priority:last-child::after {
+  border-top-color: #173EAD;
+}
+
+.home-job-ribbon--hot:last-child::after {
+  border-top-color: #9F1239;
+}
+
 /* Hàng trên: Logo + Tiêu đề + Nút lưu */
 .card-top-group {
   display: flex;

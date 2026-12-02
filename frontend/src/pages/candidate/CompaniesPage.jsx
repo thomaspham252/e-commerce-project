@@ -407,7 +407,7 @@ export const CompaniesPage = () => {
                 <span className="filter-chip">
                   Từ khóa: {keywordParam}
                   <button onClick={() => updateParams({ keyword: '', page: 0 })} aria-label="Xóa từ khóa">
-                    <X size={12} />
+                    <Icon name="close-x" size={12} />
                   </button>
                 </span>
               )}
@@ -415,7 +415,7 @@ export const CompaniesPage = () => {
                 <span className="filter-chip">
                   {locationParam}
                   <button onClick={() => updateParams({ location: 'all', page: 0 })} aria-label="Xóa địa điểm">
-                    <X size={12} />
+                    <Icon name="close-x" size={12} />
                   </button>
                 </span>
               )}
