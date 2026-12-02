@@ -79,7 +79,7 @@ export const JobsPage = () => {
   const [jobs, setJobs] = useState([]);
   const [pagination, setPagination] = useState({
     page: 0,
-    size: 9,
+    size: 10,
     totalElements: 0,
     totalPages: 1,
   });
@@ -127,7 +127,7 @@ export const JobsPage = () => {
         maxSalary: salaryOpt.max,
         sort: sortParam,
         page: pageParam,
-        size: 9,
+        size: 10,
       });
 
       setJobs(data.content);
@@ -490,8 +490,36 @@ export const JobsPage = () => {
               <div className="jobs-directory-grid">
                 {jobs.map((job) => {
                   const saved = isJobSaved(job.id);
+                  const hasRibbon = job.isPrioritized || job.isHighlighted || job.isTopEmployer;
                   return (
-                    <article key={job.id} className="directory-job-card">
+                    <article
+                      key={job.id}
+                      className={`directory-job-card ${job.isHighlighted ? 'is-highlighted' : ''}`}
+                    >
+                      {hasRibbon && (
+                        <div className="card-top-ribbon-row">
+                          <div className="card-ribbon-group">
+                            {job.isPrioritized && (
+                              <span className="card-ribbon card-ribbon--priority">
+                                <Sparkles size={11} strokeWidth={2} />
+                                <span>Ưu tiên</span>
+                              </span>
+                            )}
+                            {job.isHighlighted && (
+                              <span className="card-ribbon card-ribbon--hot">
+                                <Flame size={11} strokeWidth={2} />
+                                <span>Nổi bật</span>
+                              </span>
+                            )}
+                            {job.isTopEmployer && (
+                              <span className="card-ribbon card-ribbon--top">
+                                <span>TOP HIRING</span>
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      )}
+
                       {/* Top row: Logo + Info + Heart */}
                       <div className="card-header-row">
                         <CompanyLogo
@@ -528,12 +556,6 @@ export const JobsPage = () => {
 
                       {/* Meta Tags */}
                       <div className="card-meta-tags">
-                        {job.isHot && (
-                          <span className="card-badge badge-danger">
-                            <Flame size={12} strokeWidth={1.75} />
-                            <span>Hot</span>
-                          </span>
-                        )}
                         <span className="card-badge badge-neutral">{job.jobType || 'Toàn thời gian'}</span>
                         {job.level && <span className="card-badge badge-neutral">{job.level}</span>}
                       </div>

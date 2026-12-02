@@ -43,7 +43,7 @@ export const FeaturedJobsHome = () => {
   const [totalJobs, setTotalJobs] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [sortOption, setSortOption] = useState('latest');
+  const [activeTab, setActiveTab] = useState('featured');
   const { toggleSaveJob, isJobSaved } = useSavedJobs();
 
   useEffect(() => {
@@ -54,7 +54,8 @@ export const FeaturedJobsHome = () => {
       setError(null);
       try {
         const paged = await jobService.getJobsPaged({
-          sort: sortOption,
+          sort: activeTab === 'featured' ? 'latest' : activeTab,
+          featuredOnly: activeTab === 'featured' ? true : undefined,
           page: 0,
           size: 8,
         });
@@ -73,13 +74,18 @@ export const FeaturedJobsHome = () => {
     return () => {
       active = false;
     };
-  }, [sortOption]);
+  }, [activeTab]);
 
   const handleRetry = () => {
     setLoading(true);
     setError(null);
     jobService
-      .getJobsPaged({ sort: sortOption, page: 0, size: 8 })
+      .getJobsPaged({
+        sort: activeTab === 'featured' ? 'latest' : activeTab,
+        featuredOnly: activeTab === 'featured' ? true : undefined,
+        page: 0,
+        size: 8,
+      })
       .then((paged) => {
         setJobs(paged.content || []);
         setTotalJobs(paged.totalElements || 0);
@@ -92,15 +98,20 @@ export const FeaturedJobsHome = () => {
       });
   };
 
+  const sectionTitle =
+    activeTab === 'featured'
+      ? 'Việc làm IT nổi bật'
+      : activeTab === 'latest'
+        ? 'Việc làm IT mới nhất'
+        : 'Việc làm IT lương cao';
+
   return (
     <section className="featured-jobs-section" id="featured-jobs-section">
       <div className="container">
         {/* Header section: Canh trái, tiêu đề rõ ràng, không badge rườm rà */}
         <div className="jobs-section-header">
           <div className="header-left-col">
-            <h2 className="jobs-section-title">
-              {sortOption === 'latest' ? 'Việc làm IT mới nhất' : 'Việc làm IT lương cao'}
-            </h2>
+            <h2 className="jobs-section-title">{sectionTitle}</h2>
             <p className="jobs-section-subtitle">
               Tổng hợp các vị trí tuyển dụng công nghệ thông tin vừa được mở tuyển từ các doanh nghiệp uy tín
             </p>
@@ -112,18 +123,27 @@ export const FeaturedJobsHome = () => {
               <button
                 type="button"
                 role="tab"
-                aria-selected={sortOption === 'latest'}
-                className={`sort-tab-item ${sortOption === 'latest' ? 'is-active' : ''}`}
-                onClick={() => setSortOption('latest')}
+                aria-selected={activeTab === 'featured'}
+                className={`sort-tab-item ${activeTab === 'featured' ? 'is-active' : ''}`}
+                onClick={() => setActiveTab('featured')}
+              >
+                Nổi bật
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'latest'}
+                className={`sort-tab-item ${activeTab === 'latest' ? 'is-active' : ''}`}
+                onClick={() => setActiveTab('latest')}
               >
                 Mới nhất
               </button>
               <button
                 type="button"
                 role="tab"
-                aria-selected={sortOption === 'salary_desc'}
-                className={`sort-tab-item ${sortOption === 'salary_desc' ? 'is-active' : ''}`}
-                onClick={() => setSortOption('salary_desc')}
+                aria-selected={activeTab === 'salary_desc'}
+                className={`sort-tab-item ${activeTab === 'salary_desc' ? 'is-active' : ''}`}
+                onClick={() => setActiveTab('salary_desc')}
               >
                 Lương cao nhất
               </button>
@@ -182,8 +202,33 @@ export const FeaturedJobsHome = () => {
                 (job.title || '').toLowerCase().includes('remote');
               const workMode = isRemote ? 'Remote' : (job.jobType || 'Onsite');
 
+              const hasRibbon = job.isPrioritized || job.isHighlighted || job.isTopEmployer;
               return (
-                <article key={job.id} className="job-item-card">
+                <article key={job.id} className={`job-item-card ${job.isHighlighted ? 'is-highlighted' : ''}`}>
+                  {hasRibbon && (
+                    <div className="home-job-ribbon-row">
+                      <div className="home-job-ribbon-group">
+                        {job.isPrioritized && (
+                          <span className="home-job-ribbon home-job-ribbon--priority">
+                            <Icon name="ai-sparkle" size={11} />
+                            <span>Ưu tiên</span>
+                          </span>
+                        )}
+                        {job.isHighlighted && (
+                          <span className="home-job-ribbon home-job-ribbon--hot">
+                            <Icon name="hot-job" size={11} />
+                            <span>Nổi bật</span>
+                          </span>
+                        )}
+                        {job.isTopEmployer && (
+                          <span className="home-job-ribbon home-job-ribbon--top">
+                            <span>TOP HIRING</span>
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  )}
+
                   {/* Hàng trên: Logo công ty + Tiêu đề & Công ty + Nút lưu trái tim */}
                   <div className="card-top-group">
                     <CompanyLogo
@@ -230,12 +275,6 @@ export const FeaturedJobsHome = () => {
                     </div>
 
                     <div className="job-meta-pills">
-                      {job.isHot && (
-                        <span className="meta-badge badge-hot">
-                          <Icon name="hot-job" size={12} />
-                          <span>Hot</span>
-                        </span>
-                      )}
                       {job.level && (
                         <span className="meta-badge badge-level">
                           {job.level}

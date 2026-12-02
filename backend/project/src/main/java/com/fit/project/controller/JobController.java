@@ -26,6 +26,7 @@ public class JobController {
             @RequestParam(required = false) String level,
             @RequestParam(required = false) BigDecimal minSalary,
             @RequestParam(required = false) BigDecimal maxSalary,
+            @RequestParam(required = false) Boolean featuredOnly,
             @RequestParam(defaultValue = "latest") String sort,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size
@@ -37,6 +38,7 @@ public class JobController {
                 level,
                 minSalary,
                 maxSalary,
+                featuredOnly,
                 sort,
                 page,
                 size

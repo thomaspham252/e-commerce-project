@@ -43,6 +43,22 @@ public class JobService {
             int page,
             int size
     ) {
+        return getPublicJobs(keyword, location, jobType, level, minSalary, maxSalary, null, sort, page, size);
+    }
+
+    @Transactional(readOnly = true)
+    public PageResponse<JobResponse> getPublicJobs(
+            String keyword,
+            String location,
+            String jobType,
+            String level,
+            BigDecimal minSalary,
+            BigDecimal maxSalary,
+            Boolean featuredOnly,
+            String sort,
+            int page,
+            int size
+    ) {
         Sort sortOrder = switch (sort != null ? sort : "latest") {
             case "salary_desc" -> Sort.by(Sort.Direction.DESC, "salaryMax").and(Sort.by(Sort.Direction.DESC, "createdAt"));
             case "salary_asc" -> Sort.by(Sort.Direction.ASC, "salaryMin").and(Sort.by(Sort.Direction.DESC, "createdAt"));
@@ -66,6 +82,7 @@ public class JobService {
                 lvl,
                 minSalary,
                 maxSalary,
+                featuredOnly,
                 JobStatus.OPEN,
                 activeStatus,
                 now,

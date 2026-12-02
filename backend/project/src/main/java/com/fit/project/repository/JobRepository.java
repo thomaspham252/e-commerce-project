@@ -38,12 +38,33 @@ public interface JobRepository extends JpaRepository<Job, Integer> {
               and (:level is null or lower(j.level) = lower(:level))
               and (:minSalary is null or j.salaryMax is null or j.salaryMax >= :minSalary)
               and (:maxSalary is null or j.salaryMin is null or j.salaryMin <= :maxSalary)
+              and (:featuredOnly is null or :featuredOnly = false or exists (
+                  select s from Subscription s
+                  where s.employer.id = j.company.owner.id
+                    and s.status = :activeStatus
+                    and s.startAt <= :now and s.endAt > :now
+                    and s.packageEntity.isTopEmployer = true
+              ))
             order by (case when j.isPrioritized = true and exists (
                 select s from Subscription s
                 where s.employer.id = j.company.owner.id
                   and s.status = :activeStatus
                   and s.startAt <= :now and s.endAt > :now
                   and s.packageEntity.canPrioritizeJobs = true
+            ) then 1 else 0 end) desc,
+            (case when j.isHighlighted = true and exists (
+                select s from Subscription s
+                where s.employer.id = j.company.owner.id
+                  and s.status = :activeStatus
+                  and s.startAt <= :now and s.endAt > :now
+                  and s.packageEntity.canHighlightJobs = true
+            ) then 1 else 0 end) desc,
+            (case when exists (
+                select s from Subscription s
+                where s.employer.id = j.company.owner.id
+                  and s.status = :activeStatus
+                  and s.startAt <= :now and s.endAt > :now
+                  and s.packageEntity.isTopEmployer = true
             ) then 1 else 0 end) desc
             """)
     Page<Job> searchPublicJobs(
@@ -53,6 +74,7 @@ public interface JobRepository extends JpaRepository<Job, Integer> {
             @Param("level") String level,
             @Param("minSalary") BigDecimal minSalary,
             @Param("maxSalary") BigDecimal maxSalary,
+            @Param("featuredOnly") Boolean featuredOnly,
             @Param("status") JobStatus status,
             @Param("activeStatus") com.fit.project.enums.SubscriptionStatus activeStatus,
             @Param("now") LocalDateTime now,
@@ -67,10 +89,26 @@ public interface JobRepository extends JpaRepository<Job, Integer> {
             BigDecimal minSalary,
             BigDecimal maxSalary,
             JobStatus status,
+            com.fit.project.enums.SubscriptionStatus activeStatus,
+            LocalDateTime now,
             Pageable pageable
     ) {
         return searchPublicJobs(keywordPattern, locationPattern, jobType, level, minSalary, maxSalary,
-                status, com.fit.project.enums.SubscriptionStatus.ACTIVE, LocalDateTime.now(), pageable);
+                null, status, activeStatus, now, pageable);
+    }
+
+    default Page<Job> searchPublicJobs(
+            String keywordPattern,
+            String locationPattern,
+            String jobType,
+            String level,
+            BigDecimal minSalary,
+            BigDecimal maxSalary,
+            JobStatus status,
+            Pageable pageable
+    ) {
+        return searchPublicJobs(keywordPattern, locationPattern, jobType, level, minSalary, maxSalary,
+                null, status, com.fit.project.enums.SubscriptionStatus.ACTIVE, LocalDateTime.now(), pageable);
     }
 
     @EntityGraph(attributePaths = "company")
