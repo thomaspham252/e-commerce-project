@@ -1,0 +1,963 @@
+/* ==========================================================================
+   Companies Directory Page (Trang Danh bạ Doanh nghiệp)
+   Chuẩn phong cách đồng bộ hoàn toàn với JobsPage (Việc làm)
+   Tone màu chủ đạo: Emerald Green (#10B981, #064E3B, #ECFDF5)
+   ========================================================================== */
+
+.companies-page-wrapper {
+  background-color: #F8FAFC;
+  min-height: 100vh;
+  padding-bottom: 64px;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.companies-page-wrapper *,
+.companies-page-wrapper *::before,
+.companies-page-wrapper *::after {
+  box-sizing: border-box;
+}
+
+.companies-page-wrapper svg {
+  flex-shrink: 0 !important;
+}
+
+/* 1. Header Hero Banner & Search (Design Tokens Refactored) */
+.companies-hero-banner {
+  background-color: var(--color-dark-bg, #0E1726);
+  padding: 38px 0 46px;
+  color: #FFFFFF;
+  position: relative;
+  border-bottom: 1px solid #1E293B;
+  overflow: hidden;
+}
+
+.companies-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--color-dark-sub, #AAB4C5);
+  margin-bottom: 20px;
+}
+
+.companies-breadcrumb a {
+  color: var(--color-dark-sub, #AAB4C5);
+  transition: color 0.15s ease;
+  text-decoration: none;
+}
+
+.companies-breadcrumb a:hover {
+  color: #FFFFFF;
+}
+
+.companies-breadcrumb .breadcrumb-separator {
+  color: #475569;
+  opacity: 0.8;
+}
+
+.companies-breadcrumb .breadcrumb-current {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.companies-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+}
+
+.companies-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #E2E5EA;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: var(--radius-btn, 6px);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.companies-hero-title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #FFFFFF;
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+
+.companies-hero-subtitle {
+  font-size: 15px;
+  color: var(--color-dark-sub, #AAB4C5);
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+/* Search Bar trên Banner */
+.companies-search-bar {
+  display: flex;
+  align-items: center;
+  background-color: #FFFFFF;
+  padding: 5px;
+  border-radius: var(--radius-btn, 6px);
+  border: 1px solid var(--color-border, #E2E5EA);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+  gap: 8px;
+  max-width: 860px;
+  width: 100%;
+}
+
+.companies-search-bar .search-input-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  min-width: 0;
+}
+
+.companies-search-bar .keyword-group {
+  flex: 1.8;
+}
+
+.companies-search-bar .location-group {
+  flex: 1.2;
+}
+
+.companies-search-bar .search-icon {
+  color: #64748B;
+  flex-shrink: 0;
+}
+
+.companies-search-bar .search-input-group input,
+.companies-search-bar .search-input-group select {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 14.5px;
+  color: #17202E;
+  font-weight: 500;
+  background: transparent;
+}
+
+.companies-search-bar .search-input-group select option {
+  background-color: #FFFFFF;
+  color: #17202E;
+}
+
+.companies-search-bar .search-input-group input::placeholder {
+  color: #8492A6;
+  font-weight: 400;
+}
+
+.companies-search-bar .search-bar-divider {
+  width: 1px;
+  height: 28px;
+  background-color: #E2E5EA;
+  flex-shrink: 0;
+}
+
+.companies-search-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--color-primary, #1F4FD8);
+  color: #FFFFFF;
+  padding: 12px 24px;
+  font-size: 14.5px;
+  font-weight: 600;
+  border-radius: var(--radius-btn, 6px);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.companies-search-btn:hover {
+  background-color: var(--color-primary-hover, #173EAD);
+}
+
+/* 2. Main Layout (Bố cục 2 Cột chuẩn như JobsPage) */
+.companies-main-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 32px;
+  margin-top: 36px;
+  align-items: start;
+  max-width: var(--max-width-container, 1400px);
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+/* Mobile trigger bar (ẩn trên desktop) */
+.mobile-filter-trigger-bar {
+  display: none;
+}
+
+/* CỘT TRÁI: Sidebar Bộ lọc */
+.companies-sidebar-filter {
+  background-color: #FFFFFF;
+  border-radius: 16px;
+  border: 1px solid #E2E8F0;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 90px;
+  min-width: 0;
+}
+
+.sidebar-filter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #F1F5F9;
+  margin-bottom: 20px;
+}
+
+.filter-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-header-icon {
+  color: var(--color-primary, #10B981);
+}
+
+.sidebar-filter-header h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #0F172A;
+  margin: 0;
+}
+
+.clear-all-filter-btn {
+  font-size: 13px;
+  font-weight: 600;
+  color: #EF4444;
+  background: #FEF2F2;
+  border: none;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.clear-all-filter-btn:hover {
+  background: #FEE2E2;
+}
+
+.mobile-close-filter-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.mobile-filter-apply-box {
+  display: none;
+}
+
+/* Từng khối lọc */
+.filter-section {
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.filter-section:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.filter-group-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 12px;
+}
+
+.filter-group-title svg {
+  color: var(--color-primary, #10B981);
+}
+
+.filter-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.filter-option-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #475569;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.15s ease;
+}
+
+.filter-option-item:hover {
+  color: #0F172A;
+}
+
+.filter-option-item input[type="radio"] {
+  display: none;
+}
+
+.custom-radio {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #CBD5E1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.filter-option-item input[type="radio"]:checked + .custom-radio {
+  border-color: var(--color-primary, #10B981);
+  background-color: var(--color-primary, #10B981);
+  box-shadow: inset 0 0 0 3px #FFFFFF;
+}
+
+.filter-option-item input[type="radio"]:checked ~ .option-label {
+  color: #047857;
+  font-weight: 600;
+}
+
+/* CỘT PHẢI: Content Area */
+.companies-content-area {
+  min-width: 0;
+  width: 100%;
+}
+
+/* Thanh điều khiển trên danh sách kết quả */
+.companies-control-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 14px 20px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-width: 0;
+}
+
+.results-count-text {
+  font-size: 15px;
+  color: #475569;
+}
+
+.count-number {
+  color: var(--color-primary-hover, #059669);
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.sort-selector-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sort-label {
+  font-size: 13.5px;
+  color: #64748B;
+  font-weight: 600;
+}
+
+.sort-select {
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 14px;
+  color: #1E293B;
+  font-weight: 500;
+  background-color: #FFFFFF;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.sort-select:focus {
+  border-color: var(--color-primary, #10B981);
+}
+
+/* Active Filter Chips */
+.active-filters-chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  padding: 10px 14px;
+  background-color: #F1F5F9;
+  border-radius: 10px;
+  min-width: 0;
+}
+
+.active-filter-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748B;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #FFFFFF;
+  color: #0F172A;
+  border: 1px solid #E2E8F0;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.filter-chip button {
+  color: #94A3B8;
+  display: flex;
+  align-items: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.15s;
+}
+
+.filter-chip button:hover {
+  color: #EF4444;
+}
+
+.clear-all-chips-btn {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #EF4444;
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-left: 4px;
+}
+
+.clear-all-chips-btn:hover {
+  text-decoration: underline;
+}
+
+/* Lưới thẻ doanh nghiệp (2 cột chuẩn, minmax 0 tránh tràn màn hình) */
+.companies-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 32px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Card Item */
+.company-card-item {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.company-card-item:hover {
+  border-color: #A7F3D0;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -6px rgba(16, 185, 129, 0.12);
+}
+
+.company-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 14px;
+  min-width: 0;
+}
+
+.company-card-logo-wrap {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  border: 1px solid #F1F5F9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.company-card-meta-top {
+  flex: 1;
+  min-width: 0;
+}
+
+.company-card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.company-card-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0F172A;
+  text-decoration: none;
+  line-height: 1.35;
+  transition: color 0.15s ease;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.company-card-name:hover {
+  color: var(--color-primary, #10B981);
+}
+
+.company-verified-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #ECFDF5;
+  color: #059669;
+  border: 1px solid #A7F3D0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.company-card-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  min-width: 0;
+}
+
+.company-stars-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #FEF3C7;
+  color: #B45309;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.78rem;
+  flex-shrink: 0;
+}
+
+.company-review-text {
+  color: #64748B;
+  white-space: nowrap;
+}
+
+.company-recommend-text {
+  color: #059669;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.company-no-reviews-text {
+  font-size: 0.825rem;
+  color: #94A3B8;
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* Info List */
+.company-card-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed #F1F5F9;
+  min-width: 0;
+}
+
+.company-info-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: #475569;
+  min-width: 0;
+}
+
+.company-info-row .info-icon {
+  color: #94A3B8;
+  flex-shrink: 0;
+}
+
+.company-info-row span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+/* Description */
+.company-card-description {
+  font-size: 0.85rem;
+  color: #64748B;
+  line-height: 1.5;
+  margin-bottom: 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+  word-break: break-word;
+}
+
+/* Footer card */
+.company-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #F1F5F9;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.company-open-jobs-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #F0FDF4;
+  color: #166534;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid #DCFCE7;
+  white-space: nowrap;
+}
+
+.company-open-jobs-badge strong {
+  font-weight: 700;
+  color: #15803D;
+}
+
+.btn-company-detail {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-primary, #10B981);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-decoration: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background-color: #ECFDF5;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn-company-detail:hover {
+  background-color: var(--color-primary, #10B981);
+  color: #FFFFFF;
+}
+
+/* Loading & Empty States */
+.companies-loading-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  background-color: #FFFFFF;
+  border-radius: 16px;
+  border: 1px solid #E2E8F0;
+  gap: 16px;
+  color: #64748B;
+  font-size: 15px;
+}
+
+.companies-spinner {
+  animation: companiesPageSpin 1s linear infinite;
+  color: var(--color-primary, #10B981);
+}
+
+@keyframes companiesPageSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.companies-empty-state {
+  text-align: center;
+  padding: 64px 20px;
+  background-color: #FFFFFF;
+  border: 1px dashed #CBD5E1;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.companies-empty-state .empty-icon-wrap {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: #FEF2F2;
+  color: #EF4444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.companies-empty-state h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0F172A;
+  margin: 0;
+}
+
+.companies-empty-state p {
+  font-size: 14px;
+  color: #64748B;
+  max-width: 440px;
+  margin-bottom: 8px;
+}
+
+/* 3. Phân trang chuyên nghiệp (Pagination) */
+.companies-pagination-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 40px;
+}
+
+.pagination-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  background-color: #F8FAFC;
+  border-color: #94A3B8;
+  color: #0F172A;
+}
+
+.pagination-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pagination-numbers {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.page-number-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.page-number-btn:hover:not(.is-active) {
+  background-color: #F8FAFC;
+  border-color: #94A3B8;
+}
+
+.page-number-btn.is-active {
+  background-color: var(--color-primary, #10B981);
+  border-color: var(--color-primary, #10B981);
+  color: #FFFFFF;
+  box-shadow: 0 4px 10px rgba(16, 185, 129, 0.35);
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .companies-main-layout {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 900px) {
+  .companies-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .companies-hero-banner {
+    padding: 24px 0 32px;
+  }
+
+  .companies-hero-title {
+    font-size: 24px;
+  }
+
+  .companies-search-bar {
+    flex-direction: column;
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .companies-search-bar .search-input-group {
+    width: 100%;
+    padding: 4px 6px;
+  }
+
+  .companies-search-bar .search-bar-divider {
+    display: none;
+  }
+
+  .companies-search-btn {
+    width: 100%;
+  }
+
+  .companies-main-layout {
+    grid-template-columns: 1fr;
+    margin-top: 20px;
+  }
+
+  /* Mobile trigger bar */
+  .mobile-filter-trigger-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .mobile-filter-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0F172A;
+    cursor: pointer;
+  }
+
+  .mobile-results-count {
+    font-size: 14px;
+    color: #64748B;
+  }
+
+  /* Sidebar Mobile Drawer */
+  .companies-sidebar-filter {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 85%;
+    max-width: 340px;
+    height: 100vh;
+    z-index: 1000;
+    overflow-y: auto;
+    border-radius: 0;
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .companies-sidebar-filter.is-open {
+    transform: translateX(0);
+  }
+
+  .mobile-close-filter-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748B;
+  }
+
+  .mobile-filter-apply-box {
+    display: block;
+    margin-top: auto;
+    padding-top: 20px;
+  }
+
+  .mobile-apply-btn {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .mobile-filter-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+  }
+}

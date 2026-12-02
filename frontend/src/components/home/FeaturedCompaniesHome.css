@@ -1,0 +1,334 @@
+/**
+ * Top Employers Styles (Phong cách Nhà tuyển dụng hàng đầu ITviec)
+ * Bố cục 3 cột, card viền 1px, dải ruy băng TOP HIRING chéo góc,
+ * họa tiết sóng tròn chìm, khung logo vuông nổi, chip công nghệ bo tròn,
+ * chân card hiển thị địa điểm và số việc làm đang tuyển kèm chấm xanh pulse.
+ */
+
+.top-employers-section {
+  padding: var(--space-48) 0;
+  background-color: var(--color-page-bg);
+}
+
+/* Tiêu đề căn giữa theo mẫu thiết kế */
+.top-employers-header {
+  text-align: center;
+  margin-bottom: var(--space-32);
+}
+
+.top-employers-title {
+  font-size: 24px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-main);
+  letter-spacing: -0.3px;
+  margin: 0;
+}
+
+/* Lưới 4 cột x 3 hàng (tối đa 12 ô trên desktop) */
+.top-employers-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-24);
+}
+
+/* Thẻ Nhà tuyển dụng */
+.top-employer-card {
+  background-color: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-24) var(--space-20) var(--space-12) var(--space-20);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.top-employer-card:hover {
+  border-color: var(--color-border-hover);
+  box-shadow: 0 8px 24px rgba(14, 23, 38, 0.08);
+  transform: translateY(-2px);
+}
+
+/* Dải ruy băng TOP HIRING chéo góc trên bên phải */
+.top-hiring-ribbon {
+  position: absolute;
+  top: 16px;
+  right: -30px;
+  width: 116px;
+  background: linear-gradient(135deg, #FF7C26 0%, #EA580C 100%);
+  color: #FFFFFF;
+  text-align: center;
+  font-size: 10px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.4px;
+  padding: 3.5px 0;
+  transform: rotate(45deg);
+  box-shadow: 0 2px 6px rgba(234, 88, 12, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  z-index: 5;
+  user-select: none;
+}
+
+.ribbon-text {
+  line-height: 1;
+}
+
+.ribbon-crown {
+  color: #FFE600;
+  flex-shrink: 0;
+}
+
+/* Họa tiết sóng tròn chìm */
+.card-ripple-pattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 140px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.85;
+}
+
+/* Khung logo nổi bật */
+.employer-logo-wrapper {
+  position: relative;
+  z-index: 2;
+  width: 78px;
+  height: 78px;
+  border-radius: var(--radius-card);
+  background-color: #FFFFFF;
+  border: 1px solid #F0F2F5;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-16);
+  margin-top: var(--space-4);
+  padding: 4px;
+}
+
+.employer-logo-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.employer-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Tên công ty căn giữa */
+.employer-name-wrapper {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-12);
+  z-index: 2;
+}
+
+.employer-name-link {
+  display: block;
+  text-align: center;
+  max-width: 100%;
+}
+
+.employer-name {
+  font-size: 15.5px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-main);
+  line-height: 1.35;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.15s ease;
+}
+
+.employer-name-link:hover .employer-name {
+  color: var(--color-primary);
+}
+
+/* Dãy Tech Chips căn giữa dạng viên thuốc */
+.employer-tech-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-6);
+  min-height: 56px;
+  margin-bottom: var(--space-16);
+  align-content: flex-start;
+  z-index: 2;
+  width: 100%;
+}
+
+.tech-chip-pill {
+  font-size: 11.5px;
+  font-weight: var(--font-weight-medium);
+  color: #4B5563;
+  background-color: #F3F4F6;
+  border: 1px solid #E5E7EB;
+  border-radius: var(--radius-round);
+  padding: 3px 9px;
+  line-height: 1.3;
+  transition: background-color 0.12s ease;
+}
+
+.tech-chip-pill:hover {
+  background-color: #E5E7EB;
+  color: var(--color-text-main);
+}
+
+/* Chân card */
+.employer-card-footer {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-12);
+  border-top: 1px solid #F0F2F5;
+  margin-top: auto;
+  z-index: 2;
+}
+
+.employer-city {
+  font-size: 13px;
+  color: var(--color-text-sub);
+  font-weight: var(--font-weight-regular);
+}
+
+.employer-action-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-text-main);
+  transition: color 0.15s ease;
+}
+
+.employer-action-link:hover {
+  color: var(--color-primary);
+}
+
+.employer-action-link:hover .arrow-icon {
+  transform: translateX(2px);
+  color: var(--color-primary);
+}
+
+/* Badge số lượng việc làm kèm chấm xanh live */
+.footer-job-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  font-size: 13px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-main);
+}
+
+.live-pulse-dot {
+  width: 7.5px;
+  height: 7.5px;
+  border-radius: var(--radius-round);
+  background-color: #10B981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+  display: inline-block;
+}
+
+.job-count-text {
+  font-variant-numeric: tabular-nums;
+}
+
+.footer-view-company {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-size: 13px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-main);
+}
+
+.arrow-icon {
+  color: #9CA3AF;
+  transition: transform 0.15s ease;
+}
+
+/* Thanh xem tất cả công ty bên dưới */
+.top-employers-bottom-bar {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-28);
+}
+
+.view-all-companies-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  height: 38px;
+  padding: 0 var(--space-20);
+  background-color: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-btn);
+  font-size: 13.5px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-main);
+  transition: all 0.15s ease;
+}
+
+.view-all-companies-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background-color: var(--color-primary-light);
+}
+
+/* Loading & Empty State */
+.top-employers-loading,
+.top-employers-empty {
+  background-color: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-40) var(--space-20);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-12);
+  color: var(--color-text-sub);
+}
+
+.top-employers-explore-btn {
+  height: 36px;
+  padding: 0 var(--space-16);
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  border-radius: var(--radius-btn);
+  font-size: 13.5px;
+  font-weight: var(--font-weight-semibold);
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ==========================================================================
+   Responsive Top Employers
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .top-employers-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .top-employers-grid {
+    grid-template-columns: 1fr;
+  }
+}

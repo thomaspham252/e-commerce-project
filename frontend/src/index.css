@@ -1,0 +1,186 @@
+@import './tokens.css';
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family-base);
+  background-color: var(--color-page-bg);
+  color: var(--color-text-main);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  font-weight: var(--font-weight-regular);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-base);
+  color: var(--color-text-main);
+  letter-spacing: -0.015em;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.15s ease;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: var(--font-family-base);
+  transition: all 0.15s ease;
+}
+
+/* ==========================================================================
+   Global Button System (Quy chuẩn hệ thống nút JobViet)
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-family-base);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.btn:disabled,
+.btn[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Kích thước nút */
+.btn,
+.btn-md {
+  height: 40px;
+  padding: 0 16px;
+}
+
+.btn-sm {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+  border-radius: 6px;
+}
+
+.btn-lg {
+  height: 44px;
+  padding: 0 20px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Biến thể nút: Chính (Primary) - nền xanh #1F4FD8, chữ trắng */
+.btn-primary {
+  background-color: var(--color-primary, #1F4FD8);
+  color: #FFFFFF;
+  border-color: var(--color-primary, #1F4FD8);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--color-primary-hover, #173EAD);
+  border-color: var(--color-primary-hover, #173EAD);
+  color: #FFFFFF;
+}
+
+/* Biến thể nút: Phụ / Đường viền (Outline / Secondary) - viền 1px, cao 32px khi dùng trong bảng */
+.btn-outline,
+.btn-secondary {
+  background-color: #FFFFFF;
+  color: var(--color-text-main, #17202E);
+  border-color: var(--color-border, #E2E5EA);
+}
+
+.btn-outline:hover:not(:disabled),
+.btn-secondary:hover:not(:disabled) {
+  background-color: #F8FAFC;
+  border-color: var(--color-border-hover, #CBD5E1);
+  color: var(--color-primary, #1F4FD8);
+}
+
+/* Biến thể nút: Nguy hiểm / Xóa (Danger) - chữ và viền đỏ #B42318 */
+.btn-danger,
+.btn-outline-danger {
+  background-color: #FFFFFF;
+  color: #B42318;
+  border-color: #B42318;
+}
+
+.btn-danger:hover:not(:disabled),
+.btn-outline-danger:hover:not(:disabled) {
+  background-color: #FEF3F2;
+  color: #912018;
+  border-color: #912018;
+}
+
+/* Biến thể nút: Ghost (Không viền) */
+.btn-ghost {
+  background-color: transparent;
+  color: var(--color-text-sub, #556070);
+  border-color: transparent;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background-color: #F1F5F9;
+  color: var(--color-text-main, #17202E);
+}
+
+input, select, textarea {
+  font-family: var(--font-family-base);
+  font-size: inherit;
+  color: var(--color-text-main);
+}
+
+code, kbd, samp, pre, .font-mono, .code-font {
+  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-20);
+}
+
+/* Skeleton Loading utility */
+.skeleton-line {
+  background: linear-gradient(90deg, #E2E5EA 25%, #F0F2F5 50%, #E2E5EA 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

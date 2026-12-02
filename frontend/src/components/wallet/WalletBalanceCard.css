@@ -1,0 +1,248 @@
+/* Khối số dư khả dụng - Nền phẳng xanh lá đậm (#0B4F37), không gradient, không bóng đổ */
+.wallet-balance-card {
+  background-color: #0B4F37;
+  border-radius: 10px;
+  padding: 24px;
+  color: #FFFFFF;
+  box-shadow: none;
+  border: none;
+  font-family: inherit;
+}
+
+/* Phần trên: Thông tin số dư và nút hành động */
+.wallet-balance-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.wallet-balance-card__main-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.wallet-balance-card__label {
+  font-size: 13px;
+  font-weight: 400;
+  color: #A7D7C5;
+  margin-bottom: 4px;
+}
+
+.wallet-balance-card__amount-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.wallet-balance-card__number {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.wallet-balance-card__unit {
+  font-size: 15px;
+  font-weight: 500;
+  color: #A7D7C5;
+}
+
+.wallet-balance-card__explanation {
+  margin: 6px 0 0 0;
+  font-size: 13px;
+  font-weight: 400;
+  color: #D1FAE5;
+  line-height: 1.45;
+}
+
+/* Cột nút bên phải */
+.wallet-balance-card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 170px;
+  flex-shrink: 0;
+}
+
+/* Nút chính: Nền trắng, chữ xanh đậm */
+.wallet-btn-primary {
+  width: 100%;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #FFFFFF;
+  color: #0B4F37;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.wallet-btn-primary:hover {
+  background-color: #F0FDF4;
+}
+
+.wallet-btn-primary:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+/* Nút phụ: Viền mảnh màu trắng, chiều rộng bằng nút chính */
+.wallet-btn-secondary {
+  width: 100%;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.wallet-btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: #FFFFFF;
+}
+
+.wallet-btn-secondary:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+/* Thanh tỉ lệ ngang 6px */
+.wallet-balance-card__progress-wrap {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wallet-balance-card__progress-bar {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background-color: rgba(255, 255, 255, 0.15);
+  display: flex;
+  overflow: hidden;
+}
+
+.wallet-progress-segment {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.wallet-progress-segment--consumed {
+  background-color: #F5B942;
+}
+
+.wallet-progress-segment--remaining {
+  background-color: #E8F5EE;
+}
+
+.wallet-balance-card__progress-caption {
+  font-size: 12px;
+  color: #A7D7C5;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+/* Dải số liệu phía dưới: 3 cột ngang ngăn cách bằng đường kẻ dọc mảnh */
+.wallet-balance-card__footer {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+}
+
+.wallet-stat-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0 16px;
+}
+
+.wallet-stat-col:first-child {
+  padding-left: 0;
+}
+
+.wallet-stat-col:not(:last-child) {
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.wallet-stat-label {
+  font-size: 12px;
+  color: #A7D7C5;
+  font-weight: 400;
+}
+
+.wallet-stat-value {
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.text-deposit {
+  color: #8FE3BA;
+}
+
+.text-consumed {
+  color: #FFB4A8;
+}
+
+.text-last-date {
+  color: #FFFFFF;
+}
+
+/* Responsive trên điện thoại */
+@media (max-width: 640px) {
+  .wallet-balance-card {
+    padding: 18px 16px;
+  }
+
+  .wallet-balance-card__top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .wallet-balance-card__number {
+    font-size: 38px;
+  }
+
+  .wallet-balance-card__actions {
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .wallet-btn-primary,
+  .wallet-btn-secondary {
+    width: 100%;
+  }
+
+  .wallet-balance-card__footer {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .wallet-stat-col {
+    padding: 0;
+    border-right: none !important;
+  }
+}

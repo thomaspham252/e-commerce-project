@@ -1,0 +1,145 @@
+/* ================================================
+   Token Packages Grid - Đồng bộ với EmployerPricingPage
+   ================================================ */
+
+.token-packages-grid-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Header giống EmployerPricingPage */
+.token-packages-grid-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.token-pkg-badge-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+  color: #047857;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  border: 1px solid #a7f3d0;
+}
+
+.token-packages-grid-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 16px 0;
+  line-height: 1.2;
+}
+
+.token-packages-grid-subtitle {
+  font-size: 16px;
+  color: #6b7280;
+  margin: 0;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+
+/* Grid layout - 4 cột cố định trong một hàng */
+.token-packages-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+/* Policy Section giống EmployerPricingPage */
+.token-pkg-policy-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+  padding-top: 48px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.policy-box {
+  display: flex;
+  gap: 16px;
+  padding: 24px;
+  background: #f9fafb;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+.policy-box-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.policy-box-icon.text-green {
+  color: #047857;
+}
+
+.policy-box-icon.text-blue {
+  color: #2563eb;
+}
+
+.policy-box h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0 0 8px 0;
+}
+
+.policy-box p {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Responsive - Giữ 4 cột trên tablet, xuống 2 cột trên mobile */
+@media (max-width: 1200px) {
+  .token-packages-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .token-packages-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .token-packages-grid-title {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .token-packages-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .token-packages-grid-title {
+    font-size: 24px;
+  }
+
+  .token-packages-grid-subtitle {
+    font-size: 14px;
+  }
+
+  .token-pkg-policy-section {
+    grid-template-columns: 1fr;
+  }
+
+  .policy-box {
+    flex-direction: column;
+    gap: 12px;
+  }
+}

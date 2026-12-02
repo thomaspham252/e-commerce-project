@@ -1,0 +1,760 @@
+/**
+ * Hero Section Styles (Design Tokens Refactored)
+ * Quy chuẩn: Nền tối phẳng #0E1726, không gradient, không glow,
+ * thanh tìm kiếm là điểm nhấn chính, từ khóa là công nghệ IT,
+ * số liệu đọc rõ ràng, loại bỏ toàn bộ badge đè và khẩu hiệu sáo rỗng.
+ */
+
+.hero-section-wrapper {
+  width: 100%;
+}
+
+/* 1. Hero IT Banner (Nền phẳng #0E1726) */
+.hero-it-banner {
+  background-color: var(--color-dark-bg);
+  padding: var(--space-48) 0 var(--space-56) 0;
+  position: relative;
+}
+
+.hero-banner-container {
+  width: 100%;
+}
+
+.hero-grid-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: var(--space-40);
+  align-items: center;
+}
+
+/* Cột trái */
+.hero-col-left {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Tiêu đề chính: 40-44px, chữ trắng phẳng, canh trái, không tô 2 màu */
+.hero-it-banner .hero-title,
+.hero-home-title {
+  font-size: var(--font-size-h1, 42px) !important;
+  line-height: var(--line-height-h1, 1.25) !important;
+  font-weight: var(--font-weight-bold, 700) !important;
+  color: #FFFFFF !important;
+  letter-spacing: -0.5px;
+  margin-bottom: var(--space-16, 16px);
+  text-align: left;
+}
+
+/* Phụ đề: Màu #AAB4C5 trên nền tối */
+.hero-it-banner .hero-subtitle {
+  font-size: 15.5px !important;
+  line-height: 1.6 !important;
+  color: var(--color-dark-sub, #AAB4C5) !important;
+  margin-bottom: var(--space-28, 28px);
+  max-width: 580px;
+}
+
+/* Thanh tìm kiếm: Điểm nhấn chính (Nền trắng #FFFFFF, bo góc 6px, viền 1px) */
+.hero-search-bar {
+  display: flex;
+  align-items: center;
+  background-color: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-btn);
+  padding: 5px;
+  margin-bottom: var(--space-20);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  padding: 0 var(--space-12);
+  height: 44px;
+}
+
+.search-field-icon {
+  color: var(--color-text-sub);
+  flex-shrink: 0;
+}
+
+.search-keyword {
+  flex: 1;
+}
+
+.search-keyword input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 14.5px;
+  color: var(--color-text-main);
+  background: transparent;
+}
+
+.search-keyword input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.search-field-separator {
+  width: 1px;
+  height: 24px;
+  background-color: var(--color-border);
+  flex-shrink: 0;
+}
+
+.search-location {
+  width: 180px;
+  flex-shrink: 0;
+}
+
+.search-location select {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  color: var(--color-text-main);
+  cursor: pointer;
+}
+
+.search-location select option {
+  background-color: #FFFFFF;
+  color: #17202E;
+}
+
+/* Nút tìm kiếm: Xanh #1F4FD8, hover #173EAD */
+.hero-search-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  height: 44px;
+  padding: 0 var(--space-20);
+  background-color: var(--color-primary);
+  color: var(--color-text-white);
+  border-radius: var(--radius-btn);
+  font-size: 14.5px;
+  font-weight: var(--font-weight-semibold);
+  flex-shrink: 0;
+  transition: background-color 0.15s ease;
+}
+
+.hero-search-btn:hover {
+  background-color: var(--color-primary-hover);
+}
+
+/* Dãy từ khóa công nghệ IT */
+.hero-tech-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  margin-bottom: var(--space-28);
+  flex-wrap: wrap;
+}
+
+.tech-row-label {
+  font-size: 13px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-dark-sub);
+}
+
+.tech-tags-list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.tech-tag-btn {
+  font-size: 12.5px;
+  font-weight: var(--font-weight-medium, 500);
+  padding: 3px 10px;
+  border-radius: var(--radius-sm, 4px);
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #E2E5EA !important;
+  transition: all 0.15s ease;
+}
+
+.tech-tag-btn:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.32);
+  color: #FFFFFF !important;
+}
+
+/* Hàng số liệu thực tế trên nền tối */
+.hero-stats-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-20, 20px);
+  padding-top: var(--space-16, 16px);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.hero-stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.hero-stat-item .hero-stat-value,
+.hero-stat-value {
+  font-size: 22px !important;
+  font-weight: var(--font-weight-bold, 700) !important;
+  color: #FFFFFF !important;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.hero-stat-item .hero-stat-label,
+.hero-stat-label {
+  font-size: 13px !important;
+  font-weight: var(--font-weight-normal, 400) !important;
+  color: var(--color-dark-sub, #AAB4C5) !important;
+  line-height: 1.4;
+}
+
+.hero-stat-sep {
+  width: 1px;
+  height: 28px;
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Cột phải: Khung ảnh trực quan phẳng, không có thẻ nổi */
+.hero-col-right {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hero-media-frame {
+  width: 100%;
+  max-width: 440px;
+  height: 310px;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: #1A2438;
+}
+
+.hero-media-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==========================================================================
+   2. Section: Danh mục IT phổ biến & Hồ sơ chuẩn tuyển dụng IT
+   Bố cục 2 cột ngang: lg:grid-cols-12 gap-6 items-stretch trên nền xám nhạt #f3f5f9
+   ========================================================================== */
+.hero-docked-section {
+  padding: 40px 0 48px;
+  background-color: #f3f5f9;
+  width: 100%;
+}
+
+.hero-docked-container {
+  width: 100%;
+}
+
+.hero-docked-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* 1. Cột bên trái (lg:col-span-4) — Card "Danh mục IT phổ biến" */
+.docked-categories-card {
+  grid-column: span 4 / span 4;
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  padding: 24px;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.docked-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 16px;
+  margin-bottom: 12px;
+}
+
+.docked-card-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.docked-view-all-link {
+  font-size: 12px;
+  font-weight: 600;
+  color: #2563eb;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.docked-view-all-link:hover {
+  color: #1d4ed8;
+}
+
+.docked-categories-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.docked-category-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.docked-category-item:hover {
+  background-color: rgba(239, 246, 255, 0.6);
+}
+
+.cat-item-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cat-icon-box {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  border: 1px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #475569;
+  transition: all 0.15s ease;
+}
+
+.docked-category-item:hover .cat-icon-box {
+  background-color: #ffffff;
+  color: #2563eb;
+  border-color: #dbeafe;
+}
+
+.cat-item-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #334155;
+  transition: color 0.15s ease;
+}
+
+.docked-category-item:hover .cat-item-name {
+  color: #2563eb;
+}
+
+.cat-item-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cat-item-count {
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+.cat-arrow {
+  color: #94a3b8;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.docked-category-item:hover .cat-arrow {
+  color: #2563eb;
+  transform: translateX(2px);
+}
+
+/* 2. Cột bên phải (lg:col-span-8) — Card "Khởi đầu sự nghiệp với hồ sơ chuẩn tuyển dụng IT" */
+.docked-career-card {
+  grid-column: span 8 / span 8;
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  padding: 32px 36px;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.docked-career-layout {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  width: 100%;
+}
+
+.career-card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.career-card-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.35;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 640px) {
+  .career-card-title {
+    font-size: 26px;
+  }
+}
+
+.career-card-desc {
+  font-size: 14.5px;
+  color: #64748b;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.career-perks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.career-perk-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.perk-icon {
+  width: 20px;
+  height: 20px;
+  color: #10b981;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.career-cta-row {
+  padding-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.career-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border-radius: 12px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  transition: all 0.15s ease;
+  border: none;
+}
+
+.career-action-btn:hover {
+  background-color: #1d4ed8;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+  transform: translateY(-1px);
+}
+
+.career-secondary-link {
+  font-size: 14px;
+  font-weight: 500;
+  color: #475569;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.career-secondary-link:hover {
+  color: #2563eb;
+}
+
+/* Khối thẻ Mockup CV bên phải (w-full xl:w-[290px] shrink-0) */
+.career-cv-preview-col {
+  width: 290px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.cv-mockup-frame {
+  width: 100%;
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 10px 25px -5px rgba(226, 232, 240, 0.7), 0 8px 10px -6px rgba(226, 232, 240, 0.7);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cv-mockup-frame:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -5px rgba(203, 213, 225, 0.7);
+}
+
+.cv-mockup-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 4px;
+}
+
+.cv-mockup-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mockup-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #e2e8f0;
+}
+
+.cv-mockup-badge {
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  background-color: #ecfdf5;
+  color: #059669;
+  border: 1px solid rgba(167, 243, 208, 0.8);
+}
+
+.cv-mockup-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cv-mockup-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cv-mockup-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #eff6ff;
+  color: #2563eb;
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cv-mockup-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.cv-mockup-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.cv-mockup-role {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.cv-mockup-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cv-tag-pill {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background-color: #f1f5f9;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid #e2e8f0;
+}
+
+.cv-mockup-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.cv-line {
+  height: 8px;
+  border-radius: 9999px;
+}
+
+.line-full {
+  width: 100%;
+  background-color: rgba(226, 232, 240, 0.8);
+}
+
+.line-five-sixths {
+  width: 83.333%;
+  background-color: #f1f5f9;
+}
+
+.line-four-sixths {
+  width: 66.667%;
+  background-color: #f1f5f9;
+}
+
+/* ==========================================================================
+   Responsive Hero
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .hero-docked-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .docked-categories-card,
+  .docked-career-card {
+    grid-column: span 12 / span 12;
+  }
+
+  .docked-career-layout {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .career-cv-preview-col {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 992px) {
+  .hero-grid-layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-32);
+  }
+
+  .hero-col-right {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-it-banner {
+    padding: var(--space-32) 0 var(--space-40) 0;
+  }
+
+  .hero-title {
+    font-size: 28px;
+  }
+
+  .hero-docked-section {
+    padding: 24px 0 32px;
+  }
+
+  .docked-categories-card {
+    padding: 18px 16px;
+  }
+
+  .docked-career-card {
+    padding: 24px 18px;
+  }
+
+  .career-card-title {
+    font-size: 20px;
+  }
+
+  .career-cv-preview-col {
+    display: none;
+  }
+
+  .hero-search-bar {
+    flex-direction: column;
+    padding: var(--space-8);
+    gap: var(--space-8);
+  }
+
+  .search-field {
+    width: 100%;
+    height: 40px;
+  }
+
+  .search-field-separator {
+    display: none;
+  }
+
+  .search-location {
+    width: 100%;
+  }
+
+  .hero-search-btn {
+    width: 100%;
+    height: 42px;
+  }
+
+  .hero-stats-row {
+    flex-wrap: wrap;
+    gap: var(--space-12);
+  }
+
+  .hero-stat-sep {
+    display: none;
+  }
+}

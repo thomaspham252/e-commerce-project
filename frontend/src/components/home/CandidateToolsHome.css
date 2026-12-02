@@ -1,0 +1,158 @@
+/* ==========================================================
+   CANDIDATE TOOLS SECTION - JOBVIET (4-COLUMN GRID)
+   ========================================================== */
+
+.candidate-tools-section {
+  padding: 64px 0;
+  background-color: #F8FAFC;
+  border-bottom: 1px solid #E2E8F0;
+  width: 100%;
+}
+
+.tools-section-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 36px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.tools-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #047857;
+  background-color: #ECFDF5;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  border: 1px solid #A7F3D0;
+}
+
+.tools-section-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.tools-section-desc {
+  font-size: 15px;
+  color: #64748B;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Lưới 4 cột */
+.candidate-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* Thẻ công cụ */
+.candidate-tool-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.candidate-tool-card:hover {
+  border-color: #10B981;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -6px rgba(16, 185, 129, 0.12), 0 4px 8px -2px rgba(0, 0, 0, 0.04);
+}
+
+.tool-card-icon-box {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background-color: #ECFDF5;
+  color: #059669;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  border: 1px solid #A7F3D0;
+  transition: all 0.2s ease;
+}
+
+.candidate-tool-card:hover .tool-card-icon-box {
+  background-color: #059669;
+  color: #FFFFFF;
+  border-color: #059669;
+  transform: scale(1.05);
+}
+
+.tool-card-body {
+  flex: 1;
+  margin-bottom: 20px;
+}
+
+.tool-card-title {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #0F172A;
+  line-height: 1.35;
+  margin: 0 0 8px 0;
+}
+
+.tool-card-desc {
+  font-size: 13.5px;
+  color: #64748B;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.tool-card-footer {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid #F1F5F9;
+}
+
+.tool-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #059669;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.candidate-tool-card:hover .tool-action-link {
+  color: #047857;
+  transform: translateX(3px);
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .candidate-tools-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .candidate-tools-section {
+    padding: 44px 0;
+  }
+
+  .tools-section-title {
+    font-size: 22px;
+  }
+
+  .candidate-tools-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

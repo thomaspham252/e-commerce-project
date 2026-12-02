@@ -1,0 +1,84 @@
+# ========================
+# Frontend (React/Node)
+# ========================
+node_modules/
+dist/
+dist-ssr/
+*.local
+.npm/
+npm-debug.log*
+yarn-error.log*
+yarn-debug.log*
+
+# ========================
+# Backend (Spring Boot / Java)
+# ========================
+target/
+build/
+.gradle/
+*.class
+*.log
+*.jar
+*.war
+*.ear
+
+# Ngoại trừ các file wrapper của Maven/Gradle để ae có thể build
+!gradle/wrapper/gradle-wrapper.jar
+!mvnw
+!mvnw.cmd
+!.mvn/wrapper/maven-wrapper.jar
+
+# ========================
+# Environment Variables & Secrets
+# ========================
+.env
+.env.*
+!.env.example
+*.properties
+!*.properties.example
+!gradle.properties
+!.mvn/wrapper/maven-wrapper.properties
+!maven-wrapper.properties
+application.properties
+application-*.properties
+
+# ========================
+# IDE & Editor Folders
+# ========================
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# ========================
+# OS Generated Files
+# ========================
+.DS_Store
+Thumbs.db
+
+# ========================
+# Workspace / AI Tools
+# ========================
+.agents/
+.specify/
+specs/
+
+# ========================
+# Python
+# ========================
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# ========================
+# User Uploads
+# ========================
+uploads/
+**/uploads/
+backend/project/uploads/
+!**/uploads/**/.gitkeep

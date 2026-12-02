@@ -1,0 +1,230 @@
+/* Bảng Lịch sử nạp tiền VietQR SePay - Thiết kế phẳng, tinh gọn */
+.deposit-history-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.deposit-history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.deposit-history-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0 0 4px 0;
+}
+
+.deposit-history-desc {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0;
+}
+
+.deposit-history-btn-refresh {
+  padding: 6px 14px;
+  background-color: transparent;
+  color: #4b5563;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.deposit-history-btn-refresh:hover {
+  background-color: #f9fafb;
+  color: #111827;
+}
+
+/* Khung bảng */
+.deposit-history-table-wrap {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.deposit-history-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.deposit-history-table th {
+  padding: 12px 16px;
+  background-color: #f9fafb;
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b7280;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.deposit-history-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #f3f4f6;
+  font-size: 13px;
+  color: #374151;
+  vertical-align: middle;
+}
+
+.deposit-history-row:last-child td {
+  border-bottom: none;
+}
+
+.order-code-text {
+  font-variant-numeric: tabular-nums;
+  color: #111827;
+  font-weight: 500;
+}
+
+.deposit-time-text {
+  font-variant-numeric: tabular-nums;
+  color: #6b7280;
+}
+
+.service-name-text {
+  color: #374151;
+}
+
+.deposit-amount-num {
+  font-weight: 600;
+  color: #111827;
+  font-variant-numeric: tabular-nums;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* Nút hành động chuẩn 8px bo góc */
+.deposit-btn-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 14px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  background-color: #ffffff;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.deposit-btn-action:hover {
+  background-color: #f9fafb;
+  color: #111827;
+}
+
+.deposit-btn-action--pay {
+  background-color: #00b14f;
+  border-color: #00b14f;
+  color: #ffffff;
+}
+
+.deposit-btn-action--pay:hover {
+  background-color: #009643;
+  color: #ffffff;
+}
+
+/* Trạng thái trống */
+.deposit-history-empty {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.deposit-history-empty h4 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0 0 4px 0;
+}
+
+.deposit-history-empty p {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 0;
+}
+
+/* Mobile cards */
+.deposit-history-cards-mobile {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .deposit-history-table-wrap {
+    display: none;
+  }
+
+  .deposit-history-cards-mobile {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .deposit-history-card-mobile {
+    padding: 14px 16px;
+    border-bottom: 1px solid #f3f4f6;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .deposit-history-card-mobile:last-child {
+    border-bottom: none;
+  }
+
+  .deposit-mobile-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .deposit-mobile-code {
+    font-size: 13px;
+    font-weight: 600;
+    color: #111827;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .deposit-mobile-body {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #4b5563;
+  }
+
+  .deposit-mobile-amount {
+    font-weight: 600;
+    color: #111827;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .deposit-mobile-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 4px;
+  }
+}

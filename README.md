@@ -25,8 +25,8 @@
 ## Chức năng chính
 
 ### Tài khoản
-- Đăng ký (gửi email xác nhận), đăng nhập, đăng xuất
-- Lấy lại mật khẩu
+- Đăng ký, đăng nhập, đăng xuất
+- Lấy lại mật khẩu bằng mã xác minh email có thời hạn
 - Đăng nhập bằng Google (OAuth)
 - Cập nhật hồ sơ cá nhân
 
@@ -62,36 +62,59 @@
 | Chatbot AI | Google Gemini API |
 | Thanh toán | SePay |
 | Đăng nhập | Google OAuth |
-| Backend | _(----)_ |
-| Frontend | _(------)_ |
-| Cơ sở dữ liệu | _(-----)_ |
+| Backend | Spring Boot (Java) |
+| Frontend | ReactJS (Vite) |
+| Cơ sở dữ liệu | MySQL |
 
 ## Cài đặt và chạy dự án
 
+### 1. Frontend (ReactJS)
 ```bash
-# 1. Clone dự án
-git clone https://github.com/thomaspham252/e-commerce-project.git
-cd e-commerce-project
+# Di chuyển vào thư mục frontend
+cd frontend
 
-# 2. Cài đặt thư viện
-# (điền lệnh cài đặt, ví dụ: npm install)
+# Cài đặt toàn bộ thư viện cần thiết (react-router-dom, axios, react-icons, react-toastify, react-hook-form)
+npm install
 
-# 3. Tạo file .env từ mẫu và điền các khóa cần thiết
-cp .env.example .env
-
-# 4. Chạy dự án
-# (điền lệnh chạy, ví dụ: npm start)
+# Khởi động server giao diện (mặc định chạy ở cổng 5173)
+npm run dev
 ```
+
+### 2. Backend (Spring Boot)
+1. Mở thư mục `backend/` bằng phần mềm IntelliJ IDEA, Eclipse hoặc IDE hỗ trợ Java.
+2. Đợi IDE tự động tải các thư viện (Maven/Gradle) về máy.
+3. Cấu hình file `src/main/resources/application.yml` (hoặc `.properties`) để kết nối Database.
+4. Chạy class chứa hàm main (`Application.java`) hoặc dùng lệnh `./mvnw spring-boot:run` để khởi động server (mặc định cổng 8080).
+
+### 3. Socket.io Realtime Service (Node.js)
+`ash
+# Di chuyển vào thư mục socket-service
+cd socket-service
+
+# Cài đặt thư viện (socket.io, cors, dotenv)
+npm install
+
+# Khởi chạy server realtime (mặc định cổng 5000)
+npm start
+`
 
 ### Biến môi trường cần cấu hình
 
 | Biến | Ý nghĩa |
 |---|---|
 | `DB_...` | Thông tin kết nối cơ sở dữ liệu |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Đăng nhập bằng Google |
+| `GOOGLE_CLIENT_ID` | Google OAuth Web client ID (backend xác thực ID token) |
+| `VITE_GOOGLE_CLIENT_ID` | Cùng Google OAuth Web client ID, dùng bởi frontend |
 | `GEMINI_API_KEY` | Khóa API cho chatbot |
 
-| `MAIL_USER`, `MAIL_PASS` | Tài khoản gửi email xác nhận, lấy lại mật khẩu |
+| `MAIL_HOST`, `MAIL_PORT` | SMTP server và cổng (thường là `587`) |
+| `MAIL_USERNAME`, `MAIL_PASSWORD` | Thông tin đăng nhập SMTP |
+| `MAIL_FROM` | Địa chỉ email dùng làm người gửi |
+| `MAIL_SMTP_AUTH`, `MAIL_SMTP_STARTTLS` | Bật xác thực SMTP và STARTTLS (mặc định `true`) |
+
+Đăng ký gửi mã xác minh 6 chữ số qua SMTP. Mã hết hạn sau 10 phút, tối đa 5 lần nhập sai và giới hạn gửi lại 1 lần mỗi phút. Cấu hình các biến `MAIL_*` trong `backend/project/.env` trước khi đăng ký tài khoản.
+
+Tạo OAuth Client ID loại **Web application** trong Google Cloud Console và cho phép frontend origin (ví dụ `http://localhost:5173`). Đặt cùng Client ID vào `backend/project/.env` dưới tên `GOOGLE_CLIENT_ID` và `frontend/.env` dưới tên `VITE_GOOGLE_CLIENT_ID`. File mẫu có trong từng thư mục.
 
 > Không đưa file `.env` lên GitHub. Hãy thêm `.env` vào `.gitignore`.
 

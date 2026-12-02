@@ -1,0 +1,240 @@
+/**
+ * EMPLOYER CTA BANNER - JOBVIET (Design Tokens Refactored)
+ * Quy chuẩn: Nền tối phẳng #0E1726, viền 1px, bo góc 8px.
+ * Một nút chính #1F4FD8, một link phụ, chữ trắng #FFFFFF và #AAB4C5.
+ * Tuyệt đối không trùng màu nền - chữ, không gradient, không blur, không blob.
+ */
+
+.employer-cta-section {
+  padding: var(--space-56, 56px) 0 var(--space-64, 64px) 0;
+  background-color: var(--color-page-bg, #F6F7F9);
+  width: 100%;
+}
+
+.employer-cta-card {
+  background-color: var(--color-dark-bg, #0E1726);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-card, 8px);
+  padding: var(--space-40, 40px) var(--space-48, 48px);
+  position: relative;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Bố cục 2 cột */
+.employer-cta-two-col {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  align-items: center;
+  gap: var(--space-48, 48px);
+}
+
+/* === CỘT TRÁI === */
+.employer-col-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.employer-cta-title {
+  font-size: 28px;
+  font-weight: var(--font-weight-bold, 700);
+  color: var(--color-text-white, #FFFFFF);
+  line-height: 1.35;
+  margin: 0 0 var(--space-14, 14px) 0;
+  letter-spacing: -0.3px;
+  text-align: left;
+}
+
+.employer-cta-desc {
+  font-size: 15px;
+  color: var(--color-dark-sub, #AAB4C5);
+  line-height: 1.6;
+  margin: 0 0 var(--space-24, 24px) 0;
+  max-width: 580px;
+}
+
+.employer-cta-perks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10, 10px);
+  margin-bottom: var(--space-28, 28px);
+}
+
+.perk-badge-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10, 10px);
+  font-size: 14px;
+  font-weight: var(--font-weight-normal, 400);
+  color: #E2E5EA;
+  line-height: 1.4;
+}
+
+.perk-icon-accent {
+  color: #38BDF8;
+  flex-shrink: 0;
+}
+
+/* Nút CTA: Một nút chính, một link phụ */
+.employer-cta-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-20, 20px);
+  flex-wrap: wrap;
+}
+
+.btn-cta-primary {
+  background-color: var(--color-primary, #1F4FD8);
+  color: var(--color-text-white, #FFFFFF);
+  font-size: 14.5px;
+  font-weight: var(--font-weight-semibold, 600);
+  height: 42px;
+  padding: 0 var(--space-20, 20px);
+  border-radius: var(--radius-btn, 6px);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8, 8px);
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+  border: 1px solid transparent;
+}
+
+.btn-cta-primary:hover {
+  background-color: var(--color-primary-hover, #173EAD);
+}
+
+.btn-cta-secondary {
+  color: var(--color-dark-sub, #AAB4C5);
+  font-size: 14.5px;
+  font-weight: var(--font-weight-medium, 500);
+  text-decoration: none;
+  transition: color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6, 6px);
+}
+
+.btn-cta-secondary:hover {
+  color: var(--color-text-white, #FFFFFF);
+}
+
+/* === CỘT PHẢI: BẢNG SỐ LIỆU PHẲNG === */
+.employer-col-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.visual-metrics-panel {
+  background-color: var(--color-dark-surface, #141E33);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-card, 8px);
+  padding: var(--space-24, 24px);
+  width: 100%;
+  max-width: 440px;
+}
+
+.panel-header {
+  margin-bottom: var(--space-18, 18px);
+  padding-bottom: var(--space-12, 12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.panel-status-text {
+  font-size: 13.5px;
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--color-text-white, #FFFFFF);
+  letter-spacing: 0.2px;
+}
+
+.kpi-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-12, 12px);
+  margin-bottom: var(--space-18, 18px);
+}
+
+.kpi-metric-box {
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-sm, 4px);
+  padding: var(--space-12, 12px) var(--space-14, 14px);
+  display: flex;
+  flex-direction: column;
+}
+
+.kpi-number {
+  font-size: 22px;
+  font-weight: var(--font-weight-bold, 700);
+  color: var(--color-text-white, #FFFFFF);
+  line-height: 1.25;
+  margin-bottom: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-label {
+  font-size: 12.5px;
+  color: var(--color-dark-sub, #AAB4C5);
+  font-weight: var(--font-weight-normal, 400);
+}
+
+.panel-guarantee-note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8, 8px);
+  font-size: 12.5px;
+  color: var(--color-dark-sub, #AAB4C5);
+  padding-top: var(--space-12, 12px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.note-check-icon {
+  color: #38BDF8;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .employer-cta-two-col {
+    grid-template-columns: 1fr;
+    gap: var(--space-32, 32px);
+  }
+
+  .visual-metrics-panel {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .employer-cta-section {
+    padding: var(--space-40, 40px) 0 var(--space-48, 48px) 0;
+  }
+
+  .employer-cta-card {
+    padding: var(--space-24, 24px) var(--space-20, 20px);
+  }
+
+  .employer-cta-title {
+    font-size: 22px;
+  }
+
+  .employer-cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: var(--space-12, 12px);
+  }
+
+  .btn-cta-primary {
+    justify-content: center;
+  }
+
+  .btn-cta-secondary {
+    justify-content: center;
+  }
+
+  .kpi-metrics-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8, 8px);
+  }
+}
