@@ -63,6 +63,9 @@ public interface ApplicationRepository extends JpaRepository<Application, Intege
     /** Kiểm tra xem ứng viên đã từng nộp hồ sơ vào bất kỳ tin nào của NTD chưa. */
     boolean existsByJobCompanyOwnerIdAndCandidateUserId(Integer ownerId, Integer candidateUserId);
 
+    /** Kiểm tra xem NTD có nhận được đơn ứng tuyển nào dùng CV thuộc danh sách cvIds không. */
+    boolean existsByCvIdInAndJobCompanyOwnerId(Collection<Integer> cvIds, Integer ownerId);
+
     long countByJobId(Integer jobId);
 
     boolean existsByJobId(Integer jobId);

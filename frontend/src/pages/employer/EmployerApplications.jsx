@@ -5,7 +5,7 @@ import { DataTable } from '../../components/common/DataTable';
 import { StatusBadge } from '../../components/common/StatusBadge';
 import { Modal } from '../../components/common/Modal';
 import { employerService } from '../../services/employerService';
-import { getErrorMessage } from '../../services/apiClient';
+import { getErrorMessage, openProtectedDocument } from '../../services/apiClient';
 import { usePagedList } from '../../hooks/usePagedList';
 import { APPLICATION_STATUS, toOptions } from '../../utils/statusLabels';
 import { formatDate, formatDateTime } from '../../utils/formatDate';
@@ -96,7 +96,15 @@ const ApplicationDetailModal = ({ applicationId, onClose, onChanged }) => {
             <dt>Điện thoại</dt><dd>{app.candidatePhone || '—'}</dd>
             <dt>Ngày ứng tuyển</dt><dd>{formatDateTime(app.appliedAt)}</dd>
             <dt>CV</dt>
-            <dd><a href={app.cvUrl} target="_blank" rel="noreferrer">{app.cvFileName || 'Xem CV'}</a></dd>
+            <dd>
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                onClick={() => openProtectedDocument(app.cvUrl, { fileName: app.cvFileName }).catch((e) => toast.error(getErrorMessage(e)))}
+              >
+                {app.cvFileName || 'Xem CV'}
+              </button>
+            </dd>
             <dt>Thư giới thiệu</dt><dd style={{ whiteSpace: 'pre-line' }}>{app.coverLetter || '—'}</dd>
           </dl>
 
@@ -199,7 +207,13 @@ export const EmployerApplications = () => {
       width: '23%',
       render: (row) => (
         <div className="mgmt-actions">
-          <a className="btn btn-outline mgmt-btn" href={row.cvUrl} target="_blank" rel="noreferrer">Xem CV</a>
+          <button
+            type="button"
+            className="btn btn-outline mgmt-btn"
+            onClick={() => openProtectedDocument(row.cvUrl, { fileName: row.cvFileName }).catch((e) => toast.error(getErrorMessage(e)))}
+          >
+            Xem CV
+          </button>
           <button className="btn btn-outline mgmt-btn" onClick={() => setOpenId(row.id)}>Xử lý</button>
         </div>
       ),
