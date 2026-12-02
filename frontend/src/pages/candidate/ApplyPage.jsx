@@ -22,7 +22,7 @@ import {
 } from '../../components/Icon';
 import { CompanyLogo } from '../../components/CompanyLogo';
 import { useApplications } from '../../context/ApplicationsContext';
-import { getAuthSession, getErrorMessage } from '../../services/apiClient';
+import { getAuthSession, getErrorMessage, openProtectedDocument } from '../../services/apiClient';
 import { candidateService } from '../../services/candidateService';
 import { jobService } from '../../services/jobService';
 import { uploadService } from '../../services/uploadService';
@@ -393,17 +393,21 @@ export const ApplyPage = () => {
                       </div>
 
                       {cv.fileUrl && (
-                        <a
-                          href={cv.fileUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                        <button
+                          type="button"
                           className="ap-cv-view-action"
                           title="Xem bản CV này"
-                          onClick={(e) => e.stopPropagation()}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            openProtectedDocument(cv.fileUrl, { fileName: cv.fileName }).catch((err) => {
+                              setUploadError(getErrorMessage(err));
+                            });
+                          }}
                         >
                           <Eye size={15} />
                           <span>Xem</span>
-                        </a>
+                        </button>
                       )}
                     </label>
                   );

@@ -22,7 +22,7 @@ import {
 import { useEmployerPackage } from '../../context/EmployerPackageContext.jsx';
 import { employerService } from '../../services/employerService.js';
 import { getOrCreateConversationForCandidate } from '../../services/employerMessagesService.js';
-import { getErrorMessage } from '../../services/apiClient.js';
+import { getErrorMessage, openProtectedDocument } from '../../services/apiClient.js';
 import { PackageLimitModal } from '../../components/employer/PackageLimitModal.jsx';
 import './EmployerCandidateSearchPage.css';
 
@@ -575,25 +575,22 @@ export const EmployerCandidateSearchPage = () => {
                           </div>
                         </div>
                         <div className="cv-item-actions">
-                          <a
-                            href={cv.fileUrl}
-                            target="_blank"
-                            rel="noreferrer"
+                          <button
+                            type="button"
                             className="btn btn-outline btn-sm cv-btn-view"
+                            onClick={() => openProtectedDocument(cv.fileUrl, { fileName: cv.fileName }).catch((e) => showToast(getErrorMessage(e), 'error'))}
                           >
                             <FiEye />
                             <span>Xem CV</span>
-                          </a>
-                          <a
-                            href={cv.fileUrl}
-                            download
-                            target="_blank"
-                            rel="noreferrer"
+                          </button>
+                          <button
+                            type="button"
                             className="btn btn-primary btn-sm cv-btn-download"
+                            onClick={() => openProtectedDocument(cv.fileUrl, { download: true, fileName: cv.fileName }).catch((e) => showToast(getErrorMessage(e), 'error'))}
                           >
                             <FiDownload />
                             <span>Tải về</span>
-                          </a>
+                          </button>
                         </div>
                       </div>
                     ))}

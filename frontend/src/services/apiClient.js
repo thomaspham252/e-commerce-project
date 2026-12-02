@@ -126,3 +126,72 @@ export const getErrorMessage = (error) => {
 /** Bỏ các tham số rỗng để không gửi `status=` lên backend. */
 export const cleanParams = (params) =>
   Object.fromEntries(Object.entries(params).filter(([, v]) => v !== '' && v !== null && v !== undefined));
+
+/**
+ * Mở hoặc tải tài liệu được bảo vệ (CV, giấy phép kinh doanh) có kèm JWT Bearer token.
+ * Tránh lỗi 401 khi mở trực tiếp thẻ <a href="/uploads/documents/..."> trên tab mới.
+ */
+export const openProtectedDocument = async (url, { download = false, fileName } = {}) => {
+  if (!url) return;
+
+  // URL bên ngoài hoặc không thuộc /uploads/documents/ -> mở trực tiếp
+  if (!url.includes('/uploads/documents/')) {
+    if (download) {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName || url.split('/').pop() || 'document';
+      a.target = '_blank';
+      a.rel = 'noreferrer';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    } else {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+    return;
+  }
+
+  let response;
+  try {
+    response = await apiClient.get(url, {
+      baseURL: '',
+      responseType: 'blob',
+    });
+  } catch (err) {
+    if (err?.response?.data instanceof Blob) {
+      try {
+        const text = await err.response.data.text();
+        err.response.data = JSON.parse(text);
+      } catch {
+        // ignore parse error
+      }
+    }
+    throw err;
+  }
+  const blob = response.data instanceof Blob
+    ? response.data
+    : new Blob([response.data], { type: response.headers?.['content-type'] || 'application/pdf' });
+  const blobUrl = URL.createObjectURL(blob);
+
+  if (download) {
+    const a = document.createElement('a');
+    a.href = blobUrl;
+    a.download = fileName || url.split('/').pop() || 'document.pdf';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+  } else {
+    const opened = window.open(blobUrl, '_blank', 'noopener,noreferrer');
+    if (!opened) {
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.target = '_blank';
+      a.rel = 'noreferrer';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+  }
+};

@@ -4,7 +4,7 @@ import { DataTable } from '../../components/common/DataTable';
 import { StatusBadge } from '../../components/common/StatusBadge';
 import { Modal } from '../../components/common/Modal';
 import { adminService } from '../../services/adminService';
-import { getErrorMessage } from '../../services/apiClient';
+import { getErrorMessage, openProtectedDocument } from '../../services/apiClient';
 import { usePagedList } from '../../hooks/usePagedList';
 import { COMPANY_STATUS_LABELS, toOptions } from '../../utils/statusLabels';
 import { formatDate } from '../../utils/formatDate';
@@ -107,7 +107,15 @@ export const AdminCompanies = () => {
             <dt>Giấy phép KD</dt>
             <dd>
               {selected.businessLicenseUrl
-                ? <a href={selected.businessLicenseUrl} target="_blank" rel="noreferrer">Xem giấy phép</a>
+                ? (
+                  <button
+                    type="button"
+                    className="btn btn-outline btn-sm"
+                    onClick={() => openProtectedDocument(selected.businessLicenseUrl).catch((e) => toast.error(getErrorMessage(e)))}
+                  >
+                    Xem giấy phép
+                  </button>
+                )
                 : 'Chưa cung cấp'}
             </dd>
             <dt>Ngày xác minh</dt><dd>{formatDate(selected.verifiedAt)}</dd>

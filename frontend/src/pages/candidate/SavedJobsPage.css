@@ -1,79 +1,550 @@
+.saved-jobs-page {
+  background-color: #F6F7F9;
+  padding-bottom: 56px;
+}
+
 .sj-head {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: var(--spacing-lg);
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #E2E5EA;
   flex-wrap: wrap;
 }
 
-.sj-head .cd-page-head {
-  margin-bottom: var(--spacing-lg);
-  max-width: 560px;
+.sj-head-left h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #17202E;
+  margin: 0 0 6px 0;
+  line-height: 1.3;
 }
 
-.sj-tools {
-  display: flex;
+.sj-head-subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: #556070;
+}
+
+.sj-head-subtitle strong {
+  color: #17202E;
+  font-weight: 600;
+}
+
+.sj-clear-btn {
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid #FECDCA;
+  background-color: #FFFFFF;
+  color: #B42318;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.sj-clear-btn:hover {
+  background-color: #FEF3F2;
+  border-color: #FDA29B;
+}
+
+/* Bố cục 2 cột */
+.sj-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+.sj-main-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.sj-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
 }
 
 .sj-search {
   position: relative;
   display: flex;
   align-items: center;
+  width: 300px;
+  max-width: 100%;
 }
 
 .sj-search svg {
   position: absolute;
-  left: 14px;
-  color: var(--color-text-muted);
+  left: 12px;
+  color: #667085;
   pointer-events: none;
 }
 
 .sj-search input {
-  width: 268px;
-  padding: 11px 16px 11px 42px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-full);
+  width: 100%;
+  height: 40px;
+  padding: 0 14px 0 38px;
+  border: 1px solid #E2E5EA;
+  border-radius: 8px;
   font-size: 14px;
   font-family: inherit;
-  background: var(--color-surface);
+  color: #17202E;
+  background: #FFFFFF;
   outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition: border-color 0.15s ease;
+}
+
+.sj-search input::placeholder {
+  color: #8A94A6;
 }
 
 .sj-search input:focus {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+  border-color: #1F4FD8;
 }
 
-.sj-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--spacing-lg);
+/* Danh sách thẻ việc làm xếp dọc */
+.sj-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
+.sj-job-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E5EA;
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: border-color 0.15s ease;
+}
+
+.sj-job-card:hover {
+  border-color: #CBD5E1;
+}
+
+.sj-job-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.sj-job-card__brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+
+.sj-job-logo-link {
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #E2E5EA;
+  background: #FFFFFF;
+}
+
+.sj-job-card__heading {
+  min-width: 0;
+}
+
+.sj-job-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.sj-job-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #17202E;
+  text-decoration: none;
+  line-height: 1.35;
+}
+
+.sj-job-title:hover {
+  color: #1F4FD8;
+}
+
+.sj-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.sj-badge--hot {
+  background-color: #FEF3C7;
+  color: #B45309;
+}
+
+.sj-job-company {
+  margin: 0;
+  font-size: 13.5px;
+  color: #556070;
+}
+
+.sj-heart-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid #FECDD3;
+  background-color: #FFF1F2;
+  color: #E11D48;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.sj-heart-btn:hover {
+  background-color: #FFE4E6;
+}
+
+/* Chips thông tin */
+.sj-job-card__chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-left: 66px;
+}
+
+.sj-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background-color: #F6F7F9;
+  border: 1px solid #E2E5EA;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #556070;
+}
+
+.sj-chip--salary {
+  background-color: #ECFDF3;
+  border-color: #A6F4C5;
+  color: #027A48;
+  font-weight: 600;
+}
+
+/* Chân thẻ */
+.sj-job-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  padding-left: 66px;
+  border-top: 1px solid #F0F2F5;
+  flex-wrap: wrap;
+}
+
+.sj-job-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: #667085;
+}
+
+.sj-job-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sj-job-deadline {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background-color: #F6F7F9;
+  color: #556070;
+  font-weight: 500;
+}
+
+.sj-job-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sj-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.sj-btn--outline {
+  background-color: #FFFFFF;
+  color: #17202E;
+  border: 1px solid #E2E5EA;
+}
+
+.sj-btn--outline:hover {
+  background-color: #F6F7F9;
+  border-color: #CBD5E1;
+  color: #1F4FD8;
+}
+
+.sj-btn--primary {
+  background-color: #1F4FD8;
+  color: #FFFFFF;
+  border: 1px solid #1F4FD8;
+}
+
+.sj-btn--primary:hover {
+  background-color: #173EAD;
+  border-color: #173EAD;
+}
+
+/* Cột phải */
+.sj-side-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sj-side-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E5EA;
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.sj-side-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.sj-side-card__head h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #17202E;
+}
+
+.sj-side-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1F4FD8;
+  text-decoration: none;
+}
+
+.sj-side-link:hover {
+  text-decoration: underline;
+}
+
+.sj-suggest-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sj-suggest-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.sj-suggest-logo-wrap {
+  flex-shrink: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #E2E5EA;
+}
+
+.sj-suggest-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.sj-suggest-title {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #17202E;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sj-suggest-title:hover {
+  color: #1F4FD8;
+}
+
+.sj-suggest-sub {
+  margin: 2px 0;
+  font-size: 12px;
+  color: #556070;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sj-suggest-salary {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #027A48;
+}
+
+.sj-suggest-heart {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid #E2E5EA;
+  background: #FFFFFF;
+  color: #667085;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.sj-suggest-heart:hover,
+.sj-suggest-heart.is-saved {
+  color: #E11D48;
+  border-color: #FECDD3;
+  background-color: #FFF1F2;
+}
+
+.sj-tips-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #1F4FD8;
+  margin-bottom: 10px;
+}
+
+.sj-tips-head h3 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #17202E;
+}
+
+.sj-tips-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #556070;
+}
+
+/* Trạng thái rỗng / loading / không tìm thấy */
+.sj-state {
+  background: #FFFFFF;
+  border: 1px solid #E2E5EA;
+  border-radius: 10px;
+  padding: 56px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.sj-state-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  background-color: #EEF4FF;
+  border: 1px solid #D1E0FF;
+  color: #1F4FD8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.sj-state-icon--heart {
+  background-color: #FFF1F2;
+  border-color: #FECDD3;
+  color: #E11D48;
+}
+
+.sj-state h3 {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #17202E;
+}
+
+.sj-state p {
+  margin: 0 0 20px 0;
+  max-width: 420px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #556070;
+}
+
+.sj-btn--lg {
+  height: 40px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+
+/* Responsive */
 @media (max-width: 1024px) {
-  .sj-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 768px) {
-  .sj-grid {
+  .sj-workspace {
     grid-template-columns: 1fr;
   }
+}
 
-  .sj-search input {
-    width: 100%;
-  }
-
-  .sj-tools {
-    width: 100%;
-  }
-
+@media (max-width: 640px) {
   .sj-search {
+    width: 100%;
+  }
+
+  .sj-job-card__chips,
+  .sj-job-card__footer {
+    padding-left: 0;
+  }
+
+  .sj-job-actions {
+    width: 100%;
+  }
+
+  .sj-btn {
     flex: 1;
   }
 }

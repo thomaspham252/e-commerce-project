@@ -52,7 +52,7 @@ import {
   X,
   Zap
 } from '../../components/Icon';
-import { getAuthSession, getErrorMessage, updateAuthSession } from '../../services/apiClient';
+import { getAuthSession, getErrorMessage, updateAuthSession, openProtectedDocument } from '../../services/apiClient';
 import { authService } from '../../services/authService';
 import { useSavedJobs } from '../../context/SavedJobsContext';
 import { useApplications } from '../../context/ApplicationsContext';
@@ -937,13 +937,13 @@ export const CandidateDashboardPage = () => {
                   <div className="itv-resume-file-info">
                     <a
                       href={profile.cvFileUrl || '#download-cv'}
-                      target={profile.cvFileUrl ? '_blank' : '_self'}
-                      rel="noreferrer"
                       className="itv-resume-file-name"
                       onClick={(e) => {
+                        e.preventDefault();
                         if (!profile.cvFileUrl) {
-                          e.preventDefault();
                           showToast(`Đang tải xuống: ${profile.cvFileName}`);
+                        } else {
+                          openProtectedDocument(profile.cvFileUrl, { fileName: profile.cvFileName }).catch((err) => showToast(getErrorMessage(err), 'error'));
                         }
                       }}
                     >
@@ -1027,9 +1027,13 @@ export const CandidateDashboardPage = () => {
                     <div className="itv-resume-file-info">
                       <a
                         href={profile.cvFileUrl || '#download'}
-                        target={profile.cvFileUrl ? '_blank' : '_self'}
-                        rel="noreferrer"
                         className="itv-resume-file-name"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          if (profile.cvFileUrl) {
+                            openProtectedDocument(profile.cvFileUrl, { fileName: profile.cvFileName }).catch((err) => showToast(getErrorMessage(err), 'error'));
+                          }
+                        }}
                       >
                         {profile.cvFileName || 'Chưa tải lên CV'}
                       </a>

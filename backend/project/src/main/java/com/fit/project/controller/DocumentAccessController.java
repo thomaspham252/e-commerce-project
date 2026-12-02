@@ -16,6 +16,7 @@ import org.springframework.core.io.UrlResource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
@@ -38,6 +39,7 @@ public class DocumentAccessController {
     private static final Path DOCUMENTS_DIR = Paths.get("uploads", "documents").toAbsolutePath();
 
     @GetMapping({"/uploads/documents/{fileName}", "/api/documents/{fileName}"})
+    @Transactional(readOnly = true)
     public ResponseEntity<Resource> serveDocument(@PathVariable String fileName) {
         User currentUser = currentUserService.requireCurrentUser();
 
@@ -89,13 +91,8 @@ public class DocumentAccessController {
             // Nếu người xem là Nhà tuyển dụng: kiểm tra xem ứng viên đã nộp CV này cho tin của NTD chưa
             if (currentUser.getRole() == UserRole.EMPLOYER) {
                 List<Integer> cvIds = cvs.stream().map(Cv::getId).toList();
-                boolean hasApplication = applicationRepository.findAll().stream()
-                        .anyMatch(app -> app.getCv() != null
-                                && cvIds.contains(app.getCv().getId())
-                                && app.getJob() != null
-                                && app.getJob().getCompany() != null
-                                && app.getJob().getCompany().getOwner() != null
-                                && app.getJob().getCompany().getOwner().getId().equals(currentUser.getId()));
+                boolean hasApplication = !cvIds.isEmpty()
+                        && applicationRepository.existsByCvIdInAndJobCompanyOwnerId(cvIds, currentUser.getId());
 
                 if (hasApplication) {
                     return buildFileResponse(filePath, fileName);

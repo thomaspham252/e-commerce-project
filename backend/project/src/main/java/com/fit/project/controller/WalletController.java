@@ -87,6 +87,7 @@ public class WalletController {
     }
 
     @GetMapping("/transactions")
+    @Transactional(readOnly = true)
     public ResponseEntity<Map<String, Object>> getTransactions(
             @RequestHeader(value = CurrentUserService.HEADER, required = false) Integer currentUserId) {
         User user = currentUserService.requireUser(currentUserId);
